@@ -15,5 +15,7 @@
     "type": "git",
     "url": "https://github.com/ganpatig/ev-tariff-navigator.git"
   },
-  "bugs": "https://github.com/ganpatig/ev-tariff-navigator/issues"
+  "bugs": {
+    "url": "https://github.com/ganpatig/ev-tariff-navigator/issues/new/choose"
+  }
 }

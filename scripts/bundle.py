@@ -57,8 +57,9 @@ def _inline_css(text: str) -> str:
 def links() -> dict[str, str]:
     """Where this build lives and where errors are reported: meta tags the app reads."""
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    bugs = pkg.get("bugs")  # package.json allows both forms: {"url": …} and a plain address
     return {"evtn:home": os.environ.get("EVTN_HOME") or pkg.get("homepage") or "",
-            "evtn:issues": os.environ.get("EVTN_ISSUES") or (pkg.get("bugs") or {}).get("url") or ""}
+            "evtn:issues": os.environ.get("EVTN_ISSUES") or (bugs.get("url") if isinstance(bugs, dict) else bugs) or ""}
 
 
 def with_links(html: str) -> str:
