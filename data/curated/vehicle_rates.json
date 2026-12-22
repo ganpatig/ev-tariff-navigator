@@ -1,0 +1,26 @@
+{
+  "_comment": "Finished-vehicle MFN / general import duty by market territory, in % ad valorem on the customs value (see territory valuation basis). Preferential rates come from agreements.json and additional duties from measures.json. Rates are the general rate for non-preferential origins.",
+  "classes": {
+    "passenger": {"label": "Passenger car / SUV / crossover", "hs": {"BEV": "8703.80", "PHEV": "8703.60", "HEV": "8703.40"}},
+    "light_truck": {"label": "Pickup / light commercial vehicle", "hs": {"BEV": "8704.60", "PHEV": "8704.31", "HEV": "8704.31"}}
+  },
+  "rates": {
+    "US": {"passenger": 2.5, "light_truck": 25, "hts": {"passenger": "8703.80.0000", "light_truck": "8704.60.0000"}, "conf": "official", "sources": ["SRC-USITC-HTS"], "note": "25% on light trucks is the long-standing 'chicken tax'."},
+    "CA": {"passenger": 6.1, "light_truck": 6.1, "conf": "curated", "sources": ["SRC-CA-TARIFF"], "note": "CUSMA, CETA, CPTPP, CKFTA and UK-Canada TCA partners enter at 0% when rules of origin are met."},
+    "MX": {"passenger": 50, "light_truck": 50, "conf": "secondary", "sources": ["SRC-MX-DECREE-2026"], "note": "General rate raised to 50% from 1 Jan 2026 for countries without a trade agreement with Mexico (China, Korea, India, Taiwan, Thailand, Indonesia, Türkiye...)."},
+    "EU": {"passenger": 10, "light_truck": 22, "conf": "curated", "sources": ["SRC-EU-TARIC"], "note": "CET 10% on cars; 22% on most goods vehicles up to 5 t (verify the electric goods-vehicle line)."},
+    "UK": {"passenger": 10, "light_truck": 10, "conf": "curated", "sources": ["SRC-UKGT"], "note": "UKGT 10% on cars and light goods vehicles."},
+    "NO": {"passenger": 0, "light_truck": 0, "conf": "curated", "sources": ["SRC-NO-TARIFF"], "note": "No customs duty on cars."},
+    "CH": {"passenger": 0, "light_truck": 0, "conf": "curated", "sources": ["SRC-CH-AUTOTAX"], "note": "Industrial tariffs abolished 1 Jan 2024; the 4% automobile tax is modelled as a separate import tax."},
+    "TR": {"passenger": 10, "light_truck": 22, "conf": "curated", "sources": ["SRC-EU-TARIC", "SRC-TR-2025"], "note": "Aligned with the EU CET; EU-origin goods in free circulation enter duty-free. Additional duties for non-EU, non-FTA origins in measures."},
+    "CN": {"passenger": 15, "light_truck": 15, "conf": "curated", "sources": ["SRC-CN-TARIFF"], "note": "15% MFN on passenger cars since 1 Jul 2018."},
+    "JP": {"passenger": 0, "light_truck": 0, "conf": "curated", "sources": ["SRC-JP-TARIFF"], "note": "No duty on cars."},
+    "KR": {"passenger": 8, "light_truck": 10, "conf": "curated", "sources": ["SRC-KR-TARIFF"], "note": "KORUS, EU-Korea, UK-Korea, CKFTA, KAFTA and Korea-Türkiye partners at 0% when rules of origin are met."},
+    "IN": {"passenger": 70, "light_truck": 40, "value_tiers": {"passenger": [{"max_usd": 40000, "rate": 70}, {"max_usd": null, "rate": 110}]}, "conf": "estimate", "sources": ["SRC-IN-TARIFF"], "note": "Effective BCD + surcharge for completely built-up cars by CIF value tier (estimate). SPMEPCI allows 15% on up to 8,000 EVs/yr for approved investors."},
+    "SA": {"passenger": 5, "light_truck": 5, "hts": {"passenger": "8703.80", "light_truck": "8704.60"}, "conf": "official", "sources": ["SRC-SA-ZATCA-VEHICLES", "SRC-GCC-CU"], "note": "GCC common external tariff: 5% on cars and on electric goods vehicles; ZATCA states 5% on imported cars. VAT of 15% on the duty-paid value is not a tariff and is not counted."},
+    "AE": {"passenger": 5, "light_truck": 5, "hts": {"passenger": "8703.80", "light_truck": "8704.60"}, "conf": "secondary", "sources": ["SRC-GCC-CU"], "note": "GCC common external tariff: 5% on cars from outside the GCC. Saudi-made cars that meet GCC origin enter duty-free (GCC Customs Union)."},
+    "BR": {"passenger": 35, "light_truck": 35, "conf": "secondary", "sources": ["SRC-BR-EV-2026"], "note": "BEV/PHEV/HEV CBU import tax 35% since 1 Jul 2026. Mercosur and ACE-55 (Mexico) preferences apply when origin is met."},
+    "AU": {"passenger": 5, "light_truck": 5, "conf": "curated", "sources": ["SRC-AU-TARIFF"], "note": "5% for non-FTA origins (EU, Türkiye, Morocco...). Luxury Car Tax is a domestic tax and is flagged, not added."}
+  },
+  "vehicle_logistics": {"intercontinental_pct": 3.0, "regional_pct": 1.5, "insurance_pct": 0.3, "sources": ["SRC-LOGISTICS"]}
+}

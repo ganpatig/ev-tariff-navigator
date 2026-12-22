@@ -1,0 +1,50 @@
+name: Release
+
+# Builds the downloads and attaches them to a release: push a tag such as v1.5.0, or run it by hand.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version to publish, e.g. v1.5.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.24"
+          cache: false
+      - name: Build the one-file app and the Windows app
+        env:
+          EVTN_HOME: ${{ github.server_url }}/${{ github.repository }}/releases/latest
+          EVTN_ISSUES: ${{ github.server_url }}/${{ github.repository }}/issues/new/choose
+        run: |
+          python scripts/bundle.py
+          python scripts/build_exe.py
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          DATA=$(python -c "import json; print(json.load(open('data/snapshots/index.json'))['latest'])")
+          cat > notes.md <<NOTES
+          **Which file do I need?**
+
+          - **ev-tariff-navigator.html**: any computer. Save it and double-click it: it opens in your browser and works offline.
+          - **EV-Tariff-Navigator-Windows.zip**: Windows. Extract it, then double-click EV-Tariff-Navigator.exe. Windows may warn you, because the program is not code-signed: click More info, then Run anyway.
+
+          Tariff data: $DATA. For planning, not legal advice.
+          NOTES
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "EV Tariff Navigator $TAG" --notes-file notes.md \
+            dist/ev-tariff-navigator.html dist/EV-Tariff-Navigator-Windows.zip

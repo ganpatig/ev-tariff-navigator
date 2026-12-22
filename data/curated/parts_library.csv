@@ -1,0 +1,85 @@
+id,system,subsystem,name,hs_code,qty,unit_cost_usd,scale,o_NA,o_EU,o_EA,o_SEA,o_SA,o_AF,o_ME,incoterm,mode,tags,preset,notes
+BAT-CELL,battery,Cells,Li-ion cells (NMC prismatic) – traction,8507.60.0010,1,6900,kwh,US,PL,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|cell|core|mineral,core,Cost scales with pack kWh (default $92/kWh NMC). Cell origin drives most battery ROO outcomes.
+BAT-MOD,battery,Modules,"Module hardware (end plates, compression, frames)",8507.90.8000,1,450,kwh,MX,PL,LOCAL,CN,CN,CN,CN,FCA,land,battery|core|steel_al,core,
+BAT-CCS,battery,Modules,Cell-contacting system / busbars,8538.90.8180,1,280,kwh,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|core,core,May classify as battery part (8507.90) or copper article.
+BAT-BMS,battery,BMS,Battery management system (main + cell-monitoring boards),8537.10.9170,1,320,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|core|electronics,core,
+BAT-BDU,battery,BMS,Battery disconnect unit (contactors + current sensor),8537.10.9170,1,260,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|core,core,
+BAT-FUSE,battery,BMS,HV pyro-fuse,8536.10.0040,1,45,,DE,DE,LOCAL,CN,CN,DE,DE,FCA,air,battery|core,core,
+BAT-ENCL,battery,Pack structure,Battery enclosure (aluminium extrusion tray),8507.90.8000,1,780,,MX,LOCAL,LOCAL,CN,CN,CN,CN,FCA,land,battery|core|steel_al|aluminium|adcvd_risk,core,Extruded-aluminium trays from China risk US AD/CVD scope (flag adcvd_alext).
+BAT-LID,battery,Pack structure,Pack lid (steel / composite),8507.90.8000,1,160,,LOCAL,LOCAL,LOCAL,CN,LOCAL,CN,CN,FCA,land,battery|core|steel_al,core,
+BAT-COOL,battery,Pack thermal,Battery cooling plate (brazed aluminium),8507.90.8000,1,220,,MX,PL,LOCAL,CN,CN,CN,CN,FCA,land,battery|core|aluminium,core,CBP rulings classify dedicated cooling plates as battery parts; generic heat exchangers fall under 8419.50.
+BAT-TIM,battery,Pack thermal,Thermal interface material / gap filler,3910.00.0000,1,90,kwh,US,DE,LOCAL,CN,CN,DE,DE,FCA,land,battery|core,core,
+BAT-ADH,battery,Pack structure,Structural adhesives,3506.91.5000,1,60,,US,DE,LOCAL,CN,CN,DE,DE,FCA,land,battery|core,core,
+BAT-HAR,battery,Pack harness,Pack internal LV/HV harness,8544.42.9090,1,140,,MX,RO,LOCAL,CN,CN,LOCAL,CN,FCA,land,battery|core,core,
+BAT-FAST,battery,Pack structure,Pack fasteners,7318.15.8085,1,40,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|steel_al,core,
+BAT-12V,battery,LV battery,12 V auxiliary battery (LFP),8507.60.0090,1,120,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,battery,core,Non-EV Li-ion: US Section 301 25% from 1 Jan 2026.
+UP-CAM,upstream,Cell materials,Cathode active material (NMC),2841.90.5000,1,2400,kwh,KR,PL,LOCAL,CN,CN,CN,CN,FCA,ocean,cathode|mineral|battery,,Use when producing cells in-house (replace the cells line).
+UP-LFP,upstream,Cell materials,Cathode active material (LFP),2842.90.9050,1,1300,kwh,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,cathode|mineral|battery,,
+UP-AAM,upstream,Cell materials,Anode active material (synthetic graphite),3801.10.5090,1,450,kwh,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,graphite|mineral|battery,,"No US AD/CVD order (ITC negative, 12 Mar 2026)."
+UP-NGR,upstream,Cell materials,Natural graphite (spherical/coated),2504.10.5000,1,120,kwh,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,graphite|mineral|battery,,
+UP-ELY,upstream,Cell materials,Electrolyte,3824.99.9397,1,220,kwh,KR,PL,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|mineral,,
+UP-SEP,upstream,Cell materials,Separator film,3920.10.0000,1,160,kwh,JP,PL,LOCAL,CN,CN,CN,CN,FCA,ocean,battery,,
+UP-CUF,upstream,Cell materials,Copper foil,7410.11.0000,1,240,kwh,KR,LOCAL,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|steel_al,,
+UP-ALF,upstream,Cell materials,Aluminium foil,7607.11.6090,1,80,kwh,KR,LOCAL,LOCAL,CN,CN,CN,CN,FCA,ocean,battery|aluminium|steel_al,,
+UP-LIOH,upstream,Refined minerals,Lithium hydroxide,2825.20.0000,1,330,kwh,CN,CN,CN,CN,CN,CN,CN,FCA,ocean,mineral|battery,,
+UP-NISO4,upstream,Refined minerals,Nickel sulphate,2833.24.0000,1,310,kwh,ID,ID,ID,ID,ID,ID,ID,FCA,ocean,mineral|battery,,
+EP-STATOR,powertrain,E-motor,Stator assembly (hairpin),8503.00.6500,1,280,,MX,LOCAL,LOCAL,CN,CN,CN,CN,FCA,land,powertrain,core,
+EP-ROTOR,powertrain,E-motor,Rotor assembly,8503.00.6500,1,160,,MX,LOCAL,LOCAL,CN,CN,CN,CN,FCA,land,powertrain,core,
+EP-MAG,powertrain,E-motor,NdFeB permanent magnets,8505.11.0070,1,170,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,air,powertrain|magnet|mineral,core,China licenses exports of medium/heavy rare-earth magnets.
+EP-WIRE,powertrain,E-motor,Hairpin copper winding wire,8544.11.0050,1,90,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,powertrain|steel_al,core,
+EP-HOUS,powertrain,E-motor,Motor housing (aluminium HPDC),8503.00.9520,1,160,,MX,LOCAL,LOCAL,CN,CN,CN,CN,FCA,land,powertrain|aluminium|steel_al,core,
+EP-GEAR,powertrain,Reduction drive,Reduction gearbox (gear set + housing),8708.40.1110,1,420,,JP,DE,LOCAL,CN,CN,ES,TR,FCA,ocean,powertrain|core,core,USMCA core part (transmission).
+EP-DIFF,powertrain,Reduction drive,Differential + half shafts,8708.50.5110,1,260,,MX,DE,LOCAL,CN,LOCAL,ES,TR,FCA,land,powertrain|core|steel_al,core,USMCA core part (axles).
+EP-BRG,powertrain,Reduction drive,Ball bearings (e-motor),8482.10.5052,1,35,,JP,DE,LOCAL,CN,CN,DE,DE,FCA,ocean,powertrain,core,
+EP-TRB,powertrain,Reduction drive,Tapered roller bearings,8482.20.0040,1,30,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,powertrain,core,US AD order A-570-601 on China (92.84%).
+EP-RES,powertrain,E-motor,Resolver / rotor position sensor,8543.70.9860,1,25,,JP,JP,LOCAL,JP,JP,JP,JP,FCA,air,powertrain|electronics,core,
+EP-INV,powertrain,Power electronics,Traction inverter (SiC),8504.40.9578,1,780,,DE,DE,LOCAL,CN,CN,DE,DE,FCA,ocean,powertrain|electronics,core,
+EP-SIC,powertrain,Power electronics,SiC power module (for in-house inverter),8541.29.0055,1,300,,US,DE,LOCAL,CN,CN,DE,DE,FCA,air,powertrain|electronics,,Alternative to buying the inverter complete.
+EP-PUMP,powertrain,E-drive cooling,E-drive oil pump,8413.70.2090,1,55,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,powertrain,core,
+EP-OCOOL,powertrain,E-drive cooling,E-drive oil cooler,8419.50.5000,1,40,,MX,DE,LOCAL,CN,CN,CN,CN,FCA,land,powertrain|aluminium,core,
+CH-OBC,charging,On-board charging,On-board charger 11 kW,8504.40.9580,1,380,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,electronics|charging,core,
+CH-DCDC,charging,Power conversion,DC-DC converter,8504.40.9580,1,160,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,electronics|charging,core,
+CH-PDU,charging,HV distribution,Power distribution unit / HV junction box,8537.10.9170,1,210,,MX,DE,LOCAL,CN,CN,CN,CN,FCA,land,electronics|charging,core,
+CH-INLET,charging,Charge port,Charge inlet (CCS / NACS) with leads,8536.69.8000,1,95,,MX,DE,LOCAL,CN,CN,CN,CN,FCA,land,charging,core,
+CH-HVC,charging,HV distribution,HV cables & harness (copper),8544.42.9090,1,240,,MX,PL,LOCAL,CN,CN,LOCAL,CN,FCA,land,charging|steel_al,core,
+CH-EVSE,charging,Accessories,Portable charge cable (EVSE),8544.42.9090,1,150,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,charging,,Accessory; include if shipped with the vehicle.
+TH-HVAC,thermal,Cabin,Heat-pump HVAC module,8415.20.0000,1,520,,MX,CZ,LOCAL,CN,LOCAL,ES,TR,FCA,land,thermal,core,
+TH-COMP,thermal,Refrigerant,Electric A/C compressor,8414.30.8030,1,360,,JP,JP,LOCAL,CN,CN,JP,JP,FCA,ocean,thermal,core,
+TH-CHIL,thermal,Battery thermal,Battery chiller,8419.50.5000,1,85,,MX,CZ,LOCAL,CN,CN,ES,TR,FCA,land,thermal|aluminium,core,
+TH-PTC,thermal,Battery thermal,HV coolant heater (PTC),8516.29.0090,1,140,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,thermal,core,
+TH-PUMP,thermal,Coolant loop,Electric coolant pumps (x3),8413.70.2090,1,120,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,thermal,core,
+TH-VALVE,thermal,Coolant loop,Multi-way coolant valve,8481.80.9025,1,95,,CN,DE,LOCAL,CN,CN,CN,CN,FCA,ocean,thermal,core,
+TH-RAD,thermal,Front end,Front-end radiator module,8708.91.5000,1,180,,MX,CZ,LOCAL,CN,LOCAL,ES,TR,FCA,land,thermal|aluminium,core,
+TH-LINE,thermal,Refrigerant,Refrigerant lines (aluminium),7608.20.0090,1,70,,MX,CZ,LOCAL,CN,LOCAL,ES,TR,FCA,land,thermal|aluminium|steel_al,core,
+TH-HOSE,thermal,Coolant loop,Coolant hoses,4009.42.0050,1,60,,MX,PL,LOCAL,CN,LOCAL,LOCAL,CN,FCA,land,thermal,core,
+BD-BIW,body,Body-in-white,BIW stampings & sub-assemblies (steel),8708.29.2500,1,1250,,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,FCA,land,body|core|steel_al,core,USMCA core part (body); counts toward the 70% North American steel rule.
+BD-CAST,body,Body-in-white,Rear mega-casting (aluminium HPDC),8708.29.5190,1,650,,LOCAL,LOCAL,LOCAL,CN,LOCAL,ES,TR,FCA,land,body|core|steel_al|aluminium,core,
+BD-CLOS,body,Closures,"Closures (doors, hood, tailgate)",8708.29.5190,1,780,,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,FCA,land,body|core|steel_al,core,
+CS-SUSP,body,Suspension,Front & rear suspension modules,8708.80.6590,1,900,,MX,DE,LOCAL,LOCAL,LOCAL,ES,TR,FCA,land,chassis|core|steel_al,core,USMCA core part (suspension).
+CS-BRAKE,body,Brakes,"Brake system (calipers, discs, brake-by-wire)",8708.30.5090,1,520,,MX,DE,LOCAL,LOCAL,LOCAL,ES,TR,FCA,land,chassis|steel_al,core,
+CS-EPS,body,Steering,Electric power steering,8708.94.5000,1,480,,MX,DE,LOCAL,JP,LOCAL,ES,TR,FCA,land,chassis|core,core,USMCA core part (steering).
+CS-WHEEL,body,Wheels & tyres,Aluminium alloy wheels (x4),8708.70.4548,1,440,,CN,TR,LOCAL,CN,LOCAL,LOCAL,CN,FCA,ocean,chassis|aluminium|steel_al,core,"EU anti-dumping on Chinese aluminium wheels (22.3%), extended to Morocco."
+CS-TYRE,body,Wheels & tyres,Tyres (x4),4011.10.1070,1,360,,TH,DE,LOCAL,LOCAL,LOCAL,ES,TH,FCA,ocean,chassis|adcvd_risk,core,"US AD/CVD on passenger tyres from CN, KR, TW, TH, VN (company-specific)."
+BD-BUMP,body,Exterior,Bumper systems,8708.10.6050,1,260,,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,FCA,land,body,core,
+BD-WIND,body,Glazing,Windscreen (laminated),7007.21.1110,1,160,,MX,DE,LOCAL,LOCAL,LOCAL,ES,TR,FCA,land,body,core,
+BD-GLASS,body,Glazing,Side & back glass (tempered),7007.11.0010,1,200,,MX,DE,LOCAL,LOCAL,LOCAL,ES,TR,FCA,land,body,core,
+BD-SEAT,body,Interior,Seats (complete sets),9401.20.0000,1,1400,,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,FCA,land,body,core,Just-in-sequence seats are almost always local.
+BD-BELT,body,Safety,Seat belts,8708.21.0000,1,90,,MX,RO,LOCAL,LOCAL,LOCAL,LOCAL,TR,FCA,land,body,core,
+BD-AIRB,body,Safety,Airbag modules,8708.95.0500,1,380,,MX,RO,LOCAL,LOCAL,LOCAL,LOCAL,TR,FCA,land,body,core,
+BD-TRIM,body,Interior,Interior trim & IP carrier,3926.30.5000,1,620,,MX,CZ,LOCAL,LOCAL,LOCAL,LOCAL,LOCAL,FCA,land,body,core,
+BD-LAMP,body,Exterior,LED headlamps & tail lamps,8512.20.2040,1,520,,MX,CZ,LOCAL,LOCAL,LOCAL,ES,TR,FCA,land,body|electronics,core,
+BD-FAST,body,Body-in-white,Body fasteners,7318.15.8085,1,120,,CN,DE,LOCAL,CN,LOCAL,ES,TR,FCA,ocean,body|steel_al,core,EU anti-dumping on Chinese steel fasteners (up to 86.5%).
+BD-HAR,body,Electrical,Body & chassis wiring harness (LV),8544.30.0000,1,650,,MX,MA,LOCAL,LOCAL,LOCAL,LOCAL,CN,FCA,land,body|electronics,core,"Labour-intensive: Mexico, Morocco, Romania, Serbia clusters."
+BD-MISC,body,Other,Other parts & accessories,8708.99.8180,1,900,,MX,DE,LOCAL,LOCAL,LOCAL,ES,TR,FCA,land,body,core,
+AD-COMP,adas,Compute,Central compute / ADAS domain controller,8471.50.0150,1,650,,TW,TW,TW,TW,TW,TW,TW,FCA,air,adas|electronics|vcs,core,ADS software from PRC-linked suppliers is barred in the US from MY2027.
+AD-HEAD,adas,Infotainment,Cockpit controller / head unit (with tuner),8527.21.4080,1,420,,MX,DE,LOCAL,CN,CN,CN,CN,FCA,land,adas|electronics|vcs,core,EU 14% on car radios: classification and design matter.
+AD-DISP,adas,Displays,Centre display 15-inch (complete monitor),8528.59.3350,1,320,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,adas|electronics,core,Tariff-engineering lever: import as a display module (8524) at 0% in the EU.
+AD-DMOD,adas,Displays,Centre display module (panel only),8524.11.9000,1,260,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,ocean,adas|electronics,,Alternative to the complete monitor; housing and driver board added locally.
+AD-CLUS,adas,Displays,Driver display / instrument cluster,9029.20.4080,1,160,,MX,DE,LOCAL,CN,CN,CN,CN,FCA,land,adas|electronics,core,
+AD-CAM,adas,Sensors,Cameras (x8),8525.89.5050,1,240,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,air,adas|electronics,core,
+AD-RAD,adas,Sensors,Radar sensors (x5),8526.10.0040,1,350,,DE,DE,LOCAL,CN,CN,DE,DE,FCA,air,adas|electronics,core,
+AD-LIDAR,adas,Sensors,LiDAR,9031.49.9000,1,500,,CN,CN,LOCAL,CN,CN,CN,CN,FCA,air,adas|electronics,,Optional; classification varies.
+AD-TCU,adas,Connectivity,5G telematics control unit,8517.62.0090,1,180,,MX,DE,LOCAL,CN,CN,CN,CN,FCA,land,adas|electronics|vcs,core,Vehicle-connectivity hardware: US Connected Vehicles rule.
+AD-SPK,adas,Audio,Audio speakers,8518.22.0000,1,160,,MX,HU,LOCAL,CN,CN,CN,CN,FCA,land,adas,core,
+AD-ZONE,adas,E/E architecture,Zone / body controllers,8537.10.9170,1,360,,MX,DE,LOCAL,CN,CN,CN,CN,FCA,land,adas|electronics,core,
+AD-MCU,adas,E/E architecture,Automotive MCUs / SoCs (for in-house ECUs),8542.31.0025,1,220,,TW,TW,TW,TW,TW,TW,TW,FCA,air,adas|electronics,,

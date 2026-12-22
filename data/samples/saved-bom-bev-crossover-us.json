@@ -1,0 +1,2321 @@
+{
+ "snapshot": {
+  "built_at": "2026-12-22T04:00:00Z",
+  "counts": {
+   "agreements": 48,
+   "automaker_plants": 146,
+   "automakers": 20,
+   "components": 656,
+   "flags": 38,
+   "hs_lines": 375,
+   "library_parts": 84,
+   "measures": 24,
+   "sources": 155,
+   "teardown_links": 389,
+   "timeline_events": 72,
+   "vehicle_markets": 16
+  },
+  "dataset_hashes": {
+   "agreements": "594bb33f1919cc51e0bd87c67aaf117e8214b286ece9707ff86b1123f2ce87f3",
+   "automakers": "6f5da883d94c1ed09382a0c02494f5f23b7ceb75806f996c707f970e756a47ea",
+   "components": "1c605a98cb351066de8b4bea1844eedcbe9991832cc295efaec9bd0e54702fbb",
+   "countries": "1443961f2d78dbcbb439e528995121b6b20d407acbd01d9a4ae32fa6128406e9",
+   "hs_catalog": "4b3ea4f8b7a5e7e85c0854131fe80941440d768ee69ce47889871d2a5a3fddbd",
+   "hs_code_changes": "60b1f2016cab8f90ef35e3586ed60d15c48ff7ac70a94a84e3ca8025ef7a5f70",
+   "library": "95e4f337cc1ec08396ab3a822d9005861ab7b06aaeb121a2dd7b37c4a1c68425",
+   "measures": "c45a89541774fc6820548d2ab7f8bf89af723f624b1cd9fff300868352d7343f",
+   "programs_flags": "82e813cfc13dc0df5032d1e6e1e7054784aa287f9f9b2785acfa516ff23eece1",
+   "roadmap": "c5b502c1388a17e9be6ff346e93e406f6b3975b28b8198383f8b59f844afef97",
+   "search_terms": "1696bf7b66542627b89a00f366db4ecf2e7cedd334033ca018a70bee37278e43",
+   "sources": "99bd91f328f1d36a8ebfd7b7b45e15c6dbe335fa585777ae0b5e3b92b8212ffc",
+   "teardowns": "845edff57a23bf215ee03155e9c7336912f46fffb743fab984a996594b8fab22",
+   "vehicle_rates": "2aaf7a7db3d9eaa8ab69d5aea3b52b1bb6e64377eb064c5f7488d5b2725f56fa"
+  },
+  "edition": "open",
+  "label": "Data v2026.12.22",
+  "measure_confidence": {
+   "curated": 9,
+   "estimate": 1,
+   "official": 10,
+   "secondary": 4
+  },
+  "mode": "live-refresh",
+  "pulled_at": "2026-12-22",
+  "refresh": {
+   "connectors": {
+    "ca": {
+     "edition": "T2026-3 (1 December 2026)",
+     "errors": 0,
+     "lines": 375,
+     "schedule_lines": 7372
+    },
+    "cn": {
+     "edition": "2026",
+     "errors": 0,
+     "lines": 375,
+     "schedule_lines": 8972
+    },
+    "eu": {
+     "errors": 0,
+     "lines": 375
+    },
+    "fr": {
+     "documents": 0,
+     "errors": 0,
+     "since": "2026-12-21",
+     "touching_catalog": 0
+    },
+    "jp": {
+     "edition": "2026-12-03",
+     "errors": 1,
+     "lines": 374,
+     "schedule_lines": 4522
+    },
+    "mx": {
+     "edition": "tariff as amended on 13-10-2026",
+     "errors": 0,
+     "lines": 375,
+     "schedule_lines": 8133
+    },
+    "uk": {
+     "errors": 0,
+     "lines": 375
+    },
+    "us": {
+     "errors": 0,
+     "lines": 374
+    }
+   },
+   "error_list": [],
+   "errors": 0,
+   "federal_register": [],
+   "live_lines": {
+    "CA": 375,
+    "CN": 375,
+    "EU": 375,
+    "JP": 374,
+    "MX": 375,
+    "UK": 375,
+    "US": 374
+   },
+   "refreshed_at": "2026-12-22T02:28:24Z"
+  },
+  "schema_version": 3,
+  "snapshot_hash": "26a14b7dadc2934efdca6dfc79f6df8514a4c29da5d4be00aa2314eb72ced70e",
+  "snapshot_id": "2026.12.22-r1",
+  "source_verification": {
+   "curated": 20,
+   "official": 56,
+   "secondary": 79
+  },
+  "version": "v2026.12.22",
+  "warnings": []
+ },
+ "plants": null,
+ "program": {
+  "name": "BEV crossover – 75 kWh",
+  "assembly": "US",
+  "plant2": "",
+  "markets": [
+   {
+    "code": "US",
+    "plant": 1
+   },
+   {
+    "code": "CA",
+    "plant": 1
+   },
+   {
+    "code": "MX",
+    "plant": 1
+   }
+  ],
+  "vehicle": {
+   "vtype": "BEV",
+   "vclass": "passenger",
+   "kwh": 75,
+   "chemistry": "NMC",
+   "oem": "OTHER"
+  },
+  "sop_year": 2027,
+  "eval_date": "2026-12-22"
+ },
+ "overall": {
+  "rate": 6.950277923439958,
+  "bestRate": 3.1965565460583814,
+  "parts": 69,
+  "withLowerTariffCountry": 19
+ },
+ "systems": [
+  {
+   "id": "battery",
+   "name": "Battery & BMS",
+   "rate": 5.295894576786619,
+   "bestRate": 1.6675114039533705,
+   "subsystems": [
+    {
+     "name": "Cells",
+     "codes": [
+      "8507.60.0010"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Modules",
+     "codes": [
+      "8507.90.8000",
+      "8538.90.8180"
+     ],
+     "rate": 15.726027397260275,
+     "bestRate": 4.794520547945205
+    },
+    {
+     "name": "BMS",
+     "codes": [
+      "8537.10.9170",
+      "8536.10.0040"
+     ],
+     "rate": 49.6256,
+     "bestRate": 14.64
+    },
+    {
+     "name": "Pack structure",
+     "codes": [
+      "8507.90.8000",
+      "3506.91.5000",
+      "7318.15.8085"
+     ],
+     "rate": 3.2115384615384617,
+     "bestRate": 1.9230769230769231
+    },
+    {
+     "name": "Pack thermal",
+     "codes": [
+      "8507.90.8000",
+      "3910.00.0000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Pack harness",
+     "codes": [
+      "8544.42.9090"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "LV battery",
+     "codes": [
+      "8507.60.0090"
+     ],
+     "rate": 53.4,
+     "bestRate": 15
+    }
+   ]
+  },
+  {
+   "id": "powertrain",
+   "name": "E-Powertrain",
+   "rate": 11.87872255489022,
+   "bestRate": 6.721556886227545,
+   "subsystems": [
+    {
+     "name": "E-motor",
+     "codes": [
+      "8503.00.6500",
+      "8505.11.0070",
+      "8544.11.0050",
+      "8503.00.9520",
+      "8543.70.9860"
+     ],
+     "rate": 9.728248587570622,
+     "bestRate": 1.3700564971751412
+    },
+    {
+     "name": "Reduction drive",
+     "codes": [
+      "8708.40.1110",
+      "8708.50.5110",
+      "8482.10.5052",
+      "8482.20.0040"
+     ],
+     "rate": 15.146577181208055,
+     "bestRate": 9.765100671140939
+    },
+    {
+     "name": "Power electronics",
+     "codes": [
+      "8504.40.9578"
+     ],
+     "rate": 10,
+     "bestRate": 10
+    },
+    {
+     "name": "E-drive cooling",
+     "codes": [
+      "8413.70.2090",
+      "8419.50.5000"
+     ],
+     "rate": 21.710526315789473,
+     "bestRate": 5.7894736842105265
+    }
+   ]
+  },
+  {
+   "id": "charging",
+   "name": "Charging & Power Electronics",
+   "rate": 18.663594470046082,
+   "bestRate": 6.221198156682028,
+   "subsystems": [
+    {
+     "name": "On-board charging",
+     "codes": [
+      "8504.40.9580"
+     ],
+     "rate": 37.5,
+     "bestRate": 12.5
+    },
+    {
+     "name": "Power conversion",
+     "codes": [
+      "8504.40.9580"
+     ],
+     "rate": 37.5,
+     "bestRate": 12.5
+    },
+    {
+     "name": "HV distribution",
+     "codes": [
+      "8537.10.9170",
+      "8544.42.9090"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Charge port",
+     "codes": [
+      "8536.69.8000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    }
+   ]
+  },
+  {
+   "id": "thermal",
+   "name": "Thermal",
+   "rate": 13.958588957055214,
+   "bestRate": 8.067484662576687,
+   "subsystems": [
+    {
+     "name": "Cabin",
+     "codes": [
+      "8415.20.0000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Refrigerant",
+     "codes": [
+      "8414.30.8030",
+      "7608.20.0090"
+     ],
+     "rate": 20.697674418604652,
+     "bestRate": 20.697674418604652
+    },
+    {
+     "name": "Battery thermal",
+     "codes": [
+      "8419.50.5000",
+      "8516.29.0090"
+     ],
+     "rate": 24.88888888888889,
+     "bestRate": 9.333333333333334
+    },
+    {
+     "name": "Coolant loop",
+     "codes": [
+      "8413.70.2090",
+      "8481.80.9025",
+      "4009.42.0050"
+     ],
+     "rate": 30.009090909090908,
+     "bestRate": 7.818181818181818
+    },
+    {
+     "name": "Front end",
+     "codes": [
+      "8708.91.5000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "name": "Body, Chassis & BIW",
+   "rate": 4.078651685393258,
+   "bestRate": 1.6853932584269662,
+   "subsystems": [
+    {
+     "name": "Body-in-white",
+     "codes": [
+      "8708.29.2500",
+      "8708.29.5190",
+      "7318.15.8085"
+     ],
+     "rate": 4.96039603960396,
+     "bestRate": 2.9702970297029703
+    },
+    {
+     "name": "Closures",
+     "codes": [
+      "8708.29.5190"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Suspension",
+     "codes": [
+      "8708.80.6590"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Brakes",
+     "codes": [
+      "8708.30.5090"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Steering",
+     "codes": [
+      "8708.94.5000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Wheels & tyres",
+     "codes": [
+      "8708.70.4548",
+      "4011.10.1070"
+     ],
+     "rate": 41.925,
+     "bestRate": 15
+    },
+    {
+     "name": "Exterior",
+     "codes": [
+      "8708.10.6050",
+      "8512.20.2040"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Glazing",
+     "codes": [
+      "7007.21.1110",
+      "7007.11.0010"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Interior",
+     "codes": [
+      "9401.20.0000",
+      "3926.30.5000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Safety",
+     "codes": [
+      "8708.21.0000",
+      "8708.95.0500"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Electrical",
+     "codes": [
+      "8544.30.0000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Other",
+     "codes": [
+      "8708.99.8180"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    }
+   ]
+  },
+  {
+   "id": "adas",
+   "name": "ADAS, Infotainment & Cockpit",
+   "rate": 10.651408450704226,
+   "bestRate": 7.130281690140845,
+   "subsystems": [
+    {
+     "name": "Compute",
+     "codes": [
+      "8471.50.0150"
+     ],
+     "rate": 15,
+     "bestRate": 15
+    },
+    {
+     "name": "Infotainment",
+     "codes": [
+      "8527.21.4080"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Displays",
+     "codes": [
+      "8528.59.3350",
+      "9029.20.4080"
+     ],
+     "rate": 16.666666666666668,
+     "bestRate": 8.333333333333334
+    },
+    {
+     "name": "Sensors",
+     "codes": [
+      "8525.89.5050",
+      "8526.10.0040"
+     ],
+     "rate": 21.1864406779661,
+     "bestRate": 11.016949152542374
+    },
+    {
+     "name": "Connectivity",
+     "codes": [
+      "8517.62.0090"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "Audio",
+     "codes": [
+      "8518.22.0000"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    },
+    {
+     "name": "E/E architecture",
+     "codes": [
+      "8537.10.9170"
+     ],
+     "rate": 0,
+     "bestRate": 0
+    }
+   ]
+  }
+ ],
+ "markets": [
+  {
+   "code": "US",
+   "name": "United States",
+   "vehicleRate": 0,
+   "pref": null,
+   "domestic": true,
+   "blocked": false
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "vehicleRate": 18.747,
+   "pref": "USMCA",
+   "domestic": false,
+   "blocked": false
+  },
+  {
+   "code": "MX",
+   "name": "Mexico",
+   "vehicleRate": 0,
+   "pref": "USMCA",
+   "domestic": false,
+   "blocked": false
+  }
+ ],
+ "lines": [
+  {
+   "id": "BAT-CELL",
+   "name": "Li-ion cells (NMC prismatic) – traction",
+   "system": "battery",
+   "subsystem": "Cells",
+   "hs": "8507.60.0010",
+   "importCode": "8507.60.0010",
+   "codeScheme": "US HTS",
+   "hs6": "8507.60",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-MOD",
+   "name": "Module hardware (end plates, compression, frames)",
+   "system": "battery",
+   "subsystem": "Modules",
+   "hs": "8507.90.8000",
+   "importCode": "8507.90.8000",
+   "codeScheme": "US HTS",
+   "hs6": "8507.90",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-CCS",
+   "name": "Cell-contacting system / busbars",
+   "system": "battery",
+   "subsystem": "Modules",
+   "hs": "8538.90.8180",
+   "importCode": "8538.90.8180",
+   "codeScheme": "US HTS",
+   "hs6": "8538.90",
+   "origin": "CN",
+   "rate": 41,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 12.5
+  },
+  {
+   "id": "BAT-BMS",
+   "name": "Battery management system (main + cell-monitoring boards)",
+   "system": "battery",
+   "subsystem": "BMS",
+   "hs": "8537.10.9170",
+   "importCode": "8537.10.9170",
+   "codeScheme": "US HTS",
+   "hs6": "8537.10",
+   "origin": "CN",
+   "rate": 52.7,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 25
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "BAT-BDU",
+   "name": "Battery disconnect unit (contactors + current sensor)",
+   "system": "battery",
+   "subsystem": "BMS",
+   "hs": "8537.10.9170",
+   "importCode": "8537.10.9170",
+   "codeScheme": "US HTS",
+   "hs6": "8537.10",
+   "origin": "CN",
+   "rate": 52.7,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 25
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "BAT-FUSE",
+   "name": "HV pyro-fuse",
+   "system": "battery",
+   "subsystem": "BMS",
+   "hs": "8536.10.0040",
+   "importCode": "8536.10.0040",
+   "codeScheme": "US HTS",
+   "hs6": "8536.10",
+   "origin": "DE",
+   "rate": 10,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-FL301",
+     "add": 7.3
+    }
+   ],
+   "lowestTariffOrigin": "DE",
+   "lowestTariffRate": 10
+  },
+  {
+   "id": "BAT-ENCL",
+   "name": "Battery enclosure (aluminium extrusion tray)",
+   "system": "battery",
+   "subsystem": "Pack structure",
+   "hs": "8507.90.8000",
+   "importCode": "8507.90.8000",
+   "codeScheme": "US HTS",
+   "hs6": "8507.90",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-LID",
+   "name": "Pack lid (steel / composite)",
+   "system": "battery",
+   "subsystem": "Pack structure",
+   "hs": "8507.90.8000",
+   "importCode": "8507.90.8000",
+   "codeScheme": "US HTS",
+   "hs6": "8507.90",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-COOL",
+   "name": "Battery cooling plate (brazed aluminium)",
+   "system": "battery",
+   "subsystem": "Pack thermal",
+   "hs": "8507.90.8000",
+   "importCode": "8507.90.8000",
+   "codeScheme": "US HTS",
+   "hs6": "8507.90",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-TIM",
+   "name": "Thermal interface material / gap filler",
+   "system": "battery",
+   "subsystem": "Pack thermal",
+   "hs": "3910.00.0000",
+   "importCode": "3910.00.0000",
+   "codeScheme": "US HTS",
+   "hs6": "3910.00",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-ADH",
+   "name": "Structural adhesives",
+   "system": "battery",
+   "subsystem": "Pack structure",
+   "hs": "3506.91.5000",
+   "importCode": "3506.91.5000",
+   "codeScheme": "US HTS",
+   "hs6": "3506.91",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-HAR",
+   "name": "Pack internal LV/HV harness",
+   "system": "battery",
+   "subsystem": "Pack harness",
+   "hs": "8544.42.9090",
+   "importCode": "8544.42.9090",
+   "codeScheme": "US HTS",
+   "hs6": "8544.42",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BAT-FAST",
+   "name": "Pack fasteners",
+   "system": "battery",
+   "subsystem": "Pack structure",
+   "hs": "7318.15.8085",
+   "importCode": "7318.15.8085",
+   "codeScheme": "US HTS",
+   "hs6": "7318.15",
+   "origin": "CN",
+   "rate": 83.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-METALS",
+     "add": 50
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 50
+  },
+  {
+   "id": "BAT-12V",
+   "name": "12 V auxiliary battery (LFP)",
+   "system": "battery",
+   "subsystem": "LV battery",
+   "hs": "8507.60.0090",
+   "importCode": "8507.60.0090",
+   "codeScheme": "US HTS",
+   "hs6": "8507.60",
+   "origin": "CN",
+   "rate": 53.4,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 25
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "EP-STATOR",
+   "name": "Stator assembly (hairpin)",
+   "system": "powertrain",
+   "subsystem": "E-motor",
+   "hs": "8503.00.6500",
+   "importCode": "8503.00.6500",
+   "codeScheme": "US HTS",
+   "hs6": "8503.00",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "EP-ROTOR",
+   "name": "Rotor assembly",
+   "system": "powertrain",
+   "subsystem": "E-motor",
+   "hs": "8503.00.6500",
+   "importCode": "8503.00.6500",
+   "codeScheme": "US HTS",
+   "hs6": "8503.00",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "EP-MAG",
+   "name": "NdFeB permanent magnets",
+   "system": "powertrain",
+   "subsystem": "E-motor",
+   "hs": "8505.11.0070",
+   "importCode": "8505.11.0070",
+   "codeScheme": "US HTS",
+   "hs6": "8505.11",
+   "origin": "CN",
+   "rate": 27.1,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "EP-WIRE",
+   "name": "Hairpin copper winding wire",
+   "system": "powertrain",
+   "subsystem": "E-motor",
+   "hs": "8544.11.0050",
+   "importCode": "8544.11.0050",
+   "codeScheme": "US HTS",
+   "hs6": "8544.11",
+   "origin": "CN",
+   "rate": 41,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "DE",
+   "lowestTariffRate": 10
+  },
+  {
+   "id": "EP-HOUS",
+   "name": "Motor housing (aluminium HPDC)",
+   "system": "powertrain",
+   "subsystem": "E-motor",
+   "hs": "8503.00.9520",
+   "importCode": "8503.00.9520",
+   "codeScheme": "US HTS",
+   "hs6": "8503.00",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "EP-GEAR",
+   "name": "Reduction gearbox (gear set + housing)",
+   "system": "powertrain",
+   "subsystem": "Reduction drive",
+   "hs": "8708.40.1110",
+   "importCode": "8708.40.1110",
+   "codeScheme": "US HTS",
+   "hs6": "8708.40",
+   "origin": "JP",
+   "rate": 15,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "JP",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "EP-DIFF",
+   "name": "Differential + half shafts",
+   "system": "powertrain",
+   "subsystem": "Reduction drive",
+   "hs": "8708.50.5110",
+   "importCode": "8708.50.5110",
+   "codeScheme": "US HTS",
+   "hs6": "8708.50",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "EP-BRG",
+   "name": "Ball bearings (e-motor)",
+   "system": "powertrain",
+   "subsystem": "Reduction drive",
+   "hs": "8482.10.5052",
+   "importCode": "8482.10.5052",
+   "codeScheme": "US HTS",
+   "hs6": "8482.10",
+   "origin": "JP",
+   "rate": 15,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-CERT",
+     "add": 6
+    }
+   ],
+   "lowestTariffOrigin": "JP",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "EP-TRB",
+   "name": "Tapered roller bearings",
+   "system": "powertrain",
+   "subsystem": "Reduction drive",
+   "hs": "8482.20.0040",
+   "importCode": "8482.20.0040",
+   "codeScheme": "US HTS",
+   "hs6": "8482.20",
+   "origin": "CN",
+   "rate": 148.64,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 25
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-AD-TRB-CN",
+     "add": 92.84
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "EP-RES",
+   "name": "Resolver / rotor position sensor",
+   "system": "powertrain",
+   "subsystem": "E-motor",
+   "hs": "8543.70.9860",
+   "importCode": "8543.70.9860",
+   "codeScheme": "US HTS",
+   "hs6": "8543.70",
+   "origin": "JP",
+   "rate": 12.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-FL301",
+     "add": 9.9
+    }
+   ],
+   "lowestTariffOrigin": "JP",
+   "lowestTariffRate": 12.5
+  },
+  {
+   "id": "EP-INV",
+   "name": "Traction inverter (SiC)",
+   "system": "powertrain",
+   "subsystem": "Power electronics",
+   "hs": "8504.40.9578",
+   "importCode": "8504.40.9578",
+   "codeScheme": "US HTS",
+   "hs6": "8504.40",
+   "origin": "DE",
+   "rate": 10,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-FL301",
+     "add": 10
+    }
+   ],
+   "lowestTariffOrigin": "DE",
+   "lowestTariffRate": 10
+  },
+  {
+   "id": "EP-PUMP",
+   "name": "E-drive oil pump",
+   "system": "powertrain",
+   "subsystem": "E-drive cooling",
+   "hs": "8413.70.2090",
+   "importCode": "8413.70.2090",
+   "codeScheme": "US HTS",
+   "hs6": "8413.70",
+   "origin": "CN",
+   "rate": 37.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "DE",
+   "lowestTariffRate": 10
+  },
+  {
+   "id": "EP-OCOOL",
+   "name": "E-drive oil cooler",
+   "system": "powertrain",
+   "subsystem": "E-drive cooling",
+   "hs": "8419.50.5000",
+   "importCode": "8419.50.5000",
+   "codeScheme": "US HTS",
+   "hs6": "8419.50",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "CH-OBC",
+   "name": "On-board charger 11 kW",
+   "system": "charging",
+   "subsystem": "On-board charging",
+   "hs": "8504.40.9580",
+   "importCode": "8504.40.9580",
+   "codeScheme": "US HTS",
+   "hs6": "8504.40",
+   "origin": "CN",
+   "rate": 37.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 12.5
+  },
+  {
+   "id": "CH-DCDC",
+   "name": "DC-DC converter",
+   "system": "charging",
+   "subsystem": "Power conversion",
+   "hs": "8504.40.9580",
+   "importCode": "8504.40.9580",
+   "codeScheme": "US HTS",
+   "hs6": "8504.40",
+   "origin": "CN",
+   "rate": 37.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 12.5
+  },
+  {
+   "id": "CH-PDU",
+   "name": "Power distribution unit / HV junction box",
+   "system": "charging",
+   "subsystem": "HV distribution",
+   "hs": "8537.10.9170",
+   "importCode": "8537.10.9170",
+   "codeScheme": "US HTS",
+   "hs6": "8537.10",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "CH-INLET",
+   "name": "Charge inlet (CCS / NACS) with leads",
+   "system": "charging",
+   "subsystem": "Charge port",
+   "hs": "8536.69.8000",
+   "importCode": "8536.69.8000",
+   "codeScheme": "US HTS",
+   "hs6": "8536.69",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "CH-HVC",
+   "name": "HV cables & harness (copper)",
+   "system": "charging",
+   "subsystem": "HV distribution",
+   "hs": "8544.42.9090",
+   "importCode": "8544.42.9090",
+   "codeScheme": "US HTS",
+   "hs6": "8544.42",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "TH-HVAC",
+   "name": "Heat-pump HVAC module",
+   "system": "thermal",
+   "subsystem": "Cabin",
+   "hs": "8415.20.0000",
+   "importCode": "8415.20.0000",
+   "codeScheme": "US HTS",
+   "hs6": "8415.20",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "TH-COMP",
+   "name": "Electric A/C compressor",
+   "system": "thermal",
+   "subsystem": "Refrigerant",
+   "hs": "8414.30.8030",
+   "importCode": "8414.30.8030",
+   "codeScheme": "US HTS",
+   "hs6": "8414.30",
+   "origin": "JP",
+   "rate": 15,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 15
+    }
+   ],
+   "lowestTariffOrigin": "JP",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "TH-CHIL",
+   "name": "Battery chiller",
+   "system": "thermal",
+   "subsystem": "Battery thermal",
+   "hs": "8419.50.5000",
+   "importCode": "8419.50.5000",
+   "codeScheme": "US HTS",
+   "hs6": "8419.50",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "TH-PTC",
+   "name": "HV coolant heater (PTC)",
+   "system": "thermal",
+   "subsystem": "Battery thermal",
+   "hs": "8516.29.0090",
+   "importCode": "8516.29.0090",
+   "codeScheme": "US HTS",
+   "hs6": "8516.29",
+   "origin": "CN",
+   "rate": 40,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-METALS",
+     "add": 11.3
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "TH-PUMP",
+   "name": "Electric coolant pumps (x3)",
+   "system": "thermal",
+   "subsystem": "Coolant loop",
+   "hs": "8413.70.2090",
+   "importCode": "8413.70.2090",
+   "codeScheme": "US HTS",
+   "hs6": "8413.70",
+   "origin": "CN",
+   "rate": 37.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "DE",
+   "lowestTariffRate": 10
+  },
+  {
+   "id": "TH-VALVE",
+   "name": "Multi-way coolant valve",
+   "system": "thermal",
+   "subsystem": "Coolant loop",
+   "hs": "8481.80.9025",
+   "importCode": "8481.80.9025",
+   "codeScheme": "US HTS",
+   "hs6": "8481.80",
+   "origin": "CN",
+   "rate": 39.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "DE",
+   "lowestTariffRate": 10
+  },
+  {
+   "id": "TH-RAD",
+   "name": "Front-end radiator module",
+   "system": "thermal",
+   "subsystem": "Front end",
+   "hs": "8708.91.5000",
+   "importCode": "8708.91.5000",
+   "codeScheme": "US HTS",
+   "hs6": "8708.91",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "TH-LINE",
+   "name": "Refrigerant lines (aluminium)",
+   "system": "thermal",
+   "subsystem": "Refrigerant",
+   "hs": "7608.20.0090",
+   "importCode": "7608.20.0090",
+   "codeScheme": "US HTS",
+   "hs6": "7608.20",
+   "origin": "MX",
+   "rate": 50,
+   "pref": "USMCA",
+   "layers": [
+    {
+     "id": "US-232-METALS",
+     "add": 50
+    }
+   ],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 50
+  },
+  {
+   "id": "TH-HOSE",
+   "name": "Coolant hoses",
+   "system": "thermal",
+   "subsystem": "Coolant loop",
+   "hs": "4009.42.0050",
+   "importCode": "4009.42.0050",
+   "codeScheme": "US HTS",
+   "hs6": "4009.42",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-BIW",
+   "name": "BIW stampings & sub-assemblies (steel)",
+   "system": "body",
+   "subsystem": "Body-in-white",
+   "hs": "8708.29.2500",
+   "importCode": "8708.29.2500",
+   "codeScheme": "US HTS",
+   "hs6": "8708.29",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-CAST",
+   "name": "Rear mega-casting (aluminium HPDC)",
+   "system": "body",
+   "subsystem": "Body-in-white",
+   "hs": "8708.29.5190",
+   "importCode": "8708.29.5190",
+   "codeScheme": "US HTS",
+   "hs6": "8708.29",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-CLOS",
+   "name": "Closures (doors, hood, tailgate)",
+   "system": "body",
+   "subsystem": "Closures",
+   "hs": "8708.29.5190",
+   "importCode": "8708.29.5190",
+   "codeScheme": "US HTS",
+   "hs6": "8708.29",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "CS-SUSP",
+   "name": "Front & rear suspension modules",
+   "system": "body",
+   "subsystem": "Suspension",
+   "hs": "8708.80.6590",
+   "importCode": "8708.80.6590",
+   "codeScheme": "US HTS",
+   "hs6": "8708.80",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "CS-BRAKE",
+   "name": "Brake system (calipers, discs, brake-by-wire)",
+   "system": "body",
+   "subsystem": "Brakes",
+   "hs": "8708.30.5090",
+   "importCode": "8708.30.5090",
+   "codeScheme": "US HTS",
+   "hs6": "8708.30",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "CS-EPS",
+   "name": "Electric power steering",
+   "system": "body",
+   "subsystem": "Steering",
+   "hs": "8708.94.5000",
+   "importCode": "8708.94.5000",
+   "codeScheme": "US HTS",
+   "hs6": "8708.94",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "CS-WHEEL",
+   "name": "Aluminium alloy wheels (x4)",
+   "system": "body",
+   "subsystem": "Wheels & tyres",
+   "hs": "8708.70.4548",
+   "importCode": "8708.70.4548",
+   "codeScheme": "US HTS",
+   "hs6": "8708.70",
+   "origin": "CN",
+   "rate": 52.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 25
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "CS-TYRE",
+   "name": "Tyres (x4)",
+   "system": "body",
+   "subsystem": "Wheels & tyres",
+   "hs": "4011.10.1070",
+   "importCode": "4011.10.1070",
+   "codeScheme": "US HTS",
+   "hs6": "4011.10",
+   "origin": "TH",
+   "rate": 29,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 25
+    },
+    {
+     "id": "US-ADCVD-TIRES",
+     "add": 0
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "BD-BUMP",
+   "name": "Bumper systems",
+   "system": "body",
+   "subsystem": "Exterior",
+   "hs": "8708.10.6050",
+   "importCode": "8708.10.6050",
+   "codeScheme": "US HTS",
+   "hs6": "8708.10",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-WIND",
+   "name": "Windscreen (laminated)",
+   "system": "body",
+   "subsystem": "Glazing",
+   "hs": "7007.21.1110",
+   "importCode": "7007.21.1110",
+   "codeScheme": "US HTS",
+   "hs6": "7007.21",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-GLASS",
+   "name": "Side & back glass (tempered)",
+   "system": "body",
+   "subsystem": "Glazing",
+   "hs": "7007.11.0010",
+   "importCode": "7007.11.0010",
+   "codeScheme": "US HTS",
+   "hs6": "7007.11",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-SEAT",
+   "name": "Seats (complete sets)",
+   "system": "body",
+   "subsystem": "Interior",
+   "hs": "9401.20.0000",
+   "importCode": "9401.20.0000",
+   "codeScheme": "US HTS",
+   "hs6": "9401.20",
+   "origin": "US",
+   "rate": 0,
+   "pref": null,
+   "layers": [],
+   "lowestTariffOrigin": "US",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-BELT",
+   "name": "Seat belts",
+   "system": "body",
+   "subsystem": "Safety",
+   "hs": "8708.21.0000",
+   "importCode": "8708.21.0000",
+   "codeScheme": "US HTS",
+   "hs6": "8708.21",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-AIRB",
+   "name": "Airbag modules",
+   "system": "body",
+   "subsystem": "Safety",
+   "hs": "8708.95.0500",
+   "importCode": "8708.95.0500",
+   "codeScheme": "US HTS",
+   "hs6": "8708.95",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-TRIM",
+   "name": "Interior trim & IP carrier",
+   "system": "body",
+   "subsystem": "Interior",
+   "hs": "3926.30.5000",
+   "importCode": "3926.30.5000",
+   "codeScheme": "US HTS",
+   "hs6": "3926.30",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-LAMP",
+   "name": "LED headlamps & tail lamps",
+   "system": "body",
+   "subsystem": "Exterior",
+   "hs": "8512.20.2040",
+   "importCode": "8512.20.2040",
+   "codeScheme": "US HTS",
+   "hs6": "8512.20",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-FAST",
+   "name": "Body fasteners",
+   "system": "body",
+   "subsystem": "Body-in-white",
+   "hs": "7318.15.8085",
+   "importCode": "7318.15.8085",
+   "codeScheme": "US HTS",
+   "hs6": "7318.15",
+   "origin": "CN",
+   "rate": 83.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-METALS",
+     "add": 50
+    },
+    {
+     "id": "US-301-CN",
+     "add": 25
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 50
+  },
+  {
+   "id": "BD-HAR",
+   "name": "Body & chassis wiring harness (LV)",
+   "system": "body",
+   "subsystem": "Electrical",
+   "hs": "8544.30.0000",
+   "importCode": "8544.30.0000",
+   "codeScheme": "US HTS",
+   "hs6": "8544.30",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "BD-MISC",
+   "name": "Other parts & accessories",
+   "system": "body",
+   "subsystem": "Other",
+   "hs": "8708.99.8180",
+   "importCode": "8708.99.8180",
+   "codeScheme": "US HTS",
+   "hs6": "8708.99",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "AD-COMP",
+   "name": "Central compute / ADAS domain controller",
+   "system": "adas",
+   "subsystem": "Compute",
+   "hs": "8471.50.0150",
+   "importCode": "8471.50.0150",
+   "codeScheme": "US HTS",
+   "hs6": "8471.50",
+   "origin": "TW",
+   "rate": 15,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-232-AUTO-PARTS",
+     "add": 15
+    }
+   ],
+   "lowestTariffOrigin": "TW",
+   "lowestTariffRate": 15
+  },
+  {
+   "id": "AD-HEAD",
+   "name": "Cockpit controller / head unit (with tuner)",
+   "system": "adas",
+   "subsystem": "Infotainment",
+   "hs": "8527.21.4080",
+   "importCode": "8527.21.4080",
+   "codeScheme": "US HTS",
+   "hs6": "8527.21",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "AD-DISP",
+   "name": "Centre display 15-inch (complete monitor)",
+   "system": "adas",
+   "subsystem": "Displays",
+   "hs": "8528.59.3350",
+   "importCode": "8528.59.3350",
+   "codeScheme": "US HTS",
+   "hs6": "8528.59",
+   "origin": "CN",
+   "rate": 25,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 7.5
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 12.5
+  },
+  {
+   "id": "AD-CLUS",
+   "name": "Driver display / instrument cluster",
+   "system": "adas",
+   "subsystem": "Displays",
+   "hs": "9029.20.4080",
+   "importCode": "9029.20.4080",
+   "codeScheme": "US HTS",
+   "hs6": "9029.20",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "AD-CAM",
+   "name": "Cameras (x8)",
+   "system": "adas",
+   "subsystem": "Sensors",
+   "hs": "8525.89.5050",
+   "importCode": "8525.89.5050",
+   "codeScheme": "US HTS",
+   "hs6": "8525.89",
+   "origin": "CN",
+   "rate": 37.5,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-301-CN",
+     "add": 25
+    },
+    {
+     "id": "US-FL301",
+     "add": 12.5
+    }
+   ],
+   "lowestTariffOrigin": "KR",
+   "lowestTariffRate": 12.5
+  },
+  {
+   "id": "AD-RAD",
+   "name": "Radar sensors (x5)",
+   "system": "adas",
+   "subsystem": "Sensors",
+   "hs": "8526.10.0040",
+   "importCode": "8526.10.0040",
+   "codeScheme": "US HTS",
+   "hs6": "8526.10",
+   "origin": "DE",
+   "rate": 10,
+   "pref": null,
+   "layers": [
+    {
+     "id": "US-FL301",
+     "add": 10
+    }
+   ],
+   "lowestTariffOrigin": "DE",
+   "lowestTariffRate": 10
+  },
+  {
+   "id": "AD-TCU",
+   "name": "5G telematics control unit",
+   "system": "adas",
+   "subsystem": "Connectivity",
+   "hs": "8517.62.0090",
+   "importCode": "8517.62.0090",
+   "codeScheme": "US HTS",
+   "hs6": "8517.62",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "AD-SPK",
+   "name": "Audio speakers",
+   "system": "adas",
+   "subsystem": "Audio",
+   "hs": "8518.22.0000",
+   "importCode": "8518.22.0000",
+   "codeScheme": "US HTS",
+   "hs6": "8518.22",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  },
+  {
+   "id": "AD-ZONE",
+   "name": "Zone / body controllers",
+   "system": "adas",
+   "subsystem": "E/E architecture",
+   "hs": "8537.10.9170",
+   "importCode": "8537.10.9170",
+   "codeScheme": "US HTS",
+   "hs6": "8537.10",
+   "origin": "MX",
+   "rate": 0,
+   "pref": "USMCA",
+   "layers": [],
+   "lowestTariffOrigin": "MX",
+   "lowestTariffRate": 0
+  }
+ ],
+ "flags": [
+  {
+   "id": "F-UFLPA",
+   "severity": "serious",
+   "title": "UFLPA detention risk on China-linked battery and aluminium supply chains",
+   "detail": "CBP presumes goods with Xinjiang-linked inputs are made with forced labor. Batteries, aluminium and critical minerals are high-priority sectors. This is a detention risk, not a duty.",
+   "action": "Collect supply-chain tracing to raw material for these parts; prefer suppliers with audited, non-Xinjiang upstream supply.",
+   "date": "",
+   "sources": [
+    "SRC-UFLPA"
+   ],
+   "parts": [
+    "Cell-contacting system / busbars (China)",
+    "Battery management system (main + cell-monitoring boards) (China)",
+    "Battery disconnect unit (contactors + current sensor) (China)",
+    "Pack fasteners (China)",
+    "12 V auxiliary battery (LFP) (China)",
+    "NdFeB permanent magnets (China)",
+    "Aluminium alloy wheels (x4) (China)"
+   ],
+   "markets": [
+    "US"
+   ]
+  },
+  {
+   "id": "F-CN-EXPORT",
+   "severity": "warning",
+   "title": "China export controls on rare earths, graphite and battery technology",
+   "detail": "April 2025 licensing on 7 medium/heavy rare earths and magnets remains. The broader October 2025 controls are suspended until 10 Jan 2027 under the US–China truce (extension announced 10 Dec 2026).",
+   "action": "Hold 8–12 weeks of magnet/graphite safety stock and qualify a non-China source (Japan, Vietnam, US, EU recyclers).",
+   "date": "2027-01-10",
+   "sources": [
+    "SRC-CN-EXPORT-CTRL",
+    "SRC-US-CN-TRUCE"
+   ],
+   "parts": [
+    "NdFeB permanent magnets (China)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-301-EXCESS",
+   "severity": "warning",
+   "title": "Proposed: new US duties of up to 35% on goods from China and ten other economies",
+   "detail": "On 3 December 2026 the US Trade Representative proposed Section 301 duties for structural excess capacity: China up to 20%, Vietnam 35%, India 25%, Thailand, Malaysia and Indonesia 18%, and Japan, Korea, the EU, Taiwan and Switzerland 15% in total. Goods under Section 232 (cars, listed car parts, listed metals) would be exempt. These duties are not in the rates shown.",
+   "action": "Comments and hearing requests are due on 5 January 2027 and the hearing is on 25 January 2027. Test your parts that are outside Section 232 with a tariff shock in Scenarios.",
+   "date": "2027-01-05",
+   "sources": [
+    "SRC-FR-301-EXCESS"
+   ],
+   "parts": [
+    "Cell-contacting system / busbars (China)",
+    "Battery management system (main + cell-monitoring boards) (China)",
+    "Battery disconnect unit (contactors + current sensor) (China)",
+    "HV pyro-fuse (Germany)",
+    "Pack fasteners (China)",
+    "12 V auxiliary battery (LFP) (China)",
+    "NdFeB permanent magnets (China)",
+    "Hairpin copper winding wire (China)",
+    "Reduction gearbox (gear set + housing) (Japan)",
+    "Ball bearings (e-motor) (Japan)",
+    "Tapered roller bearings (China)",
+    "Resolver / rotor position sensor (Japan)",
+    "Traction inverter (SiC) (Germany)",
+    "E-drive oil pump (China)",
+    "On-board charger 11 kW (China)",
+    "DC-DC converter (China)",
+    "Electric A/C compressor (Japan)",
+    "HV coolant heater (PTC) (China)",
+    "Electric coolant pumps (x3) (China)",
+    "Multi-way coolant valve (China)",
+    "Aluminium alloy wheels (x4) (China)",
+    "Tyres (x4) (Thailand)",
+    "Body fasteners (China)",
+    "Central compute / ADAS domain controller (Taiwan)",
+    "Centre display 15-inch (complete monitor) (China)",
+    "Cameras (x8) (China)",
+    "Radar sensors (x5) (Germany)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-232-BATT",
+   "severity": "warning",
+   "title": "US investigation could add a duty on batteries, inverters and battery electronics",
+   "detail": "A Section 232 investigation of batteries started on 3 November 2026. It covers cells, packs, battery parts, battery management systems, inverters and capacitors. No duty is set yet.",
+   "action": "Comments are due on 6 January 2027. Ask your battery and power-electronics suppliers for a non-exposed site as a second source.",
+   "date": "2027-01-06",
+   "sources": [
+    "SRC-FR-232-BATT"
+   ],
+   "parts": [
+    "Module hardware (end plates, compression, frames) (Mexico)",
+    "Battery management system (main + cell-monitoring boards) (China)",
+    "Battery disconnect unit (contactors + current sensor) (China)",
+    "Battery enclosure (aluminium extrusion tray) (Mexico)",
+    "Battery cooling plate (brazed aluminium) (Mexico)",
+    "12 V auxiliary battery (LFP) (China)",
+    "Traction inverter (SiC) (Germany)",
+    "On-board charger 11 kW (China)",
+    "DC-DC converter (China)",
+    "Power distribution unit / HV junction box (Mexico)",
+    "Zone / body controllers (Mexico)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-USMCA-REVIEW",
+   "severity": "warning",
+   "title": "USMCA annual review: auto rules of origin could tighten",
+   "detail": "No 16-year extension was agreed in July 2026; the agreement moves to annual reviews. USTR is examining stronger auto rules. Comments due 12 Jan 2027.",
+   "action": "Run a sensitivity with RVC +5 pts and plan North American cell/CAM capacity.",
+   "date": "2027-01-12",
+   "sources": [
+    "SRC-USMCA-REVIEW",
+    "SRC-USTR-USMCA-AUTOS-2026"
+   ],
+   "parts": [],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-USMCA-STEEL",
+   "severity": "warning",
+   "title": "USMCA: steel must be melted and poured in North America from 1 Jul 2027",
+   "detail": "The 70% steel/aluminium purchase requirement tightens to melted-and-poured steel.",
+   "action": "Obtain mill certificates showing melt-and-pour origin from stampers and coil suppliers.",
+   "date": "2027-07-01",
+   "sources": [
+    "SRC-USMCA-TEXT"
+   ],
+   "parts": [
+    "Module hardware (end plates, compression, frames) (Mexico)",
+    "Battery enclosure (aluminium extrusion tray) (Mexico)",
+    "Pack lid (steel / composite) (United States)",
+    "Pack fasteners (China)",
+    "Hairpin copper winding wire (China)",
+    "Motor housing (aluminium HPDC) (Mexico)",
+    "Differential + half shafts (Mexico)",
+    "HV cables & harness (copper) (Mexico)",
+    "Refrigerant lines (aluminium) (Mexico)",
+    "BIW stampings & sub-assemblies (steel) (United States)",
+    "Rear mega-casting (aluminium HPDC) (United States)",
+    "Closures (doors, hood, tailgate) (United States)",
+    "Front & rear suspension modules (Mexico)",
+    "Brake system (calipers, discs, brake-by-wire) (Mexico)",
+    "Aluminium alloy wheels (x4) (China)",
+    "Body fasteners (China)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-ADCVD-SCOPE",
+   "severity": "warning",
+   "title": "AD/CVD scope risk (aluminium extrusions, wire & cable, tyres)",
+   "detail": "These parts may fall within existing anti-dumping/countervailing duty orders depending on scope rulings. Duties can exceed 80%.",
+   "action": "Request a scope ruling or confirm the exporter's cash-deposit rate before awarding.",
+   "date": "",
+   "sources": [
+    "SRC-ITA-ADCVD",
+    "SRC-EU-AD-ALEXT"
+   ],
+   "parts": [
+    "Tyres (x4) (Thailand)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-45X-PFE",
+   "severity": "warning",
+   "title": "45X: prohibited-foreign-entity limits on US cell/module production",
+   "detail": "From 2026, 45X is denied to producers that are PFEs and requires the material-assistance cost ratio from non-PFE sources to meet the threshold.",
+   "action": "Obtain the supplier's MACR certification and PFE status in the contract.",
+   "date": "2026-02-12",
+   "sources": [
+    "SRC-IRS-N2026-15",
+    "SRC-IRC-45X"
+   ],
+   "parts": [
+    "Li-ion cells (NMC prismatic) – traction (United States)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-232-INCL",
+   "severity": "info",
+   "title": "Section 232 parts list can grow each quarter",
+   "detail": "Parts not on the Section 232 list today can be added through the BIS inclusion process (windows in January, April, July and October).",
+   "action": "Track the January 2027 inclusion window for the parts listed; model a 25% shock in Scenarios.",
+   "date": "2027-01-01",
+   "sources": [
+    "SRC-BIS-232-AUTO-INCL",
+    "SRC-ITA-INCL-2026"
+   ],
+   "parts": [
+    "Cell-contacting system / busbars (China)",
+    "HV pyro-fuse (Germany)",
+    "Pack internal LV/HV harness (Mexico)",
+    "Pack fasteners (China)",
+    "Stator assembly (hairpin) (Mexico)",
+    "Rotor assembly (Mexico)",
+    "NdFeB permanent magnets (China)",
+    "Hairpin copper winding wire (China)",
+    "Motor housing (aluminium HPDC) (Mexico)",
+    "Ball bearings (e-motor) (Japan)",
+    "Resolver / rotor position sensor (Japan)",
+    "Traction inverter (SiC) (Germany)",
+    "E-drive oil pump (China)",
+    "E-drive oil cooler (Mexico)",
+    "On-board charger 11 kW (China)",
+    "DC-DC converter (China)",
+    "Charge inlet (CCS / NACS) with leads (Mexico)",
+    "HV cables & harness (copper) (Mexico)",
+    "Battery chiller (Mexico)",
+    "HV coolant heater (PTC) (China)",
+    "Electric coolant pumps (x3) (China)",
+    "Multi-way coolant valve (China)",
+    "Refrigerant lines (aluminium) (Mexico)",
+    "Coolant hoses (Mexico)",
+    "Windscreen (laminated) (Mexico)",
+    "Side & back glass (tempered) (Mexico)",
+    "Interior trim & IP carrier (Mexico)",
+    "Body fasteners (China)",
+    "Other parts & accessories (Mexico)",
+    "Centre display 15-inch (complete monitor) (China)",
+    "Cameras (x8) (China)",
+    "Radar sensors (x5) (Germany)",
+    "5G telematics control unit (Mexico)",
+    "Audio speakers (Mexico)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-US-CERT",
+   "severity": "info",
+   "title": "Certify parts for US vehicle production to avoid the metals duty",
+   "detail": "Some parts are on the metals list but not on the car-parts list, for example traction motors, stators, chillers and heaters. If the importer certifies that they will be used to build vehicles in the US, they pay the car-parts duty instead: 25%, 15% in total from the EU, Japan, Korea and Taiwan, or 0% when they qualify under USMCA. The rates shown assume you do this when it is cheaper.",
+   "action": "Ask your broker to declare the part under heading 9903.94.07 (or the matching country heading) and keep proof of use. Turn the option off in Setup to see the rate without it.",
+   "date": "2025-11-01",
+   "sources": [
+    "SRC-FR-10984"
+   ],
+   "parts": [
+    "Pack internal LV/HV harness (Mexico)",
+    "Stator assembly (hairpin) (Mexico)",
+    "Rotor assembly (Mexico)",
+    "Motor housing (aluminium HPDC) (Mexico)",
+    "Ball bearings (e-motor) (Japan)",
+    "E-drive oil cooler (Mexico)",
+    "HV cables & harness (copper) (Mexico)",
+    "Battery chiller (Mexico)",
+    "HV coolant heater (PTC) (China)",
+    "Other parts & accessories (Mexico)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-CN-EXCL",
+   "severity": "info",
+   "title": "China Section 301 exclusions end on 9 January 2027",
+   "detail": "178 product exclusions were extended only to 9 January 2027. The app does not apply them, so a part covered by one pays less than shown until then.",
+   "action": "Check whether your part has an exclusion and plan for the full rate from 10 January 2027.",
+   "date": "2027-01-09",
+   "sources": [
+    "SRC-FR-CN301-EXCL"
+   ],
+   "parts": [
+    "Cell-contacting system / busbars (China)",
+    "Battery management system (main + cell-monitoring boards) (China)",
+    "Battery disconnect unit (contactors + current sensor) (China)",
+    "Pack fasteners (China)",
+    "12 V auxiliary battery (LFP) (China)",
+    "NdFeB permanent magnets (China)",
+    "Hairpin copper winding wire (China)",
+    "Tapered roller bearings (China)",
+    "E-drive oil pump (China)",
+    "On-board charger 11 kW (China)",
+    "DC-DC converter (China)",
+    "HV coolant heater (PTC) (China)",
+    "Electric coolant pumps (x3) (China)",
+    "Multi-way coolant valve (China)",
+    "Aluminium alloy wheels (x4) (China)",
+    "Body fasteners (China)",
+    "Centre display 15-inch (complete monitor) (China)",
+    "Cameras (x8) (China)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-FL301-LIT",
+   "severity": "info",
+   "title": "Forced-labor Section 301 tariffs are in litigation",
+   "detail": "The CIT heard the challenge on 30 Sep 2026. If struck down, refunds could follow, as with the IEEPA tariffs (struck down 20 Feb 2026).",
+   "action": "File protests / keep entry records for possible refunds; avoid locking long-term DDP prices that embed this layer.",
+   "date": "2026-09-30",
+   "sources": [
+    "SRC-USTR-FL301",
+    "SRC-SCOTUS-IEEPA"
+   ],
+   "parts": [],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-CA-REMISSION",
+   "severity": "info",
+   "title": "Canada remission of counter-tariffs for automakers producing in Canada",
+   "detail": "SI/2026-13 remits counter-tariffs on CUSMA-compliant US vehicles for eligible automakers with Canadian production (9 Apr 2026 – 8 Apr 2027).",
+   "action": "Check eligibility; expiry 8 Apr 2027.",
+   "date": "2027-04-08",
+   "sources": [
+    "SRC-CA-REMISSION-2026"
+   ],
+   "parts": [],
+   "markets": [
+    "CA"
+   ]
+  },
+  {
+   "id": "F-SEMI-232",
+   "severity": "info",
+   "title": "Section 232 semiconductors: phase 2 could reach automotive chips",
+   "detail": "Phase 1 (14 Jan 2026) covers only certain advanced computing chips. Later phases could cover chips inside ECUs and modules.",
+   "action": "Track BIS phase-2 announcements; ask Tier-1s for chip origin data.",
+   "date": "",
+   "sources": [
+    "SRC-PROC-11002"
+   ],
+   "parts": [
+    "Central compute / ADAS domain controller (Taiwan)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-DEAL-FRAGILITY",
+   "severity": "info",
+   "title": "15% caps for Japan, the EU, Korea and Taiwan depend on political deals",
+   "detail": "The all-in 15% Section 232 rate for these partners rests on investment and market-access commitments that can be revisited.",
+   "action": "Keep a 25% stress case in Scenarios for these parts.",
+   "date": "",
+   "sources": [
+    "SRC-JP-EU-AUTO-15",
+    "SRC-KR-AUTO-15"
+   ],
+   "parts": [
+    "Reduction gearbox (gear set + housing) (Japan)",
+    "Electric A/C compressor (Japan)",
+    "Central compute / ADAS domain controller (Taiwan)"
+   ],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "F-US-DRAWBACK",
+   "severity": "info",
+   "title": "US plant: duty on parts in exported cars can be recovered (manufacturing drawback)",
+   "detail": "Manufacturing drawback (19 U.S.C. 1313(a) and (b)) refunds 99% of the MFN duty, the China Section 301 duty and, from 1 Nov 2025, the Section 232 auto-parts duty on parts built into exported vehicles. Not recovered here: Section 232 metals duty (a narrow exception exists, verify), AD/CVD duty, and the forced-labor Section 301 (eligibility unconfirmed). Exports to Canada and Mexico that use USMCA: drawback is limited to the lower of the US duty and the duty paid there, so usually nothing.",
+   "action": "Claim within five years of import; keep records that tie imported parts (or same 8-digit substitutes) to exported vehicles.",
+   "date": "2025-11-01",
+   "sources": [
+    "SRC-US-DRAWBACK",
+    "SRC-PROC-10984-DRAWBACK",
+    "SRC-232-METALS-DRAWBACK"
+   ],
+   "parts": [],
+   "markets": [
+    "CA",
+    "MX"
+   ]
+  },
+  {
+   "id": "C-VERIFY",
+   "severity": "info",
+   "title": "Rates in litigation or marked verify are in use",
+   "detail": "US-FL301, US-ADCVD-TIRES",
+   "action": "Check these layers against the cited sources before committing.",
+   "date": "",
+   "sources": [],
+   "parts": [],
+   "markets": [
+    "US",
+    "CA",
+    "MX"
+   ]
+  }
+ ]
+}

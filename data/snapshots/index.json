@@ -1,0 +1,12 @@
+{
+ "snapshots": [
+  {
+   "snapshot_id": "2026.12.22-r1",
+   "built_at": "2026-12-22T04:00:00Z",
+   "pulled_at": "2026-12-22",
+   "snapshot_hash": "26a14b7dadc2934efdca6dfc79f6df8514a4c29da5d4be00aa2314eb72ced70e",
+   "mode": "live-refresh"
+  }
+ ],
+ "latest": "2026.12.22-r1"
+}

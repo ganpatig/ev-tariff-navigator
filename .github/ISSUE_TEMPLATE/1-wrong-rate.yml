@@ -1,0 +1,52 @@
+name: Wrong tariff or code
+description: A tariff rate, a tariff code or a duty in the app is wrong or out of date.
+title: "Rate: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This page is public: please leave out prices, supplier names and anything confidential.
+  - type: input
+    id: part
+    attributes:
+      label: Part or tariff code
+      placeholder: "e.g. traction motor, 8501.53.8040"
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: From which country, into which country?
+      placeholder: "e.g. from China into the United States"
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: What the app shows
+      placeholder: "e.g. 52.8%"
+    validations:
+      required: true
+  - type: input
+    id: right
+    attributes:
+      label: What it should be
+      placeholder: "e.g. 27.8%, or: not sure, but it looks too high"
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link to the tariff schedule, notice or ruling. This is what makes a fix fast.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Data version
+      description: Shown in the app under "Data & sources".
+      placeholder: "e.g. 2026.12.22-r1"
+    validations:
+      required: false

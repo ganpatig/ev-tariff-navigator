@@ -1,0 +1,467 @@
+{
+ "_comment": "HS codes corrected against the official schedules. The build carries this table into the snapshot, so an old code in a saved BOM or a CSV import still resolves to the corrected line.",
+ "changes": [
+  {
+   "old": "8708.50.1100",
+   "new": "8708.50.5110",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "8708.50.11 is the subheading for agricultural tractors; drive axles with differential for vehicles of heading 8703 are 8708.50.51.10 (2.5%)."
+  },
+  {
+   "old": "8543.70.9960",
+   "new": "8543.70.9860",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "8543.70.99 no longer exists; the catch-all is 8543.70.98.60 (2.6%)."
+  },
+  {
+   "old": "8708.95.0510",
+   "new": "8708.95.0500",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "Statistical suffix .10 no longer exists; inflaters and modules for airbags are 8708.95.05.00 (2.5%)."
+  },
+  {
+   "old": "3506.91.0000",
+   "new": "3506.91.5000",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "3506.91 is now split; structural adhesives are 3506.91.50.00 (2.1%), while 3506.91.10 is optically clear adhesives."
+  },
+  {
+   "old": "8524.11.0000",
+   "new": "8524.11.9000",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "8524.11 is now split; 8524.11.10 (Free) excludes display modules for monitors of 8528.59, so vehicle display modules are 8524.11.90.00 (4.5%)."
+  },
+  {
+   "old": "3824.99.9297",
+   "new": "3824.99.9397",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "3824.99.92 no longer exists; the catch-all is 3824.99.93 (5%), statistical suffix .97."
+  },
+  {
+   "old": "8413.70.2004",
+   "new": "8413.70.2090",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "Suffix .04 is submersible pumps; electric coolant and oil pumps are 8413.70.20.90 (Free)."
+  },
+  {
+   "old": "8527.21.4040",
+   "new": "8527.21.4080",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "Suffix .40 is for units with an optical disc player; head units without one are 8527.21.40.80 (Free)."
+  },
+  {
+   "old": "4011.10.1010",
+   "new": "4011.10.1070",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "Suffix .10 is for rims of 13 inches or less; crossover tyres on rims over 18 inches are 4011.10.10.70 (4%)."
+  },
+  {
+   "old": "7318.15.8082",
+   "new": "7318.15.8085",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "Suffix .82 is stainless steel; carbon and alloy steel bolts are 7318.15.80.85 (8.5%)."
+  },
+  {
+   "old": "7607.11.9090",
+   "new": "7607.11.6090",
+   "date": "2026-12-19",
+   "source": "SRC-USITC-HTS",
+   "reason": "Battery current-collector foil (12-15 micrometres) is over 0.01 mm: 7607.11.60.90 (5.3%); 7607.11.90 is thicker stock (3%)."
+  },
+  {
+   "old": "8507.60.0020",
+   "new": "8507.60.0090",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "The 12 V auxiliary battery is \"Other\" lithium-ion (8507.60.00.90); statistical suffix 20 is not in the 2026 HTS."
+  },
+  {
+   "old": "8501.53.8000",
+   "new": "8501.53.8040",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "8501.53.80 is split by output; traction motors up to 373 kW are 8501.53.80.40."
+  },
+  {
+   "old": "8503.00.9545",
+   "new": "8503.00.6500",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Stators and rotors for 8501 motors are 8503.00.65.00; 8503.00.95.45 is not in the 2026 HTS. Motor housings move to 8503.00.95.20."
+  },
+  {
+   "old": "8541.29.0095",
+   "new": "8541.29.0055",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Power transistors switching below 30 MHz are 8541.29.00.55."
+  },
+  {
+   "old": "8542.31.0000",
+   "new": "8542.31.0025",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "8542.31.00 is split by type; 32-bit microcontrollers are 8542.31.00.25 (SoCs are .70)."
+  },
+  {
+   "old": "8708.40.1100",
+   "new": "8708.40.1110",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Gear boxes for vehicles of heading 8703 are 8708.40.11.10."
+  },
+  {
+   "old": "8482.20.0000",
+   "new": "8482.20.0040",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Cone and cup assemblies are split by cup diameter; e-drive bearings are 8482.20.00.40."
+  },
+  {
+   "old": "8536.10.0080",
+   "new": "8536.10.0040",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Fuses other than glass cartridge are 8536.10.00.40."
+  },
+  {
+   "old": "8708.29.5160",
+   "new": "8708.29.5190",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Body parts are split: stampings 8708.29.51.10, other 8708.29.51.90."
+  },
+  {
+   "old": "7007.21.1100",
+   "new": "7007.21.1110",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Windscreens for motor vehicles of chapter 87 are 7007.21.11.10."
+  },
+  {
+   "old": "7007.11.0000",
+   "new": "7007.11.0010",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Tempered glass for motor vehicles of chapter 87 is 7007.11.00.10."
+  },
+  {
+   "old": "8528.59.3300",
+   "new": "8528.59.3350",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Direct-view LCD monitors are 8528.59.33.50."
+  },
+  {
+   "old": "2842.90.9000",
+   "new": "2842.90.9050",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "LFP falls in \"Other\" (2842.90.90.50)."
+  },
+  {
+   "old": "3801.10.5000",
+   "new": "3801.10.5090",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Synthetic graphite anode material is \"Other\" (3801.10.50.90)."
+  },
+  {
+   "old": "2836.91.0000",
+   "new": "2836.91.0050",
+   "date": "2026-12-20",
+   "source": "SRC-USITC-HTS",
+   "reason": "Battery-grade lithium carbonate is \"Other\" (2836.91.00.50)."
+  },
+  {
+   "old": "8483.90.5020",
+   "new": "8483.90.5080",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8483.90.50.20 is for wind-turbine gearboxes; other gears are 8483.90.50.80."
+  },
+  {
+   "old": "8529.90.0400",
+   "new": "8529.90.9720",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8529.90.04 is for television tuners; parts of radar apparatus are 8529.90.97.20."
+  },
+  {
+   "old": "8536.90.8510",
+   "new": "8536.90.8585",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8536.90.85.10 is for electrical distribution ducts; other connection apparatus is 8536.90.85.85."
+  },
+  {
+   "old": "9026.10.2040",
+   "new": "9026.10.2080",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "9026.10.20.40 is for flow meters; level sensors are 9026.10.20.80."
+  },
+  {
+   "old": "8414.90.1040",
+   "new": "8414.90.1080",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8414.90.10.40 is for household fans; parts of other fans are 8414.90.10.80."
+  },
+  {
+   "old": "8414.80.1605",
+   "new": "8414.80.1685",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8414.80.16.05 is for stationary compressors; small portable ones are 8414.80.16.85."
+  },
+  {
+   "old": "8708.10.3040",
+   "new": "8708.10.3050",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8708.10.30.40 is for stampings of other metals; other bumpers are 8708.10.30.50."
+  },
+  {
+   "old": "7306.30.1010",
+   "new": "7306.30.1090",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "7306.30.10.10 is for lined electrical conduit; other thin-wall tube is 7306.30.10.90."
+  },
+  {
+   "old": "7907.00.1000",
+   "new": "7907.00.6000",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "7907.00.10 is for household and sanitary goods; other articles of zinc are 7907.00.60."
+  },
+  {
+   "old": "7228.30.2000",
+   "new": "7228.30.8015",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "7228.30.20 is for ball-bearing steel; other alloy steel bar is 7228.30.80."
+  },
+  {
+   "old": "7312.10.1030",
+   "new": "7312.10.7000",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "7312.10.10.30 is for stainless tyre cord; steel cables with end fittings are 7312.10.70."
+  },
+  {
+   "old": "8536.50.9055",
+   "new": "8536.50.9040",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8536.50.90.55 is for limit switches; other snap-action switches are 8536.50.90.40."
+  },
+  {
+   "old": "8708.99.8115",
+   "new": "8708.99.5800",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8708.99.81.15 is for hub units without ball bearings; units with bearings are 8708.99.58."
+  },
+  {
+   "old": "8483.10.3010",
+   "new": "8483.10.5000",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8483.10.30 is for camshafts and crankshafts; other transmission shafts are 8483.10.50 (free)."
+  },
+  {
+   "old": "8412.31.0080",
+   "new": "8302.30.3010",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "Pneumatic struts for vehicles have their own line, 8302.30.30.10 (2%)."
+  },
+  {
+   "old": "8507.10.0030",
+   "new": "8507.10.0060",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8507.10.00.30 is for batteries up to 6 kg; a car battery weighs more: 8507.10.00.60."
+  },
+  {
+   "old": "7320.90.5060",
+   "new": "7320.20.5060",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "Small compression and torsion springs are helical springs: 7320.20.50 (3.9%)."
+  },
+  {
+   "old": "8511.30.0040",
+   "new": "8511.30.0080",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8511.30.00.40 is for distributors; ignition coils are 8511.30.00.80."
+  },
+  {
+   "old": "8531.80.9041",
+   "new": "8531.80.1500",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "Buzzers have their own line, 8531.80.15 (1.3%). Vehicle warning sounds are 8512.30."
+  },
+  {
+   "old": "7318.16.0030",
+   "new": "7318.16.0045",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "7318.16.00.30 is for locking lug nuts; other lug nuts are 7318.16.00.45."
+  },
+  {
+   "old": "8708.29.5110",
+   "new": "8708.29.2500",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "Body stampings have their own line, 8708.29.25; 8708.29.51 covers other body parts."
+  },
+  {
+   "old": "9025.80.3500",
+   "new": "9025.80.1000",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "9025.80.35 is for non-electrical hygrometers; electrical instruments are 9025.80.10 (1.7%)."
+  },
+  {
+   "old": "2712.90.1000",
+   "new": "2712.90.2000",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "2712.90.10 is for montan wax; other mineral waxes are 2712.90.20."
+  },
+  {
+   "old": "5407.61.9915",
+   "new": "5407.61.9935",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "5407.61.99.15 is for undyed fabric; dyed fabric is 5407.61.99.35."
+  },
+  {
+   "old": "8541.90.0010",
+   "new": "8541.90.0080",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8541.90.00.10 is for solar-cell frames; other semiconductor parts are 8541.90.00.80."
+  },
+  {
+   "old": "8525.89.1000",
+   "new": "8525.89.5050",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8525.89.10 is for gyrostabilized television cameras; vehicle cameras are 8525.89.50.50."
+  },
+  {
+   "old": "8537.10.9120",
+   "new": "8537.10.9170",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8537.10.91.20 is for switchgear assemblies; vehicle control units are 8537.10.91.70."
+  },
+  {
+   "old": "8517.62.0010",
+   "new": "8517.62.0090",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8517.62.00.10 is for computer modems; the charging communication controller is 8517.62.00.90."
+  },
+  {
+   "old": "8536.50.9020",
+   "new": "8536.50.9065",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8536.50.90.20 is for rotary switches; pressure switches are 8536.50.90.65."
+  },
+  {
+   "old": "9027.10.6000",
+   "new": "9027.10.2000",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "9027.10.60 is for non-electrical apparatus; electrical gas sensors are 9027.10.20 (1.7%)."
+  },
+  {
+   "old": "8301.20.0030",
+   "new": "8301.20.0060",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8301.20.00.30 is for separate steering-wheel locks; other vehicle locks are 8301.20.00.60."
+  },
+  {
+   "old": "8413.81.0020",
+   "new": "8413.70.2090",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8413.81.00.20 is for turbine pumps; small washer pumps are centrifugal: 8413.70.20."
+  },
+  {
+   "old": "8504.40.6001",
+   "new": "8504.40.9580",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8504.40.60 is for computer power supplies; vehicle LED drivers are 8504.40.95."
+  },
+  {
+   "old": "8409.91.9990",
+   "new": "8409.91.5085",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8409.91.99 is for engines outside vehicles; parts of vehicle engines are 8409.91.50."
+  },
+  {
+   "old": "8541.10.0040",
+   "new": "8541.10.0080",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8541.10.00.40 is for unmounted dice; packaged rectifiers are 8541.10.00.80."
+  },
+  {
+   "old": "8533.21.0010",
+   "new": "8533.21.0030",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8533.21.00.10 is for resistor networks; single chip resistors are 8533.21.00.30."
+  },
+  {
+   "old": "8536.10.0020",
+   "new": "8536.10.0040",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8536.10.00.20 is for glass cartridge fuses; other fuses are 8536.10.00.40."
+  },
+  {
+   "old": "7326.90.8610",
+   "new": "7326.90.8688",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "7326.90.86.10 is for laminated sheet goods; other steel articles are 7326.90.86.88."
+  },
+  {
+   "old": "3917.39.0010",
+   "new": "3917.32.0050",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "3917.39.00.10 is for metal-reinforced hose; plain sleeving is 3917.32.00.50."
+  },
+  {
+   "old": "8418.99.8060",
+   "new": "8415.90.8045",
+   "date": "2026-12-22",
+   "source": "SRC-USITC-HTS",
+   "reason": "8418.99 is for refrigerators; parts of vehicle air conditioners are 8415.90.80.45."
+  }
+ ]
+}

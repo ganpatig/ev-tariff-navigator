@@ -1,0 +1,13 @@
+{
+  "_comment": "Synthetic test fixture in the Federal Register API v1 response shape. Not real documents.",
+  "count": 2, "total_pages": 1,
+  "results": [
+    {"document_number": "TEST-0001", "title": "[TEST] Inclusions of Additional Automobile Parts Under Section 232", "type": "Notice",
+     "abstract": "[TEST] Adds HTS subheadings 8507.60.00 and 8504.40.95 to the list of automobile parts subject to Section 232 duties.",
+     "publication_date": "2026-12-15", "effective_on": "2027-01-15", "html_url": "https://example.invalid/test-0001", "pdf_url": null,
+     "raw_text_url": null, "agencies": [{"name": "Industry and Security Bureau", "slug": "industry-and-security-bureau"}], "citation": "TEST"},
+    {"document_number": "TEST-0002", "title": "[TEST] Unrelated notice on agricultural products", "type": "Notice",
+     "abstract": "[TEST] Mentions heading 0201.10 only.", "publication_date": "2026-12-14", "effective_on": null,
+     "html_url": "https://example.invalid/test-0002", "pdf_url": null, "raw_text_url": null, "agencies": [], "citation": "TEST"}
+  ]
+}

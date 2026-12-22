@@ -1,0 +1,16 @@
+name: Idea or problem
+description: Something does not work, is hard to use, or should exist.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would help?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page in the app, and your browser
+      placeholder: "e.g. Parts & tariffs, Edge on Windows"
+    validations:
+      required: false

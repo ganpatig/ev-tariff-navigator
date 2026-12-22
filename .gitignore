@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Raw API responses cached by the live connectors (re-fetchable, can be large)
+data/raw/
+
+# Node
+node_modules/
+
+# Local secrets for webhook alerts (use alerts.example.json as the template)
+alerts.local.json
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Windows launcher: the embedded page is copied in by scripts/build_exe.py
+launcher/app/*.html
+
+# UNCTAD TRAINS figures (via WITS) may be used but not passed on inside another tool: never commit them
+data/curated/wits_overlay.json
+private/
+
+# Build results: the release workflow makes them
+dist/
+_site/

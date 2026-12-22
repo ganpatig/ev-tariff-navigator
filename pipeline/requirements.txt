@@ -1,0 +1,3 @@
+# Runtime: the pipeline uses the Python standard library only (3.10+).
+# Optional, for loading snapshots straight into Postgres (python -m evtariff.db_load --dsn ...):
+#   psycopg[binary]>=3.1

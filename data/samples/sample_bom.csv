@@ -1,0 +1,70 @@
+Part name,Tariff code (if you know it),Supplier country,Quantity,Value per piece (optional: only weights the averages)
+Li-ion cells (NMC prismatic) – traction,8507.60.0010,United States,1,6900
+"Module hardware (end plates, compression, frames)",8507.90.8000,Mexico,1,450
+Cell-contacting system / busbars,8538.90.8180,China,1,280
+Battery management system (main + cell-monitoring boards),8537.10.9170,China,1,320
+Battery disconnect unit (contactors + current sensor),8537.10.9170,China,1,260
+HV pyro-fuse,8536.10.0040,Germany,1,45
+Battery enclosure (aluminium extrusion tray),8507.90.8000,Mexico,1,780
+Pack lid (steel / composite),8507.90.8000,United States,1,160
+Battery cooling plate (brazed aluminium),8507.90.8000,Mexico,1,220
+Thermal interface material / gap filler,3910.00.0000,United States,1,90
+Structural adhesives,3506.91.5000,United States,1,60
+Pack internal LV/HV harness,8544.42.9090,Mexico,1,140
+Pack fasteners,7318.15.8085,China,1,40
+12 V auxiliary battery (LFP),8507.60.0090,China,1,120
+Stator assembly (hairpin),8503.00.6500,Mexico,1,280
+Rotor assembly,8503.00.6500,Mexico,1,160
+NdFeB permanent magnets,8505.11.0070,China,1,170
+Hairpin copper winding wire,8544.11.0050,China,1,90
+Motor housing (aluminium HPDC),8503.00.9520,Mexico,1,160
+Reduction gearbox (gear set + housing),8708.40.1110,Japan,1,420
+Differential + half shafts,8708.50.5110,Mexico,1,260
+Ball bearings (e-motor),8482.10.5052,Japan,1,35
+Tapered roller bearings,8482.20.0040,China,1,30
+Resolver / rotor position sensor,8543.70.9860,Japan,1,25
+Traction inverter (SiC),8504.40.9578,Germany,1,780
+E-drive oil pump,8413.70.2090,China,1,55
+E-drive oil cooler,8419.50.5000,Mexico,1,40
+On-board charger 11 kW,8504.40.9580,China,1,380
+DC-DC converter,8504.40.9580,China,1,160
+Power distribution unit / HV junction box,8537.10.9170,Mexico,1,210
+Charge inlet (CCS / NACS) with leads,8536.69.8000,Mexico,1,95
+HV cables & harness (copper),8544.42.9090,Mexico,1,240
+Heat-pump HVAC module,8415.20.0000,Mexico,1,520
+Electric A/C compressor,8414.30.8030,Japan,1,360
+Battery chiller,8419.50.5000,Mexico,1,85
+HV coolant heater (PTC),8516.29.0090,China,1,140
+Electric coolant pumps (x3),8413.70.2090,China,1,120
+Multi-way coolant valve,8481.80.9025,China,1,95
+Front-end radiator module,8708.91.5000,Mexico,1,180
+Refrigerant lines (aluminium),7608.20.0090,Mexico,1,70
+Coolant hoses,4009.42.0050,Mexico,1,60
+BIW stampings & sub-assemblies (steel),8708.29.2500,United States,1,1250
+Rear mega-casting (aluminium HPDC),8708.29.5190,United States,1,650
+"Closures (doors, hood, tailgate)",8708.29.5190,United States,1,780
+Front & rear suspension modules,8708.80.6590,Mexico,1,900
+"Brake system (calipers, discs, brake-by-wire)",8708.30.5090,Mexico,1,520
+Electric power steering,8708.94.5000,Mexico,1,480
+Aluminium alloy wheels (x4),8708.70.4548,China,1,440
+Tyres (x4),4011.10.1070,Thailand,1,360
+Bumper systems,8708.10.6050,United States,1,260
+Windscreen (laminated),7007.21.1110,Mexico,1,160
+Side & back glass (tempered),7007.11.0010,Mexico,1,200
+Seats (complete sets),9401.20.0000,United States,1,1400
+Seat belts,8708.21.0000,Mexico,1,90
+Airbag modules,8708.95.0500,Mexico,1,380
+Interior trim & IP carrier,3926.30.5000,Mexico,1,620
+LED headlamps & tail lamps,8512.20.2040,Mexico,1,520
+Body fasteners,7318.15.8085,China,1,120
+Body & chassis wiring harness (LV),8544.30.0000,Mexico,1,650
+Other parts & accessories,8708.99.8180,Mexico,1,900
+Central compute / ADAS domain controller,8471.50.0150,Taiwan,1,650
+Cockpit controller / head unit (with tuner),8527.21.4080,Mexico,1,420
+Centre display 15-inch (complete monitor),8528.59.3350,China,1,320
+Driver display / instrument cluster,9029.20.4080,Mexico,1,160
+Cameras (x8),8525.89.5050,China,1,240
+Radar sensors (x5),8526.10.0040,Germany,1,350
+5G telematics control unit,8517.62.0090,Mexico,1,180
+Audio speakers,8518.22.0000,Mexico,1,160
+Zone / body controllers,8537.10.9170,Mexico,1,360

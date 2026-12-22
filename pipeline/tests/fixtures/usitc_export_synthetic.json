@@ -1,0 +1,9 @@
+[
+  {"htsno": "8507", "indent": "0", "description": "Electric storage batteries, including separators therefor, whether or not rectangular (including square); parts thereof:", "superior": null, "units": [], "general": "", "special": "", "other": "", "footnotes": [], "quotaQuantity": "", "additionalDuties": ""},
+  {"htsno": "8507.60.00", "indent": "1", "description": "Lithium-ion batteries", "superior": null, "units": [], "general": "3.4%", "special": "Free (A,AU,B,BH,CA,CL,CO,D,E,IL,JO,KR,MA,MX,OM,P,PA,PE,S,SG)", "other": "40%", "footnotes": [{"columns": ["general"], "value": "See 9903.88.03, 9903.91.01 and 9903.94.06.", "type": "endnote"}], "quotaQuantity": "", "additionalDuties": ""},
+  {"htsno": "8507.60.00.10", "indent": "2", "description": "Of a kind used as the primary source of electrical power for electrically powered vehicles", "superior": null, "units": ["No."], "general": "", "special": "", "other": "", "footnotes": [], "quotaQuantity": "", "additionalDuties": ""},
+  {"htsno": "8507.60.00.20", "indent": "2", "description": "Other", "superior": null, "units": ["No."], "general": "", "special": "", "other": "", "footnotes": [], "quotaQuantity": "", "additionalDuties": ""},
+  {"htsno": "8507.90", "indent": "1", "description": "Parts:", "superior": "true", "units": [], "general": "", "special": "", "other": "", "footnotes": [], "quotaQuantity": "", "additionalDuties": ""},
+  {"htsno": "8507.90.80", "indent": "2", "description": "Other", "superior": null, "units": [], "general": "3.5%", "special": "Free (A,AU,B,BH,CA,CL,CO,D,E,IL,JO,KR,MA,MX,OM,P,PA,PE,S,SG)", "other": "40%", "footnotes": [], "quotaQuantity": "", "additionalDuties": ""},
+  {"htsno": "8507.90.80.00", "indent": "3", "description": "Other", "superior": null, "units": ["X"], "general": "", "special": "", "other": "", "footnotes": [], "quotaQuantity": "", "additionalDuties": ""}
+]

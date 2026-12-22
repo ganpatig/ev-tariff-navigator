@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Tariff Navigator</title>
+<meta name="description" content="Free EV tariff planning tool: the tariff code and tariff % of every part of an electric car, from every supplier country, for the factories of 20 automakers or any country you choose.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EV Tariff Navigator: the tariff on every part of an EV">
+<meta property="og:description" content="Free planning tool. Pick a factory and see the tariff code and tariff % of every part, from every supplier country, and which countries pay less. No sign-up, nothing leaves your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M16 6 5.5 11.5 16 17l10.5-5.5zM5.5 16.5 16 22l10.5-5.5M5.5 21.5 16 27l10.5-5.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"><p style="padding:24px;font-family:system-ui,sans-serif">Loading EV Tariff Navigator…</p></div>
+<noscript><p style="padding:24px">This tool needs JavaScript.</p></noscript>
+<script src="js/data/snapshot.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/util.js"></script>
+<script src="js/files.js"></script>
+<script src="js/charts.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/strategy.js"></script>
+<script src="js/sourcing.js"></script>
+<script src="js/plants.js"></script>
+<script src="js/finder.js"></script>
+<script src="js/companies.js"></script>
+<script src="js/ev3d.js"></script>
+<script src="js/app.js"></script>
+<script src="js/views/onboard.js"></script>
+<script src="js/views/overview.js"></script>
+<script src="js/views/factories.js"></script>
+<script src="js/views/setup.js"></script>
+<script src="js/views/plants.js"></script>
+<script src="js/views/systems.js"></script>
+<script src="js/views/bom.js"></script>
+<script src="js/views/scenarios.js"></script>
+<script src="js/views/brief.js"></script>
+<script src="js/views/finder.js"></script>
+<script src="js/views/explorer.js"></script>
+<script src="js/views/roadmap.js"></script>
+<script src="js/views/sources.js"></script>
+<script>
+(function () {
+  function start(d) { EVTN.app.init(window.EVTN_SNAPSHOT, d || {}); }
+  var hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.ready === "function") hot.ready(start);
+  else start(hot && hot.data ? hot.data : {});
+})();
+</script>
+</body>
+</html>

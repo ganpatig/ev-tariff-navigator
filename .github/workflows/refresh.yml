@@ -1,0 +1,93 @@
+name: Weekly tariff update
+
+# Reads the official tariffs (US, UK, EU), builds a new data version and opens a pull request that lists what changed.
+# A person checks it before it goes live. Needs one setting, once: Settings > Actions > General > "Allow GitHub Actions
+# to create and approve pull requests".
+on:
+  schedule:
+    - cron: "23 5 * * 1"   # Mondays, 05:23 UTC
+  workflow_dispatch:
+    inputs:
+      national:
+        description: "Also read the schedules of Canada, Mexico, Japan and China (slow)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tariff-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Current data version
+        id: old
+        run: echo "id=$(python -c "import json; print(json.load(open('data/snapshots/index.json'))['latest'])")" >> "$GITHUB_OUTPUT"
+
+      - name: Read the national schedules
+        if: inputs.national
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          python -m pip install -r pipeline/requirements-dev.txt
+          cd pipeline && python -m evtariff.refresh --connectors national
+
+      - name: Read the US, UK and EU tariffs and build
+        run: cd pipeline && python -m evtariff.build_snapshot --live
+
+      - name: What changed?
+        id: diff
+        env:
+          OLD: ${{ steps.old.outputs.id }}
+        run: |
+          NEW=$(python -c "import json; print(json.load(open('data/snapshots/index.json'))['latest'])")
+          echo "new=$NEW" >> "$GITHUB_OUTPUT"
+          if [ "$NEW" = "$OLD" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          (cd pipeline && python -m evtariff.diff "$OLD" "$NEW" --md "$RUNNER_TEMP/changes.md" --json "$RUNNER_TEMP/changes.json")
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          s = json.load(open(os.environ["RUNNER_TEMP"] + "/changes.json"))["summary"]
+          print("changed=" + ("true" if sum(v for k, v in s.items() if k != "sources_updated") else "false"))
+          PY
+
+      - name: Tests on the new data
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python scripts/gen_docs.py
+          node --test tests/*.test.js
+          cd pipeline && python -m evtariff.validate
+
+      # For a private copy only: alerts for saved parts lists (see docs/ARCHITECTURE.md). Skipped without an alerts.json.
+      - name: Alerts
+        if: steps.diff.outputs.changed == 'true' && hashFiles('alerts.json') != ''
+        env:
+          EVTN_WEBHOOK_URL: ${{ secrets.EVTN_WEBHOOK_URL }}
+          EVTN_WEBHOOK_SECRET: ${{ secrets.EVTN_WEBHOOK_SECRET }}
+        run: cd pipeline && python -m evtariff.alerts --old "${{ steps.old.outputs.id }}" --new "${{ steps.diff.outputs.new }}" --config ../alerts.json
+
+      - name: Open a pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW: ${{ steps.diff.outputs.new }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BASE=$(git branch --show-current)
+          git switch -c "data/$NEW"
+          git add data/curated/live_overlay.json data/snapshots app/js/data/snapshot.js docs/DATA_SOURCES.md docs/DATA_CATALOG.md docs/EV_ROADMAP.md
+          git commit -m "Tariff data $NEW"
+          git push -u origin "data/$NEW"
+          gh pr create --base "$BASE" --head "data/$NEW" --title "Tariff data $NEW" --body-file "$RUNNER_TEMP/changes.md"

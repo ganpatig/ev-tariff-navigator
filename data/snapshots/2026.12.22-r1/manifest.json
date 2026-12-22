@@ -1,0 +1,114 @@
+{
+ "snapshot_id": "2026.12.22-r1",
+ "version": "v2026.12.22",
+ "label": "Data v2026.12.22",
+ "edition": "open",
+ "pulled_at": "2026-12-22",
+ "built_at": "2026-12-22T04:00:00Z",
+ "schema_version": 3,
+ "snapshot_hash": "26a14b7dadc2934efdca6dfc79f6df8514a4c29da5d4be00aa2314eb72ced70e",
+ "dataset_hashes": {
+  "sources": "99bd91f328f1d36a8ebfd7b7b45e15c6dbe335fa585777ae0b5e3b92b8212ffc",
+  "countries": "1443961f2d78dbcbb439e528995121b6b20d407acbd01d9a4ae32fa6128406e9",
+  "hs_catalog": "4b3ea4f8b7a5e7e85c0854131fe80941440d768ee69ce47889871d2a5a3fddbd",
+  "vehicle_rates": "2aaf7a7db3d9eaa8ab69d5aea3b52b1bb6e64377eb064c5f7488d5b2725f56fa",
+  "agreements": "594bb33f1919cc51e0bd87c67aaf117e8214b286ece9707ff86b1123f2ce87f3",
+  "measures": "c45a89541774fc6820548d2ab7f8bf89af723f624b1cd9fff300868352d7343f",
+  "programs_flags": "82e813cfc13dc0df5032d1e6e1e7054784aa287f9f9b2785acfa516ff23eece1",
+  "library": "95e4f337cc1ec08396ab3a822d9005861ab7b06aaeb121a2dd7b37c4a1c68425",
+  "roadmap": "c5b502c1388a17e9be6ff346e93e406f6b3975b28b8198383f8b59f844afef97",
+  "hs_code_changes": "60b1f2016cab8f90ef35e3586ed60d15c48ff7ac70a94a84e3ca8025ef7a5f70",
+  "components": "1c605a98cb351066de8b4bea1844eedcbe9991832cc295efaec9bd0e54702fbb",
+  "teardowns": "845edff57a23bf215ee03155e9c7336912f46fffb743fab984a996594b8fab22",
+  "search_terms": "1696bf7b66542627b89a00f366db4ecf2e7cedd334033ca018a70bee37278e43",
+  "automakers": "6f5da883d94c1ed09382a0c02494f5f23b7ceb75806f996c707f970e756a47ea"
+ },
+ "counts": {
+  "sources": 155,
+  "hs_lines": 375,
+  "measures": 24,
+  "agreements": 48,
+  "vehicle_markets": 16,
+  "flags": 38,
+  "library_parts": 84,
+  "timeline_events": 72,
+  "components": 656,
+  "teardown_links": 389,
+  "automakers": 20,
+  "automaker_plants": 146
+ },
+ "source_verification": {
+  "official": 56,
+  "secondary": 79,
+  "curated": 20
+ },
+ "measure_confidence": {
+  "official": 10,
+  "curated": 9,
+  "secondary": 4,
+  "estimate": 1
+ },
+ "mode": "live-refresh",
+ "warnings": [],
+ "refresh": {
+  "refreshed_at": "2026-12-22T02:28:24Z",
+  "live_lines": {
+   "CA": 375,
+   "MX": 375,
+   "JP": 374,
+   "CN": 375,
+   "US": 374,
+   "UK": 375,
+   "EU": 375
+  },
+  "connectors": {
+   "ca": {
+    "lines": 375,
+    "edition": "T2026-3 (1 December 2026)",
+    "schedule_lines": 7372,
+    "errors": 0
+   },
+   "mx": {
+    "lines": 375,
+    "edition": "tariff as amended on 13-10-2026",
+    "schedule_lines": 8133,
+    "errors": 0
+   },
+   "jp": {
+    "lines": 374,
+    "edition": "2026-12-03",
+    "schedule_lines": 4522,
+    "errors": 1
+   },
+   "cn": {
+    "lines": 375,
+    "edition": "2026",
+    "schedule_lines": 8972,
+    "errors": 0
+   },
+   "us": {
+    "lines": 374,
+    "errors": 0
+   },
+   "uk": {
+    "lines": 375,
+    "errors": 0
+   },
+   "eu": {
+    "lines": 375,
+    "errors": 0
+   },
+   "fr": {
+    "since": "2026-12-21",
+    "documents": 0,
+    "touching_catalog": 0,
+    "errors": 0
+   }
+  },
+  "federal_register": [],
+  "errors": 0,
+  "error_list": []
+ },
+ "rate_records": 4175,
+ "rate_records_hash": "70788b97a6bf59e1a2d8babe1eae3c66652e856fd1df402b1724ac70d2a6c982"
+}

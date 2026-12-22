@@ -1,0 +1,24 @@
+name: Missing part
+description: You searched for a part and did not find it, or it has the wrong name.
+title: "Part: "
+labels: ["parts"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the part, and other names for it
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: US tariff code, if you know it
+      placeholder: "e.g. 8532.25.0000"
+    validations:
+      required: false
+  - type: textarea
+    id: where
+    attributes:
+      label: What is it for, and where is it usually made?
+    validations:
+      required: false

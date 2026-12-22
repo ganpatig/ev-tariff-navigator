@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to alerts.json. Each subscription watches one saved BOM: the app's JSON export from the Decision brief (Export JSON) or its BOM CSV. Keep webhook URLs and secrets in CI secrets and reference them by environment-variable name; never put them in this file.",
+  "subscriptions": [
+    {
+      "bom": "data/samples/saved-bom-bev-crossover-us.json",
+      "webhook_url_env": "EVTN_WEBHOOK_URL",
+      "secret_env": "EVTN_WEBHOOK_SECRET"
+    }
+  ]
+}

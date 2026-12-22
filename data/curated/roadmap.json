@@ -1,0 +1,146 @@
+{
+  "_comment": "Sourcing roadmap for every EV system, in three phases (1: battery and e-powertrain; 2: charging, power electronics and thermal; 3: body, chassis, ADAS and cockpit). Quarters are relative to the snapshot (Q1 2027 = next quarter). Levers are evaluated in the app against the user's own BOM.",
+  "phases": [
+    {"id": "P1", "label": "Phase 1", "window": "Q1–Q2 2027", "systems": ["battery", "powertrain"], "why": "Highest value and highest tariff exposure: cells, magnets and power electronics carry China Section 301, the forced-labor 301, Section 232 caps, the EU–UK battery rule and USMCA core-part RVC."},
+    {"id": "P2", "label": "Phase 2", "window": "Q3–Q4 2027", "systems": ["charging", "thermal"], "why": "Electronics-heavy, mostly Asia-sourced modules where Section 232 parts coverage, the forced-labor 301 and anti-dumping risk vary line by line."},
+    {"id": "P3", "label": "Phase 3", "window": "2028", "systems": ["body", "adas"], "why": "Body and chassis are local but steel/aluminium-intensive (USMCA 70%, CBAM, Section 232 metals); ADAS and cockpit carry the US Connected Vehicles hardware deadline (MY2030)."}
+  ],
+  "systems": [
+    {"id": "battery", "name": "Battery & BMS", "phase": "P1", "color": 1,
+     "scope": ["Cells", "Modules", "BMS", "Battery disconnect unit", "Pack structure & thermal", "12 V battery"],
+     "hs": ["8507.60", "8507.90", "8537.10", "8536.49", "8538.90"],
+     "exposure": "Cells and packs both classify in 8507.60, so assembling a pack from imported cells changes no tariff heading: origin must come from value content (USMCA core-part RVC 75%, TCA battery rule, MaxNOM). EV cells from China into the US carry MFN 3.4% + Section 232 parts 25% + Section 301 25% = 53.4%; Korea, Japan and EU cells pay 15% all-in under the Section 232 deals; USMCA-qualifying cells from Mexico or Canada pay 0%.",
+     "levers": [
+       "Dual-source cells: North American JV or Korean/Japanese supply for US programs; EU gigafactories (PL, HU, DE, SE) for EU/UK programs.",
+       "Localise pack assembly where the vehicle is built: it is the largest single lever for USMCA RVC and TCA origin.",
+       "Push BMS, BDU and cell-contacting systems to North American / EU sources to lift core-part content.",
+       "Write tariff-sharing clauses (Incoterm FCA + duty-adjustment trigger) rather than DDP pricing that buries Section 301 layers.",
+       "For US cell production, contract for 45X pass-through and PFE/MACR certifications."
+     ],
+     "actions": [
+       {"q": "Q1 2027", "do": "Map cell, CAM and anode origin to tier 3; collect UFLPA tracing; confirm battery passport data fields with cell suppliers."},
+       {"q": "Q1 2027", "do": "Run the TCA 2027 test on every EU/UK program; decide EU cell sourcing or accept 10% cross-Channel duty."},
+       {"q": "Q2 2027", "do": "Award second-source cells (non-China) for US-bound volume; lock 45X sharing in the term sheet."},
+       {"q": "Q2 2027", "do": "Validate USMCA core-part RVC with supplier cost data (not just country of origin)."}
+     ],
+     "kpis": ["Battery tariff % by market", "Share of cell value from FTA-originating sources", "USMCA battery core-part RVC %", "Months of non-China graphite/magnet cover"],
+     "milestones": ["2027-01-01", "2027-02-18", "2027-07-01", "2028-12-31", "2031-08-18"],
+     "gates": ["Cell origin decision per region (Q1 2027)", "Pack localisation business case (Q2 2027)"]},
+    {"id": "powertrain", "name": "E-Powertrain", "phase": "P1", "color": 2,
+     "scope": ["Traction motor (stator, rotor, magnets)", "Reduction gearbox & differential", "Traction inverter", "Bearings & sensors", "E-drive cooling"],
+     "hs": ["8501.53", "8503.00", "8505.11", "8504.40", "8708.40", "8708.50", "8482.10", "8482.20"],
+     "exposure": "Gearboxes and axles are USMCA core parts and Section 232 parts. Chinese magnets now carry Section 301 25% plus export-licence risk; Chinese tapered roller bearings carry a 92.84% US anti-dumping order.",
+     "levers": [
+       "Assemble e-drive units in-region; import magnets and power modules separately where that lowers the stack.",
+       "Qualify a non-China magnet source (Japan, Vietnam, US/EU recycling) to cut both duty and export-control exposure.",
+       "Check e-axle classification (8501 vs 8708.50): it changes Section 232 coverage and EU duty.",
+       "Move bearings for US programs away from China (AD order)."
+     ],
+     "actions": [
+       {"q": "Q1 2027", "do": "Binding-ruling requests for integrated e-axles in the US and EU."},
+       {"q": "Q2 2027", "do": "Magnet second source PPAP; 12 weeks safety stock until then."},
+       {"q": "Q2 2027", "do": "Inverter make-or-buy using the Scenario simulator (module + housing vs complete)."}
+     ],
+     "kpis": ["Tariff % per drive unit by market", "Magnet supply cover (weeks)", "Core-part RVC for axles/transmission"],
+     "milestones": ["2027-01-10", "2027-01-15"],
+     "gates": ["E-drive localisation decision (Q2 2027)"]},
+    {"id": "charging", "name": "Charging & Power Electronics", "phase": "P2", "color": 3,
+     "scope": ["On-board charger", "DC-DC converter", "Power distribution unit", "Charge inlet", "HV cables"],
+     "hs": ["8504.40", "8537.10", "8536.69", "8544.42"],
+     "exposure": "Mostly outside the Section 232 parts list today, so Asian-origin modules pay MFN + forced-labor 301 into the US (China also Section 301 25%). Copper-intensive cables may fall under Section 232 copper derivatives (25%).",
+     "levers": [
+       "Source OBC/DC-DC from Korea/Japan/EU for US programs (capped at 10–12.5% all-in) or Mexico (USMCA-qualifying: 0%).",
+       "Keep HV harness and PDU assembly in Mexico / Morocco / Romania near the plant.",
+       "Track the quarterly Section 232 inclusion windows; model a 25% shock for these lines."
+     ],
+     "actions": [
+       {"q": "Q3 2027", "do": "Re-quote OBC/DC-DC with FCA terms and origin certificates; compare in the HTS explorer."},
+       {"q": "Q4 2027", "do": "Confirm copper-content status of HV cables under Proclamation 11021."}
+     ],
+     "kpis": ["Forced-labor 301 duty as % of parts value", "Share of power electronics from FTA partners"],
+     "milestones": ["2027-01-15", "2027-04-15"],
+     "gates": ["Power-electronics sourcing award (Q3 2027)"]},
+    {"id": "thermal", "name": "Thermal Management", "phase": "P2", "color": 4,
+     "scope": ["Heat-pump HVAC module", "Electric compressor", "Battery chiller & PTC heater", "Pumps & valves", "Radiator & lines"],
+     "hs": ["8415.20", "8414.30", "8419.50", "8516.29", "8413.70", "8481.80", "8708.91", "7608.20"],
+     "exposure": "Aluminium-intensive parts (lines, chillers, radiators) touch Section 232 aluminium and EU CBAM. HVAC units are on the Section 232 parts list.",
+     "levers": [
+       "Regionalise heat exchangers and refrigerant lines (bulky, aluminium-heavy).",
+       "Ask suppliers for embedded-emissions data now for CBAM (EU) and low-carbon aluminium options."
+     ],
+     "actions": [
+       {"q": "Q3 2027", "do": "Classify thermal modules vs components; confirm 232 coverage line by line."},
+       {"q": "Q4 2027", "do": "CBAM data clauses in thermal supplier contracts (EU programs)."}
+     ],
+     "kpis": ["Aluminium content by origin", "CBAM cost per vehicle (EU)"],
+     "milestones": ["2028-01-01", "2034-01-01"],
+     "gates": ["Thermal module localisation (Q4 2027)"]},
+    {"id": "body", "name": "Body, Chassis & BIW", "phase": "P3", "color": 5,
+     "scope": ["BIW stampings & castings", "Closures", "Suspension, brakes, steering", "Wheels & tyres", "Glass, seats, trim, lighting", "LV harness"],
+     "hs": ["8708.29", "8708.80", "8708.30", "8708.94", "8708.70", "4011.10", "7007", "9401.20", "8544.30"],
+     "exposure": "Mostly local, but steel/aluminium drive the USMCA 70% purchase rule (melted-and-poured from 1 Jul 2027), Section 232 metals (50%) and EU CBAM. Chinese aluminium wheels face EU anti-dumping; tyres face US AD/CVD.",
+     "levers": [
+       "Keep body and chassis in the assembly region; use mill certificates to prove melt-and-pour origin.",
+       "Use Mexico/Morocco/Romania for labour-intensive harness and trim.",
+       "Avoid China-origin wheels into the EU (anti-dumping, Morocco anti-circumvention)."
+     ],
+     "actions": [
+       {"q": "Q1 2028", "do": "Steel/aluminium traceability to mill for all NA programs."},
+       {"q": "Q2 2028", "do": "Harness footprint review (Mexico vs Morocco) using scenario compare."}
+     ],
+     "kpis": ["NA steel/aluminium purchase share", "Body parts tariff %"],
+     "milestones": ["2027-07-01", "2028-01-01"],
+     "gates": ["Body/chassis footprint confirmation (2028)"]},
+    {"id": "adas", "name": "ADAS, Infotainment & Cockpit", "phase": "P3", "color": 6,
+     "scope": ["Central compute", "Head unit / cockpit controller", "Displays", "Cameras, radar, LiDAR", "Telematics", "Zone controllers"],
+     "hs": ["8471.50", "8527.21", "8528.59", "8524.11", "8525.89", "8526.10", "8517.62", "8537.10"],
+     "exposure": "Most ITA electronics are duty-free under MFN, but China-origin modules pay Section 301 and the forced-labor 301 into the US. The US Connected Vehicles rule bars PRC-linked connectivity hardware from MY2030 and software from MY2027. The EU charges 14% on car radios and complete monitors.",
+     "levers": [
+       "Qualify non-PRC telematics and ADAS suppliers before the MY2030 sourcing freeze.",
+       "Import display panels as modules (8524, 0% EU) and add housing locally instead of complete monitors (8528, 14%).",
+       "Keep head-unit design out of 8527 where the function allows (binding ruling)."
+     ],
+     "actions": [
+       {"q": "Q1 2028", "do": "Connected Vehicles compliance map (hardware + software) by supplier and model year."},
+       {"q": "Q2 2028", "do": "Display classification change pilot for EU programs."}
+     ],
+     "kpis": ["PRC-linked VCS/ADS content by model year", "EU duty on cockpit electronics per vehicle"],
+     "milestones": ["2026-03-17", "2029-01-01"],
+     "gates": ["VCS supplier switch decision (H1 2028)"]}
+  ],
+  "complete_units": [
+    {"id": "CU-PACK", "system": "battery", "name": "Complete battery pack", "subsystems": ["Cells", "Modules", "BMS", "Pack structure", "Pack thermal", "Pack harness"],
+     "hs": "8507.60.0010", "value_add_pct": 6, "lead_months": 24, "rvc": {"USMCA": 75},
+     "note": "Cells and packs share HS 8507.60, so a pack assembled from imported cells changes no tariff heading. Preferential origin rests on value content (USMCA core-part RVC 75%, TCA battery rule), and non-preferential origin (Section 301, forced-labor 301) needs a substantial transformation where the pack is built."},
+    {"id": "CU-EDU", "system": "powertrain", "name": "Complete e-drive unit (motor, inverter, gearbox)", "subsystems": ["E-motor", "Power electronics", "Reduction drive", "E-drive cooling"],
+     "hs": "8708.50.5110", "value_add_pct": 8, "lead_months": 24, "rvc": {"USMCA": 75},
+     "note": "Integrated e-axles classify in 8708.50 (drive axle with differential) or 8501.53 (motor) depending on essential character: get a binding ruling before pricing. 8708.50 is a USMCA core part (axles)."},
+    {"id": "CU-PEM", "system": "charging", "name": "Integrated charging module (OBC, DC-DC, junction box)", "subsystems": ["On-board charging", "Power conversion", "HV distribution"],
+     "hs": "8504.40.9580", "value_add_pct": 5, "lead_months": 18, "rvc": {"USMCA": 70},
+     "note": "Combined on-board charger, DC-DC and junction-box units classify as static converters (8504.40). Cables and connectors inside the module are classified with it."},
+    {"id": "CU-TMM", "system": "thermal", "name": "Integrated thermal module (heat pump, chiller, pumps, valves)", "subsystems": ["Refrigerant", "Battery thermal", "Coolant loop"],
+     "hs": "8415.20.0000", "value_add_pct": 6, "lead_months": 18, "rvc": {"USMCA": 70},
+     "note": "Integrated heat-pump modules classify by essential character (8415.20 air conditioning or 8419.50 heat exchange); confirm with a binding ruling."}
+  ],
+  "lead_months": {
+    "_comment": "Indicative months to move a subassembly to a new source: resource = an existing supplier in another country (PPAP, tooling transfer), localize = new capacity in the plant country. Planning estimates used to sequence the per-system tariff roadmap, not supplier quotes.",
+    "default": {"resource": 9, "localize": 18},
+    "Cells": {"resource": 18, "localize": 36}, "Modules": {"resource": 9, "localize": 12}, "BMS": {"resource": 9, "localize": 12},
+    "Pack structure": {"resource": 9, "localize": 12}, "Pack thermal": {"resource": 6, "localize": 12}, "Pack harness": {"resource": 6, "localize": 9},
+    "LV battery": {"resource": 6, "localize": 12},
+    "E-motor": {"resource": 12, "localize": 24}, "Power electronics": {"resource": 12, "localize": 18}, "Reduction drive": {"resource": 12, "localize": 24},
+    "E-drive cooling": {"resource": 6, "localize": 12},
+    "On-board charging": {"resource": 9, "localize": 18}, "Power conversion": {"resource": 9, "localize": 18}, "HV distribution": {"resource": 6, "localize": 12},
+    "Charge port": {"resource": 6, "localize": 9}, "Accessories": {"resource": 3, "localize": 6},
+    "Battery thermal": {"resource": 9, "localize": 12}, "Cabin": {"resource": 12, "localize": 18}, "Coolant loop": {"resource": 6, "localize": 12},
+    "Front end": {"resource": 9, "localize": 12}, "Refrigerant": {"resource": 9, "localize": 18},
+    "Body-in-white": {"resource": 18, "localize": 24}, "Closures": {"resource": 12, "localize": 18}, "Exterior": {"resource": 9, "localize": 12},
+    "Glazing": {"resource": 9, "localize": 18}, "Interior": {"resource": 9, "localize": 12}, "Safety": {"resource": 12, "localize": 18},
+    "Steering": {"resource": 12, "localize": 18}, "Suspension": {"resource": 9, "localize": 12}, "Brakes": {"resource": 9, "localize": 12},
+    "Wheels & tyres": {"resource": 6, "localize": 12}, "Electrical": {"resource": 6, "localize": 9}, "Other": {"resource": 6, "localize": 9},
+    "Compute": {"resource": 12, "localize": 24}, "Sensors": {"resource": 9, "localize": 18}, "Displays": {"resource": 9, "localize": 18},
+    "Infotainment": {"resource": 9, "localize": 18}, "Connectivity": {"resource": 9, "localize": 12}, "E/E architecture": {"resource": 9, "localize": 18},
+    "Audio": {"resource": 6, "localize": 9},
+    "Cell materials": {"resource": 18, "localize": 36}, "Refined minerals": {"resource": 24, "localize": 48}
+  }
+}

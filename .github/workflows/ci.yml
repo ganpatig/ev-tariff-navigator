@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.24"
+          cache: false
+
+      - name: App tests
+        run: node --test tests/*.test.js
+
+      - name: Pipeline tests
+        run: |
+          python -m pip install -r pipeline/requirements-dev.txt
+          cd pipeline && python -m pytest -q
+
+      - name: The data files are valid
+        run: cd pipeline && python -m evtariff.validate
+
+      - name: The newest snapshot matches the data files (if not, run evtariff.build_snapshot)
+        run: |
+          ID=$(python -c "import json; print(json.load(open('data/snapshots/index.json'))['latest'])")
+          BUILT=$(python -c "import json; print(json.load(open('data/snapshots/$ID/manifest.json'))['built_at'])")
+          (cd pipeline && python -m evtariff.build_snapshot --id "$ID" --built-at "$BUILT")
+          git diff --exit-code -- data/snapshots app/js/data
+
+      - name: The generated docs match the data (if not, run scripts/gen_docs.py)
+        run: python scripts/gen_docs.py --check
+
+      - name: The one-file app and the Windows app build
+        run: |
+          python scripts/bundle.py
+          python scripts/build_exe.py

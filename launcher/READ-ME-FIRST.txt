@@ -1,0 +1,35 @@
+EV Tariff Navigator {version}
+Tariff data: {snapshot}
+
+A free planning tool: the tariff code and the tariff % of every part of
+an electric vehicle, from any supplier country into your factories, and
+the total tariff on the car in each market.
+
+START IT
+1. If you are looking inside the zip, extract it first: right-click it,
+   choose "Extract All...", then "Extract".
+2. In the folder that opens, double-click EV-Tariff-Navigator.exe.
+It opens in its own Microsoft Edge window (or Chrome, or your default
+browser). Nothing is installed, and it works offline.
+
+IF WINDOWS SAYS "Windows protected your PC"
+The program is not code-signed, so Windows asks the first time.
+Click "More info", then "Run anyway".
+
+IF THE .EXE WILL NOT RUN (common on company laptops), OR ON A MAC
+Double-click ev-tariff-navigator.html instead. It is the same tool as
+one web page: it opens in your web browser and also works offline.
+
+YOUR DATA
+What you enter is saved in that browser on this computer. It is not
+sent anywhere. Exports (PDF, Excel, CSV) are saved like any other
+download.
+
+PLEASE NOTE
+For planning, not legal or customs advice: confirm the tariff code, the
+origin and the rate with a customs broker before you act on a number.
+Tariffs change often: get the newest version before you rely on it.
+Every source is in the app, under "Data & sources".
+
+An independent project, not endorsed by any automaker or government.
+Company names only identify public plant locations. MIT licence.
