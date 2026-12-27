@@ -482,7 +482,7 @@
     U.$("#top-find").onclick = function () { App.go("finder"); var q = U.$("#fd-q"); if (q) q.focus(); };
     U.$("#refresh-btn").onclick = App.openUpdates;
     var top = U.$("#top-q");
-    App.suggest(top, { pick: function (it) { top.value = ""; top.blur(); EVTN.views.finder.open(App, it.key); }, all: function (t) { top.value = ""; App.look(t); } });
+    App.suggest(top, { pick: function (it) { top.value = ""; EVTN.views.finder.open(App, it.key); }, all: function (t) { top.value = ""; App.look(t); } });
     document.addEventListener("keydown", function (e) {
       if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName) && !EVTN.onboard.isOpen() && U.$("#drawer").hidden) {
         var f = App.ui.route === "finder" ? U.$("#fd-q") : top;

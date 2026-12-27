@@ -25,6 +25,10 @@ For people in sourcing, trade compliance, logistics and product planning. It sho
 
 <table>
 <tr>
+<td width="50%"><img src="docs/images/names.png" alt="One part, and what ten automakers call it, each name with its source"><br><b>Every name</b>: what each company calls a part, with the source</td>
+<td width="50%"><img src="docs/images/refresh.png" alt="The refresh panel: tariffs updated, what changed, new US notices"><br><b>Every change</b>: the newest tariffs with one click</td>
+</tr>
+<tr>
 <td width="50%"><img src="docs/images/parts.png" alt="Parts list with tariff codes, today's tariff and lower-tariff countries"><br><b>Every part</b>: code, tariff, lower-tariff countries</td>
 <td width="50%"><img src="docs/images/breakdown.png" alt="The duties that make up one part's tariff, with their sources"><br><b>Every layer</b>: which duty, and which law</td>
 </tr>
