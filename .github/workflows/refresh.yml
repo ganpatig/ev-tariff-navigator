@@ -62,6 +62,14 @@ jobs:
           print("changed=" + ("true" if sum(v for k, v in s.items() if k != "sources_updated") else "false"))
           PY
 
+      # New or reworded headings, which a person has to read: added to the pull request, or to the summary of this run.
+      - name: What to read in the US schedule
+        if: hashFiles('data/raw/usitc_hts/latest.json') != ''
+        run: |
+          node scripts/check_hts.js data/raw/usitc_hts/latest.json --md "$RUNNER_TEMP/hts.md"
+          (echo; cat "$RUNNER_TEMP/hts.md") >> "$RUNNER_TEMP/changes.md"
+          cat "$RUNNER_TEMP/hts.md" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Tests on the new data
         if: steps.diff.outputs.changed == 'true'
         run: |
@@ -87,7 +95,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BASE=$(git branch --show-current)
           git switch -c "data/$NEW"
-          git add data/curated/live_overlay.json data/snapshots app/js/data/snapshot.js docs/DATA_SOURCES.md docs/DATA_CATALOG.md docs/EV_ROADMAP.md
+          git add data/curated/live_overlay.json data/snapshots app/js/data/snapshot.js docs/DATA_SOURCES.md docs/DATA_CATALOG.md docs/EV_ROADMAP.md docs/PART_NAMES.md
           git commit -m "Tariff data $NEW"
           git push -u origin "data/$NEW"
           gh pr create --base "$BASE" --head "data/$NEW" --title "Tariff data $NEW" --body-file "$RUNNER_TEMP/changes.md"

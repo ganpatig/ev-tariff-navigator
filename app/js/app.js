@@ -1,26 +1,27 @@
-/* App shell: state, recompute, sidebar, top bar with the company and factory context, routing, first-visit setup,
-   drawers (rate breakdown, vehicle duty, audit trail, about). */
+/* App shell: the tariff data in use and the refresh button, state, recompute, menu, top bar, the company line, routing,
+   first-visit setup, drawers (rate breakdown, vehicle duty, alerts, audit trail, about). */
 (function () {
   "use strict";
   var EVTN = (window.EVTN = window.EVTN || {});
-  var U = EVTN.util, C = EVTN.charts;
+  var U = EVTN.util;
   // v2 adds the company and factories. A program saved by an earlier version is not carried over: every visitor starts
   // from the company picker.
-  var STORE_KEY = "evtn.state.v2";
-  var ROUTES = [
-    { id: "overview", label: "Overview", icon: "home", group: "" },
-    { id: "factories", label: "Company & factories", icon: "factory", group: "Set up" },
-    { id: "setup", label: "Vehicle & assumptions", icon: "car", group: "Set up" },
-    { id: "bom", label: "Parts & sourcing", icon: "list", group: "Analyse" },
-    { id: "systems", label: "Vehicle systems (3D)", icon: "cube", group: "Analyse" },
-    { id: "plants", label: "Routes to market", icon: "route", group: "Analyse" },
-    { id: "scenarios", label: "What-if scenarios", icon: "sliders", group: "Analyse" },
-    { id: "brief", label: "Report", icon: "file", group: "Analyse" },
-    { id: "finder", label: "Part finder", icon: "search", group: "Look up" },
-    { id: "explorer", label: "Tariff codes", icon: "hash", group: "Look up" },
-    { id: "roadmap", label: "EV roadmap", icon: "flag", group: "Look up" },
-    { id: "sources", label: "Data & sources", icon: "database", group: "Look up" }
+  var STORE_KEY = "evtn.state.v2", CHECK_KEY = "evtn.check.v1";
+  var FIRST_DATA = "2026-12-22";   // the data date of the programs that were saved before they carried one
+  // The menu. The pages of one section are tabs on it; every page keeps its own address (#bom).
+  var SECTIONS = [
+    { label: "Overview", icon: "home", pages: [["overview", "Overview"]] },
+    { label: "Find a part", icon: "search", pages: [["finder", "Parts"], ["explorer", "Tariff codes"]] },
+    { label: "My parts", icon: "list", pages: [["bom", "Parts list"], ["systems", "Vehicle systems (3D)"]] },
+    { label: "Factories & markets", icon: "factory", pages: [["factories", "Company & factories"], ["plants", "Routes to market"], ["setup", "Vehicle & assumptions"]] },
+    { label: "What-if", icon: "sliders", pages: [["scenarios", "What-if"]] },
+    { label: "Report", icon: "file", pages: [["brief", "Report"]] },
+    { label: "Rules & updates", icon: "flag", pages: [["updates", "What's new"], ["roadmap", "Dates & roadmap"], ["sources", "Data & sources"]] }
   ];
+  var ROUTES = [];
+  SECTIONS.forEach(function (s) { s.pages.forEach(function (p) { ROUTES.push({ id: p[0], label: p[1], section: s }); }); });
+  // Pages that do not depend on the company line, or have the same choices themselves.
+  var NO_CTX = { factories: 1, explorer: 1, updates: 1, sources: 1 };
   var SEGS = [
     { key: "mfn", label: "MFN / general duty", cls: "s1", cats: ["MFN"] },
     { key: "s232", label: "Section 232", cls: "s2", cats: ["s232_auto", "s232_auto_cert", "s232_metal"] },
@@ -30,7 +31,7 @@
     { key: "other", label: "Fees, CBAM, import tax, what-if", cls: "s6", cats: ["fees", "cbam", "import_tax", "hypothetical"] }
   ];
 
-  var App = (EVTN.app = { SEGS: SEGS, ROUTES: ROUTES });
+  var App = (EVTN.app = { SEGS: SEGS });
 
   // A duty layer in two or three words, for table cells.
   var LAYER_SHORT = { "US-232-AUTO-VEH": "Section 232 cars", "US-232-AUTO-PARTS": "Section 232 car parts", "US-232-AUTO-CERT": "Section 232 certified part", "US-232-METALS": "Section 232 metals",
@@ -42,37 +43,52 @@
     SEGS.forEach(function (g) { v[g.key] = g.cats.reduce(function (s, c) { return s + Math.max(0, catMap[c] || 0); }, 0); });
     return v;
   };
-  App.combinedCats = function (res) {
-    var out = {};
-    [res.byCategory.parts, res.byCategory.vehicle].forEach(function (m) { Object.keys(m).forEach(function (k) { out[k] = (out[k] || 0) + m[k]; }); });
+  /* The average tariff of some lines and the duties it is made of; best: as if each part came from the lowest-tariff
+     country that makes it. Weighted by part value, like every average here. */
+  App.split = function (lines, best) {
+    var any = lines.some(function (lv) { return lv.weight > 0; }), w = 0, out = { values: {}, total: 0 };
+    SEGS.forEach(function (g) { out.values[g.key] = 0; });
+    lines.forEach(function (lv) {
+      var x = best ? lv.best : lv, k = any ? lv.weight : 1, rest = x.rate;
+      w += k; out.total += k * x.rate;
+      x.layers.forEach(function (L) {
+        var g = SEGS.filter(function (s) { return s.cats.indexOf(L.category) >= 0; })[0] || SEGS[SEGS.length - 1];
+        out.values[g.key] += k * L.add; rest -= L.add;
+      });
+      out.values.mfn += k * Math.max(0, rest);
+    });
+    if (w > 0) { out.total /= w; SEGS.forEach(function (g) { out.values[g.key] /= w; }); }
     return out;
   };
   function routeOf(id) { return ROUTES.filter(function (r) { return r.id === id; })[0] || null; }
 
+  /* ------------------------------------------------------------------ start */
   App.init = function (snapshot, hotData) {
-    App.eng = TariffEngine.create(snapshot);
-    App.src = EVTN.sourcing.create(App.eng);
-    App.plants = EVTN.plants.create(App.eng, App.src);
-    App.companies = EVTN.companies.create(App.eng, App.src);
-    App.finder = EVTN.finder.create(App.eng);
-    var saved = (hotData && hotData.state) || U.store.get(STORE_KEY);
+    var hot = hotData || {}, saved = hot.state || U.store.get(STORE_KEY), later = null;
     var fresh = !(saved && saved.program && saved.bom);
-    // A first visit starts from a neutral program (one plant in the US, no company) and opens the company picker.
-    App.state = fresh ? App.eng.defaultState() : migrate(saved);
-    App.ui = (hotData && hotData.ui) || { route: "overview", selected: null };
-    var hash = (location.hash || "").replace("#", "");
-    if (routeOf(hash)) App.ui.route = hash;
+    App.own = snapshot;       // the data this copy came with, reviewed by a person
+    App.lastCheck = U.store.get(CHECK_KEY);
+    if (App.lastCheck) App.lastCheck.earlier = true;      // from an earlier visit: no news, and an old failure is no warning
+    App.ui = hot.ui || { route: "overview" };
     if (!routeOf(App.ui.route)) App.ui.route = "overview";
+    if (location.hash) readAddress();
+    function begin(rec) {
+      App.later = rec;
+      setData(rec ? rec.snapshot : snapshot);
+      // A first visit starts from a neutral program (one plant in the US, no company) and opens the company picker.
+      App.state = migrate(fresh ? App.eng.defaultState() : saved);
+      App.recompute();
+      App.render();
+    }
     U.initTooltip();
     buildShell();
-    App.recompute();
-    App.render();
-    if (fresh && !(hotData && hotData.ui)) EVTN.onboard.open(App, 1, { auto: true });
+    // A reading the refresh button brought earlier. If anything is wrong with it, the app opens with its own data.
+    try { later = EVTN.updates.kept(U.store, snapshot); if (later) begin(later); }
+    catch (e) { later = null; EVTN.updates.drop(U.store); }
+    if (!later) begin(null);
+    if (fresh && !hot.ui) EVTN.onboard.open(App, 1, { auto: true });
     U.downloadsCap();   // resolve the host's save capability early; hides binary exports where saving is unavailable
-    window.addEventListener("hashchange", function () {
-      var h = (location.hash || "").replace("#", "");
-      if (routeOf(h) && h !== App.ui.route) { App.ui.route = h; App.render(); }
-    });
+    window.addEventListener("hashchange", function () { if ((location.hash || "#overview") !== address() && readAddress()) { App.closeDrawer(); App.render(); } });
     var lastW = window.innerWidth;
     window.addEventListener("resize", U.debounce(function () { if (Math.abs(window.innerWidth - lastW) < 8) return; lastW = window.innerWidth; App.render(); }, 200));
     if (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === "function") {
@@ -93,15 +109,17 @@
   };
 
   function migrate(s) {
-    var d = App.eng.defaultState();
-    s.program.options = Object.assign(d.program.options, s.program.options || {});
-    s.program.vehicle = Object.assign(d.program.vehicle, s.program.vehicle || {});
+    var d = App.eng.defaultState(), P = s.program, day = App.eng.meta.pulled_at;
+    P.options = Object.assign(d.program.options, P.options || {});
+    P.vehicle = Object.assign(d.program.vehicle, P.vehicle || {});
     s.scenarios = s.scenarios || [];
     s.shocks = s.shocks || [];
     s.bom.forEach(function (l) { l.flags = l.flags || {}; l.tags = l.tags || []; l.hs = App.eng.currentCode(l.hs); });  // corrected HS codes
-    var P = s.program;
     P.company = App.companies.get(P.company) ? P.company : "";
     P.factory1 = P.factory1 || ""; P.factory2 = P.factory2 || "";
+    // "Tariffs in force on" goes with the data, unless the user picked a date of their own.
+    if (!P.eval_date || P.eval_date === (P.data_date || FIRST_DATA)) P.eval_date = day;
+    P.data_date = day;
     // A plan saved with other data can name a factory country whose part tariffs are not in this one: never show those as 0%.
     var build = App.eng.assemblyCountries().map(function (c) { return c.code; });
     if (build.indexOf(P.assembly) < 0) { P.assembly = d.program.assembly; P.factory1 = ""; }
@@ -123,6 +141,83 @@
   };
   App.save = function () { U.store.set(STORE_KEY, App.state); };
 
+  /* ------------------------------------------------------------------ the tariff data in use, and the refresh button */
+  function setData(snapshot) {
+    App.eng = TariffEngine.create(snapshot);
+    App.src = EVTN.sourcing.create(App.eng);
+    App.plants = EVTN.plants.create(App.eng, App.src);
+    App.companies = EVTN.companies.create(App.eng, App.src);
+    App.finder = EVTN.finder.create(App.eng);
+    App.strat = null; App._changes = null;
+  }
+  /* Use other data: rec = { saved_at, from: "feed" | "file", snapshot, sched }, or null for the data this copy came with.
+     Returns false when the browser does not keep it: then it lasts until the page is closed. */
+  App.useData = function (rec) {
+    var prev = App.later, kept = true;
+    function keep(r) { if (r) return EVTN.updates.keep(U.store, r); EVTN.updates.drop(U.store); return true; }
+    function put(r) { App.later = r; setData(r ? r.snapshot : App.own); App.state = migrate(App.state); App.recompute(); }
+    kept = keep(rec);
+    try { put(rec); }
+    catch (e) { keep(prev); put(prev); throw e; }       // data this version cannot use: back to what worked
+    App.save();
+    return kept;
+  };
+  function meta(name) { var m = document.querySelector('meta[name="' + name + '"]'); return m ? m.getAttribute("content") || "" : ""; }
+  /* Where the project puts its daily reading of the tariffs (set when the site or a release is built). */
+  App.feed = function () { var v = meta("evtn:feed"); try { return v ? new URL(v, document.baseURI).href : ""; } catch (e) { return ""; } };
+  function sha256() {
+    var s = window.crypto && window.crypto.subtle;
+    return s ? function (buf) {
+      return s.digest("SHA-256", buf).then(function (h) { return Array.prototype.map.call(new Uint8Array(h), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); });
+    } : null;
+  }
+  /* One press of the refresh button: the only moment the app goes online. */
+  App.refresh = function () {
+    if (App.checking) return App.checking;
+    var L = App.later, now = new Date().toISOString();
+    App.checking = Promise.resolve().then(function () {
+      return EVTN.updates.check({ fetch: function (u, o) { return window.fetch(u, o); }, feed: App.feed(), data: App.eng.snapshot, now: now, digest: sha256(), sched: L && L.sched });
+    }).catch(function (e) {
+      return { checked_at: now, latest: null, snapshot: null, docs: null, problems: [{ what: "data", id: "bad", detail: (e && e.message) || "" }] };
+    }).then(function (r) {
+      var last = { checked_at: r.checked_at, latest: r.latest, docs: r.docs || (App.lastCheck && App.lastCheck.docs) || null, problems: r.problems, got: false, kept: true };
+      if (r.snapshot) try {
+        last.kept = App.useData({ saved_at: r.checked_at, from: "feed", snapshot: r.snapshot, sched: r.snapshot.meta.file && L ? L.sched : undefined });
+        last.got = true;
+      } catch (e) { last.problems.push({ what: "data", id: "bad", detail: e.message || "" }); }
+      App.checking = null;
+      App.lastCheck = last;
+      U.store.set(CHECK_KEY, last);
+      App.render();
+      return last;
+    });
+    drawRefresh();
+    return App.checking;
+  };
+  App.openUpdates = function () { EVTN.views.updates.open(App); };
+  /* The day each official tariff was last read, and the oldest of them: that is how recent the figures are as a whole. */
+  App.READ = [["SRC-USITC-HTS", "United States", "us"], ["SRC-UKGT", "United Kingdom", "uk"], ["SRC-EU-XI", "European Union", "eu"]];
+  App.asOf = function () {
+    return App.READ.map(function (x) { return EVTN.updates.readOn(App.eng.snapshot, x[0]); }).filter(Boolean).sort()[0] || App.eng.meta.pulled_at;
+  };
+  /* Calendar days on the user's own clock: something read today is 0 days old, wherever they are. */
+  App.daysOld = function (day, now) {
+    var d = new Date(now || Date.now());
+    return Math.max(0, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.parse(day)) / 864e5));
+  };
+  /* What differs from the data this copy came with, and the same for the user's own parts. */
+  App.changes = function () {
+    if (!App.later) return [];
+    return App._changes || (App._changes = EVTN.updates.compare(App.own, App.eng.snapshot));
+  };
+  App.impact = function () {
+    return App.cached("impact", function () {
+      var eng = TariffEngine.create(App.own), src = EVTN.sourcing.create(eng), st = JSON.parse(JSON.stringify(App.state));
+      if (st.program.eval_date === App.eng.meta.pulled_at) st.program.eval_date = App.own.meta.pulled_at;
+      return EVTN.updates.impact(src.analyse(st, eng.runProgram(st)), App.analysis);
+    });
+  };
+
   /* What the data build read from official tariff services and schedules (meta.refresh, written by the pipeline). */
   var READ = [["us", "US", "US"], ["uk", "UK", "UK"], ["eu", "EU", "EU"], ["ca", "CA", "Canada"], ["mx", "MX", "Mexico"], ["jp", "JP", "Japan"], ["cn", "CN", "China"]];
   App.liveSummary = function (m) {
@@ -137,15 +232,11 @@
   function liveSection(m) {
     var r = m.refresh;
     if (!r) return "";
-    var c = r.connectors || {}, fr = (r.federal_register || []).slice(0, 30), errs = r.error_list || [];
+    var c = r.connectors || {}, errs = r.error_list || [];
     var eds = READ.filter(function (x) { return c[x[0]] && c[x[0]].edition; }).map(function (x) { return x[2] + ": " + c[x[0]].edition; });
     return "<h3>Read from official tariffs</h3><p>" + App.liveSummary(m) + "</p>" +
       '<p class="muted small">US, UK and EU rates come from the official tariff services; Canada, Mexico, Japan and China from their published schedules' + (eds.length ? " (" + U.esc(eds.join("; ")) + ")" : "") + ". Türkiye applies the EU rate. " + U.esc(App.gapText()) + "</p>" +
-      (errs.length ? "<details><summary>" + errs.length + (errs.length === 1 ? " note" : " notes") + " from the read</summary><ul class=\"small\">" + errs.map(function (e) { return "<li>" + U.esc(e) + "</li>"; }).join("") + "</ul></details>" : "") +
-      (fr.length ? "<details><summary>Federal Register notices scanned (" + (r.federal_register || []).length + ")</summary><ul class=\"small\">" + fr.map(function (d) {
-        return "<li>" + U.esc(U.fmtDate(d.publication_date)) + " · " + (d.url ? '<a href="' + U.esc(d.url) + '" target="_blank" rel="noopener">' + U.esc(d.title) + "</a>" : U.esc(d.title)) +
-          (d.catalog_hits && d.catalog_hits.length ? ' <span class="pill">cites ' + U.esc(d.catalog_hits.join(", ")) + "</span>" : "") + "</li>";
-      }).join("") + "</ul></details>" : "");
+      (errs.length ? "<details><summary>" + errs.length + (errs.length === 1 ? " note" : " notes") + " from the read</summary><ul class=\"small\">" + errs.map(function (e) { return "<li>" + U.esc(e) + "</li>"; }).join("") + "</ul></details>" : "");
   }
   /* The countries whose full part tariff is not in this data version, and what is used instead. */
   App.and = function (a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || ""; };
@@ -158,8 +249,10 @@
       (none.length ? and(none) + (none.length > 1 ? " have" : " has") + " no open tariff file, so " + (none.length > 1 ? "they" : "it") + " can be a supplier country or a market here, not a factory." : "");
   };
   /* "the United States", but "Mexico" and "Factory ZERO (US)". */
-  App.the = function (name) { return /^(United|Netherlands|Philippines|Czech Republic)/.test(name) ? "the " + name : name; };
-  /* Whose parts list the figures rest on. A list that came from the user's own CSV is marked own_bom. */
+  App.the = function (name) { return /^(United|European Union|Netherlands|Philippines|Czech Republic)/.test(name) ? "the " + name : name; };
+  /* What a column about parts into the second factory is headed with: its country, which is what decides the tariff. */
+  App.second = function () { var p = App.network.plants; return p[0].country === p[1].country ? p[1].name : p[1].countryName; };
+  /* Whose parts list the figures rest on. A list that came from the user's own file is marked own_bom. */
   App.listNote = function () {
     var own = App.state.program.own_bom;
     return '<p class="list-note">' + U.icon("info", 15) + "<span>" + (own ? "These figures use your own parts list." :
@@ -167,22 +260,21 @@
   };
   App.wireListNote = function (el) {
     var b = U.$("[data-own]", el);
-    if (b) b.onclick = function () { App.go("bom"); var f = U.$("#b-import"); if (f) { f.scrollIntoView({ block: "center" }); f.classList.add("pulse"); } };
+    if (b) b.onclick = function () { if (App.ui.route !== "bom") App.go("bom"); EVTN.views.bom.files(App); };
   };
-  /* The project's home page (set when the site or a release is built) and how old this copy's data is. */
-  App.home = function () { var m = document.querySelector('meta[name="evtn:home"]'); return m ? m.getAttribute("content") || "" : ""; };
-  App.issues = function () { var m = document.querySelector('meta[name="evtn:issues"]'); return m ? m.getAttribute("content") || "" : ""; };
+  /* The project's home page and where errors are reported (both set when the site or a release is built). */
+  App.home = function () { return meta("evtn:home"); };
+  App.issues = function () { return meta("evtn:issues"); };
   App.ageNote = function (now) {
-    var m = App.eng.meta, days = Math.floor(((now || Date.now()) - Date.parse(m.pulled_at)) / 864e5);
+    var day = App.asOf(), days = App.daysOld(day, now);
     if (!(days > 60)) return "";
-    return '<p class="note warn">This copy\'s tariff data is from ' + U.esc(U.fmtDate(m.pulled_at)) + ", " + days + " days ago, and tariffs change often. " +
-      (App.home() ? '<a href="' + U.esc(App.home()) + '" target="_blank" rel="noopener">Get the newest version</a>.' : "Get a newer version before you rely on it.") + "</p>";
+    return '<p class="note warn">These tariffs are from ' + U.esc(U.fmtDate(day)) + ", " + days + " days ago, and tariffs change often. " + '<button class="link" data-refresh>Refresh tariffs</button></p>';
   };
   App.update = function (mutator, opts) {
     mutator(App.state);
     App.save();
     App.recompute();
-    if (!opts || opts.render !== false) App.render(opts && opts.keepFocus);
+    if (!opts || opts.render !== false) App.render();
     else renderChrome();
   };
   /* Replace the whole program (company and factory changes build a new state). */
@@ -193,19 +285,45 @@
     if (msg) U.toast(msg);
   };
   App.reset = function () {
-    App.state = App.eng.defaultState();
+    App.state = migrate(App.eng.defaultState());
     App.save(); App.recompute(); App.go("overview");
     EVTN.onboard.open(App);
   };
+
+  /* ------------------------------------------------------------------ pages and their addresses */
+  /* #bom, and for the two look-ups what is on screen: #finder/choke, #explorer/8507.60.0010. A link to them can be sent on. */
+  function address() {
+    var r = App.ui.route, x = r === "finder" ? (App.ui.finder || {}).q : r === "explorer" ? (App.ui.ex || {}).hs : "";
+    return "#" + r + (x ? "/" + encodeURIComponent(x) : "");
+  }
+  function readAddress() {
+    var h = (location.hash || "#overview").slice(1), i = h.indexOf("/"), id = i < 0 ? h : h.slice(0, i), x = "";
+    if (!routeOf(id)) return false;
+    try { x = i < 0 ? "" : decodeURIComponent(h.slice(i + 1)); } catch (e) { x = ""; }
+    App.ui.route = id;
+    if (id === "finder") App.ui.finder = { q: x };
+    if (id === "explorer" && x) App.ui.ex = Object.assign(App.ui.ex || {}, { hs: x });
+    return true;
+  }
+  /* A new page is a step the browser's Back button can undo; a change on the page is not. */
+  function writeAddress(step) {
+    var a = address();
+    if (location.hash === a || (!location.hash && a === "#overview")) return;
+    try { history[step ? "pushState" : "replaceState"](null, "", a); } catch (e) { /* a page inside another page */ }
+  }
+  App.saveAddress = function () { writeAddress(false); };
   App.go = function (route) {
     App.ui.route = route;
     App.ui.navOpen = false;
-    if (location.hash !== "#" + route) history.replaceState(null, "", "#" + route);
+    writeAddress(true);
     App.render();
     window.scrollTo(0, 0);
-    var v = U.$("#view");
-    if (v) v.focus({ preventScroll: true });
+    // A page that is a search starts in its field, except on a touch screen, where that would open the keyboard.
+    var q = window.matchMedia && window.matchMedia("(pointer: fine)").matches && U.$("#view [data-focus]");
+    (q || U.$("#view")).focus({ preventScroll: true });
   };
+  /* Look a part up on the Find a part page. */
+  App.look = function (text) { App.ui.finder = { q: text }; App.go("finder"); };
 
   /* ------------------------------------------------------------------ company and factory context */
   function opt(v, label, sel, disabled) {
@@ -221,21 +339,22 @@
     if (which === 2) return P.plant2 ? (f ? f.id : "country:" + P.plant2) : "";
     return f ? f.id : "country:" + P.assembly;
   };
-  /* Options for the main (1) or comparison (2) factory: the company's vehicle plants by country, then any country. */
-  App.factoryOptions = function (which, companyId) {
-    var eng = App.eng, co = App.companies, P = App.state.program, c = co.get(companyId !== undefined ? companyId : P.company);
-    var sel = App.factoryKey(which), block = which === 2 ? P.assembly : null, html = which === 2 ? opt("", "None", sel) : "";
+  /* Options for the main (1) or comparison (2) factory: the company's vehicle plants by country, then any country.
+     pick: { company, sel, main } for a choice that is not made yet (the first-visit dialog); main = the main factory's country. */
+  App.factoryOptions = function (which, pick) {
+    var P = App.state.program, p = pick || { company: P.company, sel: App.factoryKey(which), main: P.assembly };
+    var eng = App.eng, co = App.companies, c = co.get(p.company), block = which === 2 ? p.main : null, html = which === 2 ? opt("", "None", p.sel) : "";
     if (c) {
       c.countries.forEach(function (cc) {
-        var ps = c.vehiclePlants.filter(function (p) { return p.country === cc && co.canAssemble(p); });
+        var ps = c.vehiclePlants.filter(function (x) { return x.country === cc && co.canAssemble(x); });
         if (!ps.length) return;
-        html += '<optgroup label="' + U.esc(c.name + " in " + eng.countryName(cc)) + '">' + ps.map(function (p) {
-          return opt(p.id, p.name + (p.status !== "operating" ? " (" + co.STATUS_LABEL[p.status].toLowerCase() + ")" : ""), sel, cc === block);
+        html += '<optgroup label="' + U.esc(c.name + " in " + eng.countryName(cc)) + '">' + ps.map(function (x) {
+          return opt(x.id, x.name + (x.status !== "operating" ? " (" + co.STATUS_LABEL[x.status].toLowerCase() + ")" : ""), p.sel, cc === block);
         }).join("") + "</optgroup>";
       });
     }
     html += '<optgroup label="' + (c ? "Another location" : "Any location") + '">' + eng.assemblyCountries().slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).map(function (x) {
-      return opt("country:" + x.code, (c ? "A new site in " : "") + x.name, sel, x.code === block);
+      return opt("country:" + x.code, (c ? "A new site in " : "") + x.name, p.sel, x.code === block);
     }).join("") + "</optgroup>";
     return html;
   };
@@ -252,6 +371,84 @@
     App.setState(st, c ? c.name + ": factories and markets set from its public plant list. Change them any time." : "No company chosen");
   };
 
+  /* ------------------------------------------------------------------ looking parts up */
+  App.MIX = ["CN", "MX", "DE", "JP", "KR", "IN"];     // for a bare tariff line, which has no usual supplier countries of its own
+  /* A part's tariff into a plant country from each of its usual supplier countries, lowest first. */
+  App.usual = function (it, plant) {
+    return App.finder.rates(it.kind === "line" ? { hs: it.hs, origins: App.MIX } : it, plant, null, App.state.program.options);
+  };
+  App.lowest = function (list) { return list.filter(function (r) { return !r.domestic; })[0] || list[0] || null; };
+  /* Why a part was found, where its own name does not show it: called "BECM" at Ford, also called "choke". */
+  App.hitNote = function (m) {
+    var w = m.why || "", who = (m.who || []).map(App.finder.companyName);
+    if (/^(name|tariff code|every word|some of the words|tariff description)$/.test(w)) w = "";
+    w = w.replace(/^called (.+) at (.+)$/, "called \u201c$1\u201d at $2").replace(/^(also called|brand name) (.+)$/, "$1 \u201c$2\u201d").replace(/^same as (.+)$/, "matches \u201c$1\u201d");
+    if (/^called/.test(w)) return w + (who.length > 1 ? " and others" : "");
+    return w + (who.length ? (w ? ", used by " : "used by ") + who.slice(0, 3).join(", ") : "");
+  };
+  /* One found part as a row: name and the name that matched, tariff code, lowest tariff into the main factory. */
+  App.hitRow = function (m) {
+    var it = m.item, note = App.hitNote(m), r = App.lowest(App.usual(it, App.state.program.assembly));
+    return '<span class="hit-n"><b>' + U.esc(it.name) + "</b>" + '<span class="muted small">' + U.esc(note || (it.kind === "line" ? "Tariff line" : (App.eng.SYSTEM_LABELS[it.system] || it.system) + " · " + it.subsystem)) + "</span></span>" +
+      '<span class="hit-c mono">' + U.esc(it.hs) + "</span>" + (r ? '<span class="hit-r">' + U.rateChip(r.rate, r.domestic) + "</span>" : "");
+  };
+  /* A search field that lists the closest parts while the user types. o.pick(item): one was chosen; o.all(text): Enter without
+     a choice, or the last row. */
+  App.suggest = function (input, o) {
+    var box = document.createElement("div"), id = input.id + "-list", hits = [], at = -1;
+    box.className = "sugg"; box.id = id; box.hidden = true;
+    box.setAttribute("role", "listbox"); box.setAttribute("aria-label", "Closest parts");
+    input.parentNode.appendChild(box);
+    [["role", "combobox"], ["aria-autocomplete", "list"], ["aria-controls", id], ["aria-expanded", "false"], ["autocomplete", "off"]].forEach(function (a) { input.setAttribute(a[0], a[1]); });
+    function close() { box.hidden = true; at = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
+    function row(i, html, cls) { return '<div class="sugg-i' + cls + (i === at ? " on" : "") + '" role="option" id="' + id + "-" + i + '" data-i="' + i + '" aria-selected="' + (i === at) + '">' + html + "</div>"; }
+    function draw() {
+      box.innerHTML = hits.map(function (m, i) { return row(i, App.hitRow(m), ""); }).join("") + row(hits.length, "All results for \u201c" + U.esc(input.value.trim()) + "\u201d", " all");
+      box.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      if (at >= 0) input.setAttribute("aria-activedescendant", id + "-" + at); else input.removeAttribute("aria-activedescendant");
+    }
+    function look() {
+      var t = input.value.trim();
+      if (t.length < 2 || document.activeElement !== input) { close(); return; }
+      hits = App.finder.search(t, { limit: 7 }).slice(0, 7); at = -1;
+      draw();
+    }
+    function choose(i) {
+      var t = input.value.trim(), m = hits[i];
+      close();
+      if (m) o.pick(m.item); else if (t) o.all(t);
+    }
+    var soon = U.debounce(look, 120);
+    input.oninput = soon;
+    input.onfocus = function () { if (input.value.trim()) soon(); };
+    input.onblur = function () { setTimeout(close, 150); };
+    input.onkeydown = function (e) {
+      var n = hits.length + 1;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (box.hidden) { look(); return; }
+        at = e.key === "ArrowDown" ? (at + 1) % n : (at <= 0 ? n : at) - 1;
+        draw();
+      } else if (e.key === "Enter") { e.preventDefault(); choose(at); }
+      else if (e.key === "Escape" && !box.hidden) { e.stopPropagation(); close(); }
+    };
+    box.onmousedown = function (e) { e.preventDefault(); };       // the field keeps the focus until the click is done
+    box.onclick = function (e) { var t = e.target.closest("[data-i]"); if (t) choose(Number(t.getAttribute("data-i"))); };
+  };
+  /* The other names of a part: what companies call it, each with the page that shows it, then trade and brand names. */
+  App.namesBlock = function (it) {
+    if (!it || it.kind === "line") return "";
+    var names = it.aka.concat(it.names).filter(function (n, i, l) { return l.indexOf(n) === i; }), few = names.slice(0, 12), rest = names.slice(12);
+    if (!it.by.length && !names.length && !it.brands.length) return "";
+    return '<div class="names">' +
+      (it.by.length ? "<h3>What companies call it</h3><ul class=\"plain by\">" + it.by.map(function (b) {
+        return "<li><b>" + U.esc(App.finder.companyName(b.who)) + "</b> " + U.esc(b.name) + (b.url ? ' <a class="small" href="' + U.esc(b.url) + '" target="_blank" rel="noopener">source</a>' : "") + "</li>";
+      }).join("") + "</ul>" : "") +
+      (names.length ? "<h3>Also called</h3><p class=\"small\">" + U.esc(few.join(", ")) + (rest.length ? '<span class="more" hidden>, ' + U.esc(rest.join(", ")) + '</span> <button class="link" data-more>and ' + rest.length + " more</button>" : "") + "</p>" : "") +
+      (it.brands.length ? '<p class="small"><span class="muted">Brand names:</span> ' + U.esc(it.brands.join(", ")) + "</p>" : "") + "</div>";
+  };
+
   /* ------------------------------------------------------------------ shell */
   function buildShell() {
     var root = document.getElementById("app");
@@ -261,7 +458,16 @@
         '<aside class="side" id="side" aria-label="Main navigation"></aside>' +
         '<div class="side-scrim" id="side-scrim" hidden></div>' +
         '<div class="main">' +
-          '<header class="topbar" id="topbar"></header>' +
+          '<header class="topbar">' +
+            '<button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">' + U.icon("menu", 20) + "</button>" +
+            '<h1 id="page-title"></h1>' +
+            '<div class="top-search" id="top-search"><label class="sr-only" for="top-q">Find a part or tariff code</label>' + U.icon("search", 16) + '<input type="search" id="top-q" placeholder="Find a part: any name or tariff code"></div>' +
+            '<div class="top-actions">' +
+              '<button class="icon-btn top-find" id="top-find" aria-label="Find a part">' + U.icon("search", 20) + "</button>" +
+              '<button class="refresh-btn" id="refresh-btn"></button>' +
+            "</div>" +
+          "</header>" +
+          '<nav class="tabs" id="tabs" hidden></nav>' +
           '<div class="ctxbar" id="ctxbar"></div>' +
           '<main id="view" class="view" tabindex="-1"></main>' +
           '<footer class="foot" id="foot"></footer>' +
@@ -272,25 +478,65 @@
       '<div class="modal-wrap" id="modal" hidden></div>';
     U.$("#scrim").addEventListener("click", App.closeDrawer);
     U.$("#side-scrim").addEventListener("click", function () { App.ui.navOpen = false; renderSide(); });
+    U.$("#menu-btn").onclick = function () { App.ui.navOpen = true; renderSide(); var f = U.$("#side .side-link.on") || U.$("#side .side-link"); if (f) f.focus(); };
+    U.$("#top-find").onclick = function () { App.go("finder"); var q = U.$("#fd-q"); if (q) q.focus(); };
+    U.$("#refresh-btn").onclick = App.openUpdates;
+    var top = U.$("#top-q");
+    App.suggest(top, { pick: function (it) { top.value = ""; top.blur(); EVTN.views.finder.open(App, it.key); }, all: function (t) { top.value = ""; App.look(t); } });
     document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName) && !EVTN.onboard.isOpen() && U.$("#drawer").hidden) {
+        var f = App.ui.route === "finder" ? U.$("#fd-q") : top;
+        if (f && f.offsetWidth) { e.preventDefault(); f.focus(); }
+        return;
+      }
       if (e.key !== "Escape") return;
       if (EVTN.onboard && EVTN.onboard.isOpen()) { EVTN.onboard.close(); return; }
       if (App.ui.navOpen) { App.ui.navOpen = false; renderSide(); return; }
       App.closeDrawer();
     });
+    // Three buttons that can stand anywhere: refresh the tariffs, look a name up, show the rest of a list.
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-refresh],[data-look],[data-more]") : null;
+      if (!t) return;
+      if (t.hasAttribute("data-refresh")) App.openUpdates();
+      else if (t.hasAttribute("data-look")) App.look(t.getAttribute("data-look"));
+      else { U.$(".more", t.parentNode).hidden = false; t.remove(); }
+    });
+    // Folded cards remember that they are open ("toggle" does not bubble, so it is caught on the way down).
+    document.addEventListener("toggle", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-fold"); if (k) (App.ui.folds = App.ui.folds || {})[k] = e.target.open; }, true);
     var t = U.store.get("evtn.theme");
     if (t) document.documentElement.setAttribute("data-theme", t);
   }
+  /* A card that stays closed until it is wanted. */
+  App.fold = function (key, title, sub, body) {
+    return '<details class="card fold" data-fold="' + key + '"' + ((App.ui.folds || {})[key] ? " open" : "") + "><summary><span><h2>" + title + "</h2>" + (sub ? '<span class="muted small">' + sub + "</span>" : "") + "</span>" + U.icon("chevron", 18) + "</summary>" +
+      '<div class="fold-in">' + body + "</div></details>";
+  };
+
+  /* Draw something in a folded card once it is open: a chart needs its width. */
+  App.whenOpen = function (el, key, draw) {
+    var d = U.$('[data-fold="' + key + '"]', el), done = false;
+    if (!d) return;
+    function run() { if (d.open && !done) { done = true; draw(); } }
+    d.addEventListener("toggle", run);
+    run();
+  };
 
   App.render = function () {
+    writeAddress(false);
     renderChrome();
     var view = EVTN.views[App.ui.route] || EVTN.views.overview;
-    var el = U.$("#view");
-    var y = window.scrollY;
+    var el = U.$("#view"), y = window.scrollY, had = document.activeElement;
+    // The control that was used keeps the focus when the page is drawn again.
+    var key = had && el.contains(had) ? had.getAttribute("data-keep") || (had.id && "#" + had.id) : "";
     el.innerHTML = "";
     el.className = "view view-" + App.ui.route;
     view.render(el, App);
     App.stackTables(el);
+    if (key) {
+      had = key.charAt(0) === "#" ? document.getElementById(key.slice(1)) : U.$all("[data-keep]", el).filter(function (n) { return n.getAttribute("data-keep") === key; })[0];
+      if (had && el.contains(had)) had.focus({ preventScroll: true });
+    }
     window.scrollTo(0, y);
     renderFooter();
   };
@@ -314,89 +560,86 @@
   function renderChrome() { renderSide(); renderTop(); renderCtx(); }
   App.renderChrome = renderChrome;
 
+  function isDark() {
+    var cur = document.documentElement.getAttribute("data-theme");
+    return cur ? cur === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
   function renderSide() {
-    var P = App.state.program, c = App.companies.get(P.company), m = App.eng.meta, html = "", group = null;
-    ROUTES.forEach(function (r) {
-      if (r.group !== group) { group = r.group; if (group) html += '<div class="side-group">' + U.esc(group) + "</div>"; }
-      var on = App.ui.route === r.id;
-      html += '<a class="side-link' + (on ? " on" : "") + '" href="#' + r.id + '" data-route="' + r.id + '"' + (on ? ' aria-current="page"' : "") + ">" + U.icon(r.icon, 18) + "<span>" + U.esc(r.label) + "</span></a>";
-    });
-    var side = U.$("#side");
+    var side = U.$("#side"), sec = (routeOf(App.ui.route) || ROUTES[0]).section;
     side.innerHTML =
       '<div class="side-brand"><span class="mark" aria-hidden="true">' + U.icon("layers", 18) + '</span><span>EV Tariff Navigator</span>' +
         '<button class="icon-btn side-x" id="side-x" aria-label="Close navigation">' + U.icon("close", 18) + "</button></div>" +
-      '<button class="side-company" id="side-company" title="Change company">' +
-        '<span class="co-avatar" aria-hidden="true">' + (c ? U.esc(c.name.charAt(0)) : U.icon("factory", 16)) + "</span>" +
-        '<span class="co-meta"><span class="tiny muted">Company</span><span class="co-name">' + U.esc(c ? c.name : "Choose one") + "</span></span>" + U.icon("chevron", 16) + "</button>" +
-      '<nav class="side-nav" aria-label="Sections">' + html + "</nav>" +
+      '<nav class="side-nav" aria-label="Sections">' + SECTIONS.map(function (s) {
+        return '<a class="side-link' + (s === sec ? " on" : "") + '" href="#' + s.pages[0][0] + '" data-route="' + s.pages[0][0] + '"' + (s === sec ? ' aria-current="page"' : "") + ">" + U.icon(s.icon, 18) + "<span>" + U.esc(s.label) + "</span></a>";
+      }).join("") + "</nav>" +
       '<div class="side-foot">' +
-        '<button class="badge-ver" id="ver-btn" title="Open the source version and audit trail">' + U.icon("database", 14) + " " + "Tariff data of " + U.esc(U.fmtDate(m.pulled_at)) + "</button>" +
-        '<button class="link small" id="about-btn">About this tool</button>' +
+        '<button class="side-link" id="theme-btn">' + U.icon("theme", 18) + "<span>" + (isDark() ? "Light" : "Dark") + " colours</span></button>" +
+        '<button class="side-link" id="about-btn">' + U.icon("info", 18) + "<span>About this tool</span></button>" +
       "</div>";
     U.$("#shell").classList.toggle("nav-open", !!App.ui.navOpen);
     U.$("#side-scrim").hidden = !App.ui.navOpen;
-    U.$all("a.side-link", side).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); App.go(a.getAttribute("data-route")); }; });
-    U.$("#side-company").onclick = function () { App.ui.navOpen = false; EVTN.onboard.open(App); };
+    U.$("#menu-btn").setAttribute("aria-expanded", String(!!App.ui.navOpen));
+    U.$all("a.side-link", side).forEach(function (a) { a.onclick = function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); App.go(a.getAttribute("data-route")); }; });
     U.$("#side-x").onclick = function () { App.ui.navOpen = false; renderSide(); };
-    U.$("#ver-btn").onclick = App.openAudit;
     U.$("#about-btn").onclick = App.openAbout;
+    U.$("#theme-btn").onclick = function () {
+      var next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      U.store.set("evtn.theme", next);
+      if (App.ui.route === "systems") App.render(); else renderSide();
+    };
   }
 
   function renderTop() {
-    var r = routeOf(App.ui.route) || ROUTES[0];
-    U.$("#topbar").innerHTML =
-      '<button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="' + (!!App.ui.navOpen) + '">' + U.icon("menu", 20) + "</button>" +
-      "<h1>" + U.esc(r.label) + "</h1>" +
-      '<div class="top-actions">' +
-        '<label class="top-search"><span class="sr-only">Find a part or tariff code</span>' + U.icon("search", 16) + '<input type="search" id="top-q" placeholder="Find a part or tariff code" autocomplete="off"></label>' +
-        '<button class="icon-btn top-find" id="top-find" aria-label="Find a part">' + U.icon("search", 20) + "</button>" +
-        '<button class="icon-btn" id="theme-btn" aria-label="Switch light or dark theme" title="Theme">' + U.icon("theme", 18) + "</button>" +
-      "</div>";
-    U.$("#menu-btn").onclick = function () { App.ui.navOpen = true; renderSide(); var f = U.$("#side .side-link.on") || U.$("#side .side-link"); if (f) f.focus(); };
-    U.$("#top-q").onkeydown = function (e) {
-      if (e.key !== "Enter" || !e.target.value.trim()) return;
-      App.ui.finder = Object.assign(App.ui.finder || { kinds: "all" }, { q: e.target.value.trim(), family: null });
-      App.go("finder");
-    };
-    U.$("#top-find").onclick = function () { App.go("finder"); var q = U.$("#fd-q"); if (q) q.focus(); };
-    U.$("#theme-btn").onclick = function () {
-      var cur = document.documentElement.getAttribute("data-theme");
-      var dark = cur ? cur === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var next = dark ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      U.store.set("evtn.theme", next);
-      if (App.ui.route === "systems") App.render();
-    };
+    var r = routeOf(App.ui.route) || ROUTES[0], tabs = U.$("#tabs");
+    U.$("#page-title").textContent = r.section.label;
+    document.title = (r.id === "overview" ? "" : (r.section.pages.length > 1 ? r.label : r.section.label) + " – ") + "EV Tariff Navigator";
+    U.$("#top-search").hidden = r.id === "finder";      // that page is the search
+    tabs.hidden = r.section.pages.length < 2;
+    tabs.setAttribute("aria-label", "Pages in " + r.section.label);
+    tabs.innerHTML = tabs.hidden ? "" : r.section.pages.map(function (p) {
+      return '<a class="tab' + (p[0] === r.id ? " on" : "") + '" href="#' + p[0] + '" data-route="' + p[0] + '"' + (p[0] === r.id ? ' aria-current="page"' : "") + ">" + U.esc(p[1]) + "</a>";
+    }).join("");
+    U.$all("a", tabs).forEach(function (a) { a.onclick = function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); App.go(a.getAttribute("data-route")); }; });
+    drawRefresh();
+  }
+  function drawRefresh() {
+    var b = U.$("#refresh-btn"), day = App.asOf(), old = App.daysOld(day) > 7;
+    b.classList.toggle("busy", !!App.checking);
+    b.classList.toggle("old", old && !App.checking);
+    b.setAttribute("aria-label", App.checking ? "Reading the latest tariffs" : "Refresh tariffs. The tariffs in use were read on " + U.fmtDate(day));
+    b.innerHTML = U.icon("refresh", 18) + '<span class="rf-t"><b>' + (App.checking ? "Reading…" : 'Refresh<span class="rf-w"> tariffs</span>') + "</b><span>as of " + U.esc(U.fmtDate(day)) + "</span></span>";
   }
 
-  /* The company and factories every page works on, always one change away. */
+  /* The company and factories every page works on, in one line; Change opens the three choices. */
   function renderCtx() {
     var P = App.state.program, N = App.network, two = N && N.two, el = U.$("#ctxbar");
-    var o1 = App.analysis.overall, o2 = two ? N.plants[1].analysis.overall : null, c = App.companies.get(P.company);
-    // The Company & factories page has the same choices in its first card.
-    el.hidden = App.ui.route === "factories";
+    var o1 = App.analysis.overall, o2 = two ? N.plants[1].analysis.overall : null, c = App.companies.get(P.company), open = !!App.ui.ctxOpen;
+    el.hidden = !!NO_CTX[App.ui.route];
     if (el.hidden) { el.innerHTML = ""; return; }
-    el.classList.toggle("open", !!App.ui.ctxOpen);
-    el.innerHTML = '<div class="ctx-mini"><span class="ctx-sum"><span class="tiny muted">' + U.esc(c ? c.name : "No company chosen") + " · parts tariff " + U.pct(o1.rate) + (two ? " · " + U.pct(o2.rate) : "") + "</span>" +
-        "<b>" + U.esc(N.plants[0].name) + (two ? " vs " + U.esc(N.plants[1].name) : "") + "</b></span>" +
-        '<button class="btn sm" id="ctx-toggle" aria-expanded="' + (!!App.ui.ctxOpen) + '">' + (App.ui.ctxOpen ? "Done" : "Change") + "</button></div>" +
-      '<div class="ctx" role="group" aria-label="Company and factories">' +
-      '<label class="ctx-item co"><span>Company</span><select id="ctx-co">' + App.companyOptions(P.company) + "</select></label>" +
-      '<label class="ctx-item"><span>Main factory</span><select id="ctx-f1">' + App.factoryOptions(1) + "</select></label>" +
-      '<label class="ctx-item"><span>Compare with</span><select id="ctx-f2">' + App.factoryOptions(2) + "</select></label>" +
-      '<div class="ctx-stat" title="Average tariff on the parts list, weighted by part value">' +
-        '<span class="tiny muted">Parts tariff</span><span class="ctx-v">' + U.pct(o1.rate) + (two ? ' <span class="muted">·</span> ' + U.pct(o2.rate) : "") + "</span>" +
-        '<span class="tiny muted">' + (two ? "main · comparison" : "main factory") + "</span></div>" +
-      "</div>";
-    U.$("#ctx-toggle").onclick = function () { App.ui.ctxOpen = !App.ui.ctxOpen; renderCtx(); };
+    el.innerHTML = '<div class="ctx' + (open ? " open" : "") + '"><div class="ctx-line">' +
+        '<span class="co-avatar" aria-hidden="true">' + (c ? U.esc(c.name.charAt(0)) : U.icon("factory", 15)) + "</span>" +
+        '<span class="ctx-sum"><b>' + U.esc(c ? c.name : "No company chosen") + "</b><span>" + U.esc(N.plants[0].name) + (two ? ' <span class="muted">compared with</span> ' + U.esc(N.plants[1].name) : "") + "</span></span>" +
+        '<span class="ctx-stat" title="Average tariff on the parts list, weighted by part value"><span class="muted small">Parts tariff</span> <b>' + U.pct(o1.rate) + (two ? " · " + U.pct(o2.rate) : "") + "</b></span>" +
+        '<button class="btn sm" id="ctx-toggle" aria-expanded="' + open + '">' + (open ? "Done" : "Change") + "</button></div>" +
+      (open ? '<div class="ctx-form" role="group" aria-label="Company and factories">' +
+        '<label class="fld"><span>Company</span><select id="ctx-co">' + App.companyOptions(P.company) + "</select></label>" +
+        '<label class="fld"><span>Main factory</span><select id="ctx-f1">' + App.factoryOptions(1) + "</select></label>" +
+        '<label class="fld"><span>Compare with</span><select id="ctx-f2">' + App.factoryOptions(2) + "</select></label></div>" : "") + "</div>";
+    U.$("#ctx-toggle").onclick = function () { App.ui.ctxOpen = !App.ui.ctxOpen; renderCtx(); U.$(App.ui.ctxOpen ? "#ctx-co" : "#ctx-toggle").focus(); };
+    if (!open) return;
     U.$("#ctx-co").onchange = function (e) { App.setCompany(e.target.value); };
     U.$("#ctx-f1").onchange = function (e) { App.setFactory(1, e.target.value); };
     U.$("#ctx-f2").onchange = function (e) { App.setFactory(2, e.target.value); };
   }
 
-  function renderFooter() {
+  /* "Data v2026.12.26 (snapshot …)": the hash only stands for data a person reviewed. */
+  App.dataName = function () {
     var m = App.eng.meta;
-    U.$("#foot").innerHTML = "<p>" + U.esc(m.label) + " (snapshot " + U.esc(m.snapshot_id) + ", hash " + U.esc(m.snapshot_hash.slice(0, 12)) + "). An independent planning tool, not legal advice: confirm classification, origin and rates with a licensed customs broker before filing. Plant locations come from public sources; not endorsed by any automaker. " +
+    return App.later ? m.label + (m.file ? " with the US file of " + U.fmtDate(m.file) : ", daily reading") + ", not yet reviewed by a person" : m.label + " (snapshot " + m.snapshot_id + ", hash " + m.snapshot_hash.slice(0, 12) + ")";
+  };
+  function renderFooter() {
+    U.$("#foot").innerHTML = "<p>" + U.esc(App.dataName()) + ". An independent planning tool, not legal advice: confirm classification, origin and rates with a licensed customs broker before filing. Plant locations come from public sources; not endorsed by any automaker. " +
       '<button class="link" id="foot-audit">Audit trail</button> · <button class="link" id="foot-about">About</button> · ' + (App.issues() ? '<a class="link" href="' + U.esc(App.issues()) + '" target="_blank" rel="noopener">Report an error</a> · ' : "") + '<button class="link" id="foot-reset">Start over</button></p>';
     U.$("#foot-audit").onclick = App.openAudit;
     U.$("#foot-about").onclick = App.openAbout;
@@ -405,24 +648,30 @@
 
   /* ------------------------------------------------------------------ drawers */
   var lastFocus = null;
+  /* Everything behind the drawer is out of reach while it is open. The focus goes to the element marked data-focus, else
+     to the close button. */
   App.openDrawer = function (html, onMount) {
-    lastFocus = document.activeElement;
     var d = U.$("#drawer"), s = U.$("#scrim");
+    if (d.hidden) lastFocus = document.activeElement;
     U.$("#drawer-in").innerHTML = '<button class="icon-btn drawer-x" id="drawer-x" aria-label="Close">' + U.icon("close", 20) + "</button>" + html;
     d.hidden = false; s.hidden = false;
+    U.$("#shell").inert = true;
     document.body.classList.add("noscroll");
     U.$("#drawer-x").onclick = App.closeDrawer;
     d.scrollTop = 0;
     if (onMount) onMount(U.$("#drawer-in"));
     App.stackTables(U.$("#drawer-in"));
-    setTimeout(function () { U.$("#drawer-x").focus(); }, 30);
+    setTimeout(function () { var f = !d.hidden && (U.$("[data-focus]", d) || U.$("#drawer-x")); if (f) f.focus(); }, 30);
   };
   App.closeDrawer = function () {
     var d = U.$("#drawer");
     if (!d || d.hidden) return;
     d.hidden = true; U.$("#scrim").hidden = true;
+    U.$("#drawer-in").innerHTML = "";
+    U.$("#shell").inert = false;
     document.body.classList.remove("noscroll");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.isConnected && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    else U.$("#view").focus({ preventScroll: true });      // the page was drawn again meanwhile
   };
 
   /* In-app confirmation (window.confirm is blocked in sandboxed pages). */
@@ -452,22 +701,26 @@
     }).join(" ");
   }
   App.srcPills = srcPills;
+  /* A part of a drawer that stays closed until it is wanted. */
+  function more(title, body, open) { return '<details class="opts"' + (open ? " open" : "") + "><summary>" + title + "</summary>" + body + "</details>"; }
+  App.more = more;
 
   /* Stacked rate breakdown table for a part import or a vehicle import. */
-  App.breakdownTable = function (imp, kind) {
+  App.breakdownTable = function (imp) {
     var rows = [];
     rows.push("<tr><td><b>" + U.esc(imp.base.label) + "</b>" + (imp.base.note ? '<div class="muted small">' + U.esc(imp.base.note) + "</div>" : "") + "</td><td class=num>" + U.pct(imp.base.rate, 2) +
       "</td><td>" + U.confBadge(imp.base.conf) + " " + srcPills(imp.base.sources) + "</td></tr>");
     imp.layers.forEach(function (L) {
       var rateTxt = L.rate === null ? "n/q" : L.mode === "cap_inclusive" ? "+" + U.pct(L.additional, 2) + " (cap " + U.pct(L.rate, 1) + ")" : "+" + U.pct(L.additional, 2);
       rows.push("<tr><td>" + U.esc(L.label) + (L.status !== "in_force" ? ' <span class="tag">' + U.esc(L.status) + "</span>" : "") +
+        (L.heading ? '<div class="small">US tariff heading <span class="mono">' + U.esc(L.heading) + "</span></div>" : "") +
         (L.baseLabel && L.baseLabel !== "full value" ? '<div class="muted small">Applied to ' + U.esc(L.baseLabel) + "</div>" : "") +
         (L.note ? '<div class="muted small">' + U.esc(L.note) + "</div>" : "") + (L.stacking ? '<div class="muted small">Stacking: ' + U.esc(L.stacking) + "</div>" : "") +
         "</td><td class=num>" + rateTxt + "</td><td>" + U.confBadge(L.conf) + " " + srcPills(L.sources) + "</td></tr>");
     });
     rows.push('<tr class="total"><td>Total duty</td><td class=num>' + U.pct(imp.totalRate, 2) + "</td><td></td></tr>");
     if (imp.elected) rows.push('<tr class="fee"><td>Without certifying the part for US vehicle production' +
-      '<div class="muted small">The importer certifies that the part will be used to build or repair vehicles in the US. You can switch this off in Setup.</div></td><td class=num>' +
+      '<div class="muted small">The importer certifies that the part will be used to build or repair vehicles in the US. You can switch this off under Vehicle &amp; assumptions.</div></td><td class=num>' +
       U.pct(imp.elected.withoutRate, 2) + "</td><td>" + srcPills(imp.elected.sources) + "</td></tr>");
     (imp.fees || []).forEach(function (f) {
       rows.push('<tr class="fee"><td>' + U.esc(f.label) + ' <span class="muted small">(processing fee, not counted in the duty rate)</span>' + (f.note ? '<div class="muted small">' + U.esc(f.note) + "</div>" : "") + "</td><td class=num>" + U.pct(f.rate, 3) + "</td><td>" + srcPills(f.sources) + "</td></tr>");
@@ -479,13 +732,13 @@
     if (imp.pending && imp.pending.length) {
       foot = '<p class="footnote">' + U.icon("info", 12) + " Pending or scheduled: " + imp.pending.map(function (t) { return U.esc(U.fmtDate(t.date)) + " – " + U.esc(t.event); }).join("; ") + ".</p>";
     }
-    return '<div class="tbl-wrap"><table class="tbl breakdown"><thead><tr><th>Layer</th><th class=num>Rate</th><th>Verification · sources</th></tr></thead><tbody>' + rows.join("") + "</tbody></table></div>" + foot;
+    return '<div class="tbl-wrap"><table class="tbl breakdown"><thead><tr><th>What adds up</th><th class=num>Rate</th><th>Verification · sources</th></tr></thead><tbody>' + rows.join("") + "</tbody></table></div>" + foot;
   };
 
   /* Every tariff code the catalog holds for a part, the importing country's first. */
   App.codesBlock = function (lv) {
     var c = lv.code, k = lv.codes, rows = [];
-    rows.push("<tr><th>" + U.esc(c.scheme) + ' <span class="muted small">(used in ' + U.esc(App.analysis.assemblyName) + ")</span></th><td><b class=\"mono\">" + U.esc(c.code) + "</b>" +
+    rows.push("<tr><th>" + U.esc(c.scheme) + ' <span class="muted small">(used in ' + U.esc(App.the(App.analysis.assemblyName)) + ")</span></th><td><b class=\"mono\">" + U.esc(c.code) + "</b>" +
       (c.alt && c.alt.length ? ' <span class="muted small">also ' + U.esc(c.alt.join(", ")) + "</span>" : "") + (c.note ? '<div class="muted small">' + U.esc(c.note) + "</div>" : "") + "</td></tr>");
     if (k.hs6) rows.push('<tr><th>HS 6-digit (international)</th><td class="mono">' + U.esc(k.hs6) + "</td></tr>");
     if (c.scheme !== "US HTS" && k.us) rows.push('<tr><th>US HTS</th><td class="mono">' + U.esc(k.us) + "</td></tr>");
@@ -497,9 +750,9 @@
   /* Origin ranking table: every candidate country's tariff for one part, lowest first. */
   App.originTable = function (opts, o) {
     o = o || {};
-    return '<div class="tbl-wrap"><table class="tbl compact origins"><thead><tr><th>Source from</th><th class=num>Tariff</th><th>How</th><th>Layers on top</th><th>Makes this part?</th>' + (o.use ? "<th></th>" : "") + "</tr></thead><tbody>" +
+    return '<div class="tbl-wrap"><table class="tbl compact origins"><thead><tr><th>Buy from</th><th class=num>Tariff</th><th>How</th><th>Extra duties</th><th>Makes this part?</th>' + (o.use ? "<th></th>" : "") + "</tr></thead><tbody>" +
       opts.map(function (x, i) {
-        var how = x.domestic ? "No import (same customs territory)" : x.pref ? "Preference: " + x.pref : x.base === "MFN" ? "MFN rate" : x.base;
+        var how = x.domestic ? "No import (same customs territory)" : x.pref ? "Preference: " + x.pref : x.base === "MFN" ? "Normal (MFN) rate" : x.base;
         var lay = x.layers.filter(function (L) { return L.add > 0; }).map(function (L) { return '<span class="tag">' + U.esc(App.layerShort(L)) + " +" + U.pct(L.add, 1) + "</span>"; }).join(" ");
         return '<tr class="' + (x.current ? "cur" : "") + (x.origin === o.best && !x.current ? " best" : "") + '"><td>' + U.esc(x.name) + (x.current ? ' <span class="tag">today</span>' : "") + (x.origin === o.best && !x.current ? ' <span class="tag">recommended</span>' : "") + "</td><td class=num>" + U.rateChip(x.rate, x.domestic) +
           "</td><td class=\"small\">" + U.esc(how) + "</td><td>" + (lay || '<span class="muted small">none</span>') + "</td>" +
@@ -531,49 +784,62 @@
       }).join("") + "</tbody></table></div>";
   };
 
+  /* Change one line of the parts list. */
+  App.setLine = function (id, fn) { App.update(function (s) { s.bom.forEach(function (l) { if (l.id === id) fn(l, s); }); }); };
+  App.buyFrom = function (id, origin) { App.setLine(id, function (l, s) { l.origin = origin; l.mode = App.eng.defaultMode(origin, s.program.assembly, l.mode); }); };
+  /* The search entry a line of the parts list stands for (its other names, what companies call it). */
+  App.itemOf = function (l) { return (l.comp && App.finder.item("component", l.comp)) || (l.lib && App.finder.item("library", l.lib)) || null; };
+
   App.openPart = function (lineId) {
     var x = App.result.lines.filter(function (l) { return l.line.id === lineId; })[0];
     var lv = App.analysis.lines.filter(function (l) { return l.id === lineId; })[0];
     if (!x || !lv) return;
-    var imp = x.imp, l = x.line, eng = App.eng, row = eng.catalog[l.hs] || {};
+    var imp = x.imp, l = App.state.bom.filter(function (y) { return y.id === lineId; })[0] || x.line, eng = App.eng, row = eng.catalog[l.hs] || {}, names = App.namesBlock(App.itemOf(l));
     var allSrc = [].concat(imp.base.sources || []);
     imp.layers.forEach(function (L) { allSrc = allSrc.concat(L.sources); });
     var showAll = !!App.ui.partAll;
+    // Aluminium and wire parts can fall under a separate anti-dumping order: only the user knows whether theirs does.
+    var scope = l.lib === "BAT-ENCL" ? "adcvd_alext" : l.lib === "CH-HVC" ? "adcvd_alwire" : (l.tags || []).indexOf("adcvd_risk") >= 0 ? "adcvd_alext" : "";
     var html = '<h2 id="drawer-title">' + U.esc(l.name) + "</h2>" +
-      '<p class="muted">' + U.esc(row.desc || "") + "</p>" +
-      "<h3>Tariff codes</h3>" + App.codesBlock(lv) +
-      "<h3>Today: " + U.esc(eng.countryName(x.origin)) + " → " + U.esc(App.analysis.assemblyName) + " " + U.rateChip(imp.totalRate, imp.domestic) + "</h3>" +
+      '<p class="muted">' + U.esc(row.desc || "") + "</p>" + (row.note ? '<p class="note">' + U.esc(row.note) + "</p>" : "") +
+      "<h3>Today: from " + U.esc(App.the(eng.countryName(x.origin))) + " into " + U.esc(App.the(App.analysis.assemblyName)) + " " + U.rateChip(imp.totalRate, imp.domestic) + "</h3>" +
       (imp.prefNote ? '<p class="note">' + U.esc(imp.prefNote) + "</p>" : "") +
-      (imp.domestic ? '<p>No import: the part is sourced inside the assembly customs territory.</p>' : App.breakdownTable(imp, "part")) +
-      (row.note ? '<p class="note">' + U.esc(row.note) + "</p>" : "") + plant2Block(lineId) +
-      '<h3>Tariff by sourcing country</h3><p class="muted small">Same part into ' + U.esc(App.analysis.assemblyName) + ", lowest tariff first. " +
-        (showAll ? "Every origin country in the data." : "Countries that realistically supply this part (the parts library's regional sources, nearby hubs and major exporters).") + "</p>" +
+      (imp.domestic ? "<p>No import: the part is made inside the factory's customs territory.</p>" : App.breakdownTable(imp)) +
+      '<label class="check"><input type="checkbox" id="dw-pref"' + (l.claimPref !== false ? " checked" : "") + "><span>The supplier certifies origin, so a trade-agreement rate can be claimed</span></label>" +
+      (scope ? '<label class="check"><input type="checkbox" id="dw-scope"' + (l.flags && l.flags[scope] ? " checked" : "") + "><span>This part falls under an anti-dumping order on aluminium (AD/CVD)</span></label>" : "") +
+      "<h3>Where it could come from</h3><p class=\"muted small\">The same part into " + U.esc(App.the(App.analysis.assemblyName)) + ", lowest tariff first. " +
+        (showAll ? "Every country in the data." : "Countries that usually supply it, nearby hubs and major exporters.") + "</p>" +
       '<label class="check"><input type="checkbox" id="dw-all"' + (showAll ? " checked" : "") + "><span>Show every country</span></label>" +
       '<div id="dw-origins">' + App.originTable(App.src.originRanking(App.state, l, showAll), { use: true, best: lv.gain > 0 ? lv.best.origin : null }) + "</div>" +
-      '<p class="muted small">Rates assume the supplier certifies origin where a trade agreement applies. A move can also change vehicle duties through rules of origin: the Overview and What-if scenarios show the program effect.</p>' +
-      "<h3>Sources</h3>" + App.sourceList(allSrc);
+      '<p class="muted small">Rates assume the supplier certifies origin where a trade agreement applies. A move can also change the duty on the finished car through rules of origin: Overview and What-if show the effect on the whole program.</p>' +
+      plant2Block(lineId) +
+      (names ? more("Other names for this part", names) : "") + more("Tariff codes", App.codesBlock(lv)) + more("Sources", App.sourceList(allSrc));
     App.openDrawer(html, function (root) {
       function wire() {
         U.$all("button[data-use]", root).forEach(function (b) {
           b.onclick = function () {
             var o = b.getAttribute("data-use");
-            App.update(function (s) { s.bom.forEach(function (y) { if (y.id === l.id) { y.origin = o; y.mode = App.eng.defaultMode(o, s.program.assembly, y.mode); } }); });
+            App.buyFrom(l.id, o);
             App.closeDrawer();
-            U.toast(l.name + " now sourced from " + App.eng.countryName(o));
+            U.toast(l.name + " now comes from " + App.the(App.eng.countryName(o)));
           };
         });
       }
       wire();
+      U.$("#dw-pref", root).onchange = function (e) { App.setLine(l.id, function (y) { y.claimPref = e.target.checked; }); App.openPart(l.id); };
+      var sc = U.$("#dw-scope", root);
+      if (sc) sc.onchange = function () { App.setLine(l.id, function (y) { y.flags = y.flags || {}; y.flags[scope] = sc.checked; }); App.openPart(l.id); };
       var o2sel = U.$("#dw-o2", root);
       if (o2sel) o2sel.onchange = function () {
         var v = o2sel.value;
-        App.update(function (s) { s.bom.forEach(function (y) { if (y.id === l.id) { if (v) y.origin2 = v; else delete y.origin2; } }); });
+        App.setLine(l.id, function (y) { if (v) y.origin2 = v; else delete y.origin2; });
         App.openPart(l.id);
-        U.toast(v ? "The comparison factory now buys " + l.name + " from " + App.eng.countryName(v) : "The comparison factory buys " + l.name + " from the main factory's supplier country");
+        U.toast(v ? "The comparison factory now buys " + l.name + " from " + App.the(App.eng.countryName(v)) : "The comparison factory buys " + l.name + " from the main factory's supplier country");
       };
       U.$("#dw-all", root).onchange = function (e) {
         App.ui.partAll = e.target.checked;
         U.$("#dw-origins", root).innerHTML = App.originTable(App.src.originRanking(App.state, l, App.ui.partAll), { use: true, best: lv.gain > 0 ? lv.best.origin : null });
+        App.stackTables(root);
         wire();
       };
     });
@@ -588,12 +854,12 @@
     var line = App.state.bom.filter(function (l) { return l.id === lineId; })[0] || {}, eng = App.eng;
     var o2 = '<option value="">Same as the main factory (' + U.esc(eng.countryName(eng.resolveOrigin(line.origin, App.state.program.assembly))) + ")</option>" +
       eng.originCountries().map(function (c) { return '<option value="' + U.esc(c.code) + '"' + (line.origin2 === c.code ? " selected" : "") + ">" + U.esc(c.name) + "</option>"; }).join("");
-    return "<h3>Into the comparison factory: " + U.esc(lv2.originName) + " → " + U.esc(P2.name) + " " + U.rateChip(lv2.rate, lv2.domestic) + "</h3>" +
-      '<label class="fld inline"><span>The comparison factory buys it from</span><select id="dw-o2">' + o2 + "</select></label>" +
+    return "<h3>Into the comparison factory: from " + U.esc(App.the(lv2.originName)) + " into " + U.esc(P2.name) + " " + U.rateChip(lv2.rate, lv2.domestic) + "</h3>" +
+      '<label class="fld inline"><span>It buys this part from</span><select id="dw-o2">' + o2 + "</select></label>" +
       '<p class="small">Tariff code there: <b class="mono">' + U.esc(lv2.code.code) + "</b> (" + U.esc(lv2.code.scheme) + ")" + (lv2.code.note ? ' <span class="muted">' + U.esc(lv2.code.note) + "</span>" : "") + "</p>" +
-      (x2 && !x2.imp.domestic ? "<details><summary>Rate breakdown in " + U.esc(P2.name) + "</summary>" + App.breakdownTable(x2.imp, "part") + "</details>" : "") +
-      "<h3>This part along each route</h3><p class=\"muted small\">Its own rate into the plant, less any duty refunded when the car is exported, plus the car's duty in the market, which the part's value pays as part of the car. Built where it is sold, a car pays no car duty. Lower total marked.</p>" +
-      App.partRoutesTable(lineId);
+      (x2 && !x2.imp.domestic ? more("How the tariff adds up in " + U.esc(P2.name), App.breakdownTable(x2.imp)) : "") +
+      more("This part along each route to market", "<p class=\"muted small\">Its own rate into the factory, less any duty refunded when the car is exported, plus the car's duty in the market, which the part's value pays as part of the car. Built where it is sold, a car pays no car duty. The lower total is marked.</p>" +
+      App.partRoutesTable(lineId));
   }
 
   // "USMCA not met: labour value content 39.2%, needs 40%"
@@ -618,14 +884,14 @@
         }).join("") + "</tbody></table>" + (r.gaps.length ? '<p class="small"><b>What it takes:</b> ' + U.esc(r.gaps.join(" ")) + "</p>" : "") + (r.notes ? '<p class="muted small">' + U.esc(r.notes) + "</p>" : "") + "</div>";
     }).join("");
     var rf = m.refund && m.refund.rule;
-    var html = '<h2 id="drawer-title">Vehicle duty: ' + U.esc(eng.countryName(res.assembly)) + " → " + U.esc(m.name) + "</h2>" +
-      '<p class="muted">' + (v.domestic ? "Domestic sale" : "Finished-vehicle import duty, " + U.esc(v.valuation) + " valuation") + (v.hts ? " · tariff line " + U.esc(v.hts) : "") + "</p>" +
+    var html = '<h2 id="drawer-title">Duty on the car: from ' + U.esc(App.the(eng.countryName(res.assembly))) + " into " + U.esc(App.the(m.name)) + "</h2>" +
+      '<p class="muted">' + (v.domestic ? "Domestic sale" : "Import duty on the finished vehicle, " + U.esc(v.valuation) + " valuation") + (v.hts ? ", tariff line " + U.esc(v.hts) : "") + "</p>" +
       (m.blocked ? '<p class="alert crit">' + U.icon("stop", 14) + " " + U.esc(m.blockReason) + "</p>" : "") +
-      (v.domestic ? "<p>No import duty: the vehicle is sold inside the assembly customs territory. Parts duties still apply at the plant.</p>" : "<h3>Stacked rate breakdown</h3>" + App.breakdownTable(v, "vehicle")) +
+      (v.domestic ? "<p>No import duty: the vehicle is sold inside the factory's customs territory. Duty on its parts still applies at the factory.</p>" : "<h3>How the tariff adds up</h3>" + App.breakdownTable(v)) +
       (v.zone ? '<p class="note">Built in a Saudi special economic zone: the car counts as a foreign good for Saudi and GCC customs.</p>' : "") +
       (rf && !v.domestic ? "<h3>Duty on parts when this car is exported</h3><p>" + U.esc(rf.label) + (m.refund.amount > 0 ? ": <b>" + U.pct(m.refund.share * 100, 0) + "</b> of the plant's parts duty comes back." : ".") + "</p>" +
         (rf.sources && rf.sources.length ? App.sourceList(rf.sources) : "") : "") +
-      (v.roo.length ? "<h3>Rules of origin</h3>" + roo : v.domestic ? "" : '<p class="muted">No trade agreement between the assembly territory and this market: MFN applies.</p>') +
+      (v.roo.length ? "<h3>Rules of origin</h3>" + roo : v.domestic ? "" : '<p class="muted">No trade agreement between the factory\'s territory and this market: the normal (MFN) rate applies.</p>') +
       ((v.pendingAgreements || []).length ? '<p class="note">Pending agreements (not applied): ' + v.pendingAgreements.map(function (a) { return U.esc(a.name); }).join("; ") + "</p>" : "") +
       "<h3>Sources</h3>" + App.sourceList(allSrc.concat(v.roo.reduce(function (a, r) { return a.concat(r.sources || []); }, [])));
     App.openDrawer(html);
@@ -635,25 +901,26 @@
     var allSrc = [].concat(imp.base.sources || []);
     imp.layers.forEach(function (L) { allSrc = allSrc.concat(L.sources); });
     App.openDrawer('<h2 id="drawer-title">' + U.esc(title) + "</h2>" + (imp.prefNote ? '<p class="note">' + U.esc(imp.prefNote) + "</p>" : "") +
-      "<h3>Stacked rate breakdown</h3>" + App.breakdownTable(imp, "part") + "<h3>Sources</h3>" + App.sourceList(allSrc));
+      "<h3>How the tariff adds up</h3>" + App.breakdownTable(imp) + "<h3>Sources</h3>" + App.sourceList(allSrc));
   };
 
   App.openAudit = function () {
     var eng = App.eng, m = eng.meta, S = eng.snapshot;
     var byJur = {};
     S.sources.forEach(function (s) { (byJur[s.jurisdiction] = byJur[s.jurisdiction] || []).push(s); });
-    var html = '<h2 id="drawer-title">Source version and audit trail</h2>' +
+    var html = '<h2 id="drawer-title">Audit trail</h2>' +
+      (App.later ? '<p class="note">The tariffs in use come from ' + (m.file ? "the US file opened here" : "the daily reading") + ", on top of the reviewed data " + U.esc(App.own.meta.label) + ". No person has gone through this reading yet, so it has no fingerprint of its own to compare: the one below is of the reviewed data.</p>" : "") +
       '<div class="audit-grid">' +
-        akv("Data version", m.label) + akv("Snapshot id", m.snapshot_id) + akv("Pulled from sources", U.fmtDate(m.pulled_at)) + akv("Built on", m.built_at.replace("T", " ").replace("Z", " UTC")) +
-        akv("Built", m.mode === "curated" ? "From curated files only" : "From official tariffs and curated rules") + akv("Snapshot hash (SHA-256)", '<code class="hash">' + U.esc(m.snapshot_hash) + "</code>") +
+        akv("Data version", U.esc(m.label)) + akv("Snapshot id", U.esc(m.snapshot_id)) + akv("Pulled from sources", U.esc(U.fmtDate(m.pulled_at))) + akv("Built on", U.esc(m.built_at.replace("T", " ").replace("Z", " UTC"))) +
+        akv("Built", m.mode === "curated" ? "From curated files only" : "From official tariffs and curated rules") + akv("Fingerprint (SHA-256)" + (App.later ? " of the reviewed data" : ""), '<code class="hash">' + U.esc(App.own.meta.snapshot_hash) + "</code>") +
       "</div>" + liveSection(m) +
-      "<h3>What is in this snapshot</h3><p>" + Object.keys(m.counts).map(function (k) { return "<span class=\"pill\">" + m.counts[k] + " " + U.esc(k.replace(/_/g, " ")) + "</span>"; }).join(" ") + "</p>" +
+      "<h3>What is in this data</h3><p>" + Object.keys(m.counts).map(function (k) { return "<span class=\"pill\">" + m.counts[k].toLocaleString("en-US") + " " + U.esc(k.replace(/_/g, " ")) + "</span>"; }).join(" ") + "</p>" +
       "<h3>Verification of sources</h3><p>" + Object.keys(m.source_verification).map(function (k) { return U.confBadge(k) + " " + m.source_verification[k]; }).join(" &nbsp; ") + '</p><p class="muted small">Official = read on the issuing agency\'s site or official journal. Secondary = reported by law firms, trade press or agencies summarising the official act. Curated = assembled by this tool from tariff schedules and agreement texts; confirm before filing.</p>' +
-      '<h3>Dataset hashes</h3><div class="tbl-wrap"><table class="tbl compact"><tbody>' + Object.keys(m.dataset_hashes).map(function (k) { return "<tr><td>" + U.esc(k) + '</td><td><code class="hash">' + U.esc(m.dataset_hashes[k].slice(0, 24)) + "…</code></td></tr>"; }).join("") + "</tbody></table></div>" +
+      more("Fingerprint of each dataset", '<div class="tbl-wrap"><table class="tbl compact"><tbody>' + Object.keys(App.own.meta.dataset_hashes).map(function (k) { return "<tr><td>" + U.esc(k) + '</td><td><code class="hash">' + U.esc(App.own.meta.dataset_hashes[k].slice(0, 24)) + "…</code></td></tr>"; }).join("") + "</tbody></table></div>") +
       "<h3>Sources by jurisdiction</h3>" + Object.keys(byJur).sort().map(function (j) {
-        return "<details><summary><b>" + U.esc(j) + "</b> · " + byJur[j].length + " sources</summary>" + App.sourceList(byJur[j].map(function (s) { return s.id; })) + "</details>";
+        return more("<b>" + U.esc(j) + '</b>&nbsp;<span class="muted small">' + byJur[j].length + (byJur[j].length === 1 ? " source" : " sources") + "</span>", App.sourceList(byJur[j].map(function (s) { return s.id; })));
       }).join("") +
-      '<h3>How to refresh</h3><p class="small">Run <code>python -m evtariff.build_snapshot --live</code> in <code>pipeline/</code> where the network can reach hts.usitc.gov, federalregister.gov and trade-tariff.service.gov.uk. The build writes a new snapshot id, hashes every dataset, and the alert job compares it with the previous snapshot for the HTS codes in saved BOMs.</p>';
+      '<h3>How the data is kept current</h3><p class="small"><button class="link" data-refresh>Refresh tariffs</button> brings the latest daily reading of the official US, UK and EU tariffs and lists new US tariff notices. New rules that need reading are added by people, reviewed, and released as a new data version.</p>';
     App.openDrawer(html);
   };
   App.openAbout = function () {
@@ -661,10 +928,11 @@
     App.openDrawer('<h2 id="drawer-title">About EV Tariff Navigator</h2>' +
       "<p>A free planning tool for supply managers: the tariff code and the tariff % on every part of an EV, from every sourcing country into your factories, and the duty on the finished car in each market. It shows percentages and codes only, never prices.</p>" +
       "<h3>Where the numbers come from</h3><p>Part tariffs come from the official schedules of the US, UK, EU, Canada, Mexico, Japan and China; duty rules from the Federal Register, other official journals and cited secondary sources, in a versioned snapshot: " + U.esc(m.label) + ", snapshot " + U.esc(m.snapshot_id) + '. <button class="link" id="ab-audit">Open the audit trail</button>.</p>' +
+      "<p>Other names for the parts come from the makers' own service manuals, parts catalogues and emergency-response guides (each company name links to the page that uses it) and from general trade usage.</p>" +
       "<p>Factory locations of " + co.list().length + " automakers come from their public websites and press coverage (as of " + U.esc(U.fmtDate(co.asOf)) + "). They only pre-fill where a vehicle is built: tariff rates never depend on the company, and the default parts list is a generic EV, not any company's bill of materials.</p>" +
-      "<h3>Independent, not advice</h3><p>This is an independent project, not endorsed or sponsored by any automaker; company names identify public plant locations only and belong to their owners. It is not legal or customs advice: confirm classification, origin and rates with a licensed customs broker before you file.</p>" +
-      "<h3>Your data</h3><p>Everything you enter stays in this browser (local storage). Nothing is sent anywhere: the page makes no network requests.</p>" +
-      (App.issues() ? '<h3>Found something wrong?</h3><p>A wrong rate, code or plant: <a href="' + U.esc(App.issues()) + '" target="_blank" rel="noopener">report it here</a> with a link to the source.</p>' : ""),
+      "<h3>Independent, not advice</h3><p>This is an independent project, not endorsed or sponsored by any automaker; company names identify public plant locations and published part names only and belong to their owners. It is not legal or customs advice: confirm classification, origin and rates with a licensed customs broker before you file.</p>" +
+      "<h3>Your data</h3><p>Everything you enter stays in this browser (local storage) and is never sent anywhere. The app goes online only when you press Refresh tariffs: it then downloads the latest public tariff data from this project's website and the list of US tariff notices from the Federal Register. Those two sites see an ordinary visit, and nothing about your company, factories or parts.</p>" +
+      (App.issues() ? '<h3>Found something wrong?</h3><p>A wrong rate, code, part name or plant: <a href="' + U.esc(App.issues()) + '" target="_blank" rel="noopener">report it here</a> with a link to the source.</p>' : ""),
       function (root) { U.$("#ab-audit", root).onclick = App.openAudit; });
   };
   function akv(k, v) { return '<div class="akv"><div class="muted small">' + U.esc(k) + "</div><div>" + v + "</div></div>"; }

@@ -1,8 +1,9 @@
 {
-  "_comment": "Additional duties layered on top of the MFN/preferential rate. Each measure: dest territory, scope (part|vehicle|both), category (used for exclusions), match (which goods), origins (country or territory codes, '*' = all others), rate logic (rate | rate_col | metal_rates | vehicle_rate | by_origin overrides with mode add|cap_inclusive|quota|none | oem_rates | year_rates | min_amount_usd), base (full | non_us_content | non_camx_content, base_if_qualifying), exempt_if, excludes (categories this measure switches off), dates, status (in_force|litigation|verify), conf, sources. Modes: add = rate added to MFN; cap_inclusive = additional = max(0, cap - MFN applied); quota = in_rate if the program option says in-quota else out_rate; none = measure does not apply to that origin. Extra fields: metal_rates values can be {mode, rate}; exempt_flag {col, values, reason} = catalog lines the measure does not cover; exempt_keeps_excludes = an exempt_if exemption still switches off the excluded categories; elective = the importer can choose it, so the engine uses it only when the total is lower; list_col / list_labels / list_conf = which official list a rate_col value comes from.",
+  "_comment": "Additional duties layered on top of the MFN/preferential rate. Each measure: dest territory, scope (part|vehicle|both), category (used for exclusions), match (which goods), origins (country or territory codes, '*' = all others), rate logic (rate | rate_col | metal_rates | vehicle_rate | by_origin overrides with mode add|cap_inclusive|quota|none | oem_rates | year_rates | min_amount_usd), base (full | non_us_content | non_camx_content, base_if_qualifying), exempt_if, excludes (categories this measure switches off), dates, status (in_force|litigation|verify), conf, sources. Modes: add = rate added to MFN; cap_inclusive = additional = max(0, cap - MFN applied); quota = in_rate if the program option says in-quota else out_rate; none = measure does not apply to that origin. Extra fields: metal_rates values can be {mode, rate}; exempt_flag {col, values, reason} = catalog lines the measure does not cover; exempt_keeps_excludes = an exempt_if exemption still switches off the excluded categories; elective = the importer can choose it, so the engine uses it only when the total is lower; list_col / list_labels / list_conf = which official list a rate_col value comes from. headings = the Chapter 99 heading of the US tariff schedule (HTS) behind each figure, so that app/js/hts.js can compare it with the official text: '*' is the measure's own rate; a country or territory code its by_origin rate; metal, deriv, temp the metal_rates; passenger, light_truck the vehicle_rate; a list code the lines on that list, split by tariff code where a list has several headings.",
   "measures": [
     {"id": "US-232-AUTO-VEH", "dest": "US", "scope": "vehicle", "category": "s232_auto", "label": "Section 232 – automobiles & light trucks",
      "match": {"vehicle_classes": ["passenger", "light_truck"]}, "origins": ["*"], "rate": 25,
+     "headings": {"*": "9903.94.01", "JP": "9903.94.41", "EU": "9903.94.51", "KR": "9903.94.61", "UK": "9903.94.31"},
      "by_origin": {
        "JP": {"mode": "cap_inclusive", "rate": 15, "note": "US–Japan agreement: 15% all-in from 16 Sep 2025", "sources": ["SRC-JP-EU-AUTO-15"]},
        "EU": {"mode": "cap_inclusive", "rate": 15, "note": "US–EU framework: 15% all-in from 1 Aug 2025", "sources": ["SRC-JP-EU-AUTO-15", "SRC-EU-US-DEAL"]},
@@ -15,6 +16,7 @@
      "note": "USMCA content determinations for vehicles imported 1 Dec 2026 – 30 Nov 2027 under the amended procedures (verify operative text)."},
     {"id": "US-232-AUTO-PARTS", "dest": "US", "scope": "part", "category": "s232_auto", "label": "Section 232 – automobile parts", "match": {"hs_flag": {"col": "us_232_auto", "values": ["Y"]}},
      "origins": ["*"], "rate": 25,
+     "headings": {"*": "9903.94.05", "JP": "9903.94.43", "EU": "9903.94.53", "KR": "9903.94.63", "TW": "9903.94.67"},
      "by_origin": {
        "JP": {"mode": "cap_inclusive", "rate": 15, "sources": ["SRC-JP-EU-AUTO-15"]},
        "EU": {"mode": "cap_inclusive", "rate": 15, "sources": ["SRC-JP-EU-AUTO-15"]},
@@ -28,6 +30,7 @@
      "exempt_keeps_excludes": true},
     {"id": "US-232-AUTO-CERT", "dest": "US", "scope": "part", "category": "s232_auto_cert", "label": "Section 232 – part certified for US vehicle production",
      "match": {"hs_flag": {"col": "us_cert", "values": ["Y"]}}, "origins": ["*"], "rate": 25,
+     "headings": {"*": "9903.94.07", "JP": "9903.94.55", "EU": "9903.94.45", "KR": "9903.94.65", "TW": "9903.94.69"},
      "by_origin": {
        "JP": {"mode": "cap_inclusive", "rate": 15},
        "EU": {"mode": "cap_inclusive", "rate": 15},
@@ -40,11 +43,12 @@
      "note": "The importer certifies that the part will be used to build or repair vehicles in the US. It then pays the car-parts duty instead of the metals duty (heading 9903.94.07; 9903.94.06 when USMCA-qualifying)."},
     {"id": "US-232-METALS", "dest": "US", "scope": "part", "category": "s232_metal", "label": "Section 232 – steel, aluminium & copper",
      "match": {"hs_flag": {"col": "us_232_metal", "values": ["metal", "deriv", "temp"]}}, "origins": ["*"], "metal_rates": {"metal": 50, "deriv": 25, "temp": {"mode": "cap_inclusive", "rate": 15}},
+     "headings": {"metal": "9903.82.02", "deriv": "9903.82.09", "temp": "9903.82.10"},
      "base": "full", "excludes": ["fl301", "s301_br"], "effective": "2026-04-06", "status": "in_force", "conf": "official", "sources": ["SRC-FR-11032", "SRC-PROC-11021"],
      "stacking": "Not charged on goods that pay the Section 232 car or car-parts duty. Replaces the forced-labor and Brazil Section 301 duties. USMCA origin does not exempt.",
-     "note": "50% on Annex I-A goods, 25% on Annex I-B goods, 15% in total on Annex III goods until 31 December 2027. 10% when at least 85% of the metal is US-made. Goods outside chapters 72, 73, 74 and 76 pay only when listed metal is at least 15% of their weight."},
+     "note": "50% on Annex I-A goods, 25% on Annex I-B goods, 15% in total on Annex III goods until 31 December 2027. 10% when at least 85% of the metal is US-made. Goods outside chapters 72, 73, 74 and 76 pay only when listed metal is at least 15% of their weight. Goods of the United Kingdom pay 25% (Annex I-A) or 15% (Annex I-B) instead when all their steel was melted and poured, or all their aluminium smelted or most recently cast, in the UK (headings 9903.82.04 and 9903.82.05); not applied here."},
     {"id": "US-338-CA", "dest": "US", "scope": "part", "category": "s338_ca", "label": "Section 338 – listed goods of Canada", "match": {"hs_flag": {"col": "us_338_ca", "values": ["Y"]}},
-     "origins": ["CA"], "rate": 50, "base": "full", "effective": "2026-08-22", "status": "in_force", "conf": "official", "sources": ["SRC-FR-CA338"],
+     "origins": ["CA"], "rate": 50, "headings": {"*": "9903.03.14"}, "base": "full", "effective": "2026-08-22", "status": "in_force", "conf": "official", "sources": ["SRC-FR-CA338"],
      "stacking": "On top of the normal rate and of Section 232. USMCA origin does not exempt.",
      "note": "Heading 9903.03.14. The list has changed twice since August 2026: check it before you order."},
     {"id": "US-301-CN", "dest": "US", "scope": "both", "category": "s301_cn", "label": "Section 301 – China (Lists 1–4A and 2024 review)", "match": {}, "origins": ["CN"], "rate_col": "us_301",
@@ -60,8 +64,14 @@
        "2024": "2024 review, headings 9903.91",
        "assumed": "List not confirmed for this 2022 tariff line: 25% assumed"
      },
-     "list_conf": {"assumed": "estimate"}},
+     "list_conf": {"assumed": "estimate"},
+     "headings": {
+       "1": "9903.88.01", "2": "9903.88.02", "3": "9903.88.03", "4A": "9903.88.15", "passenger": "9903.91.03",
+       "2024": [{"heading": "9903.91.05", "codes": ["8541", "8542"]}, {"heading": "9903.91.06", "codes": ["2504", "8505.11", "8507.60.0090"]}, {"heading": "9903.91.01"}]
+     }},
     {"id": "US-FL301", "dest": "US", "scope": "both", "category": "fl301", "label": "Section 301 – forced-labor enforcement tariffs (from 24 Jul 2026)", "match": {}, "origins": ["*"], "rate": 12.5,
+     "headings": {"AU": "9903.05.23", "BR": "9903.05.27", "CA": "9903.05.29", "CN": "9903.05.31", "EU": "9903.05.39", "IN": "9903.05.44", "ID": "9903.05.45", "JP": "9903.05.49", "MY": "9903.05.54", "MX": "9903.05.55",
+                  "MA": "9903.05.56", "NO": "9903.05.60", "SA": "9903.05.67", "KR": "9903.05.71", "CH": "9903.05.74", "TW": "9903.05.76", "TH": "9903.05.77", "TR": "9903.05.79", "UK": "9903.05.81", "VN": "9903.05.84"},
      "by_origin": {
        "CA": {"mode": "add", "rate": 10},
        "MX": {"mode": "add", "rate": 10},
@@ -88,7 +98,7 @@
      "stacking": "Not charged on Section 232 goods, USMCA-qualifying goods or the listed exempt lines. Stacks on China Section 301. The EU and Taiwan are capped at 10% and Japan, Korea and Switzerland at 12.5%, including the normal rate.",
      "note": "Replaced the emergency-powers tariffs struck down on 20 February 2026. A court challenge was argued on 30 September 2026, so refunds are possible.",
      "exempt_flag": {"col": "us_fl301_ex", "values": ["Y"], "reason": "Exempt: on the official list of lines free of this duty (U.S. note 52(b))"}},
-    {"id": "US-301-BR", "dest": "US", "scope": "both", "category": "s301_br", "label": "Section 301 – Brazil", "match": {}, "origins": ["BR"], "rate": 25, "base": "full", "effective": "2026-07-22",
+    {"id": "US-301-BR", "dest": "US", "scope": "both", "category": "s301_br", "label": "Section 301 – Brazil", "match": {}, "origins": ["BR"], "rate": 25, "headings": {"*": "9903.05.01"}, "base": "full", "effective": "2026-07-22",
      "status": "in_force", "conf": "official", "sources": ["SRC-FR-BR301", "SRC-BR301-2026"],
      "stacking": "Added to the normal rate and the forced-labor duty. Not charged on Section 232 goods or the listed exempt lines.", "note": "",
      "exempt_flag": {"col": "us_br301_ex", "values": ["Y"], "reason": "Exempt: on the official list of lines free of this duty (U.S. note 50)"}},

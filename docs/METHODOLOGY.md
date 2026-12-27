@@ -36,13 +36,13 @@ If the supplier and the factory are in the same customs territory, there is no d
 ### 2.2 The normal rate
 1. **MFN rate** of the tariff line in the importing territory.
 2. **Preference.** If an agreement between the two territories is in force and covers parts, the rate is 0% under that agreement. The engine assumes the supplier certifies origin. Agreements that cover only some parts (RCEP, AJCEP, AKFTA, AIFTA, IN-JP, IN-KR) show the MFN rate and a note. Agreements not yet in force are listed but never applied.
-3. **Relief for factories**, each an option in Setup:
+3. **Relief for factories**, each an option under *Factories & markets → Vehicle & assumptions*:
    - *Canada*: parts for building cars enter duty-free under tariff item 9958.00.00, tyres excluded (on by default).
    - *Mexico*: PROSEC caps rates above 5% at 5%, simplified (off by default).
    - *Saudi Arabia*: the industrial customs exemption, or duty suspension in a special economic zone (both off by default).
 
 ### 2.3 Which extra duties apply
-A measure applies when the importing territory, the scope (part or car), the dates, the supplier country and the tariff line all match, and its option in Setup is on.
+A measure applies when the importing territory, the scope (part or car), the dates, the supplier country and the tariff line all match, and its option under *Vehicle & assumptions* is on.
 
 | How the rate is set | Example |
 |---|---|
@@ -71,7 +71,7 @@ Section 232 car duties come first, then Section 232 metals, then the rest. For e
 
 Layers that do not apply stay visible in the breakdown with the reason. The China Section 301 duty stacks on everything.
 
-**A choice the importer has.** A US factory can certify that certain metal parts are for building vehicles; they then pay the car-parts duty instead of the metals duty (heading 9903.94.07). The engine works out both and uses the lower one, and the breakdown says so. The option can be switched off in Setup.
+**A choice the importer has.** A US factory can certify that certain metal parts are for building vehicles; they then pay the car-parts duty instead of the metals duty (heading 9903.94.07). The engine works out both and uses the lower one, and the breakdown says so. The option can be switched off under *Vehicle & assumptions*.
 
 **Worked example** (tested): a battery cell (8507.60.0010) from China into the US pays 3.4% + 25% Section 232 car parts + 25% Section 301 = **53.4%**. The forced-labor duty is dropped because Section 232 replaces it. The same cell from Korea pays **15% in total**, and from Mexico, when it qualifies under USMCA, **0%**.
 
@@ -146,9 +146,9 @@ total tariff on the car = parts duty paid at the factory
                           + duty on the finished car in that market
 ```
 
-The offset is not counted on top of a refund that already returns the same duty. Averages across markets are weighted by the units entered in Setup.
+The offset is not counted on top of a refund that already returns the same duty. Averages across markets count every market equally.
 
-**Flags** come from a curated list of 38 conditions (for example the US connected-vehicle rule, forced-labour screening, the EU battery passport, Canada's quota for Chinese EVs) and from the calculation itself (a rule of origin missed, a duty in court, a rate to be checked). A market is marked **blocked** when a rule bars the car: a China-built car cannot be sold in the US.
+**Flags** come from a curated list of 40 conditions (for example the US connected-vehicle rule, forced-labour screening, the EU battery passport, Canada's quota for Chinese EVs) and from the calculation itself (a rule of origin missed, a duty in court, a rate to be checked). A market is marked **blocked** when a rule bars the car: a China-built car cannot be sold in the US.
 
 ## 6. What-if scenarios
 A scenario combines any of: moving assembly (with the same suppliers or the region's usual ones), moving a system to another supplier country, replacing China as a source, other Incoterms, a new hypothetical duty, and switching a measure off (for example if a court strikes it down). Each is a full re-run of the program, shown next to the current plan and split by duty layer.
@@ -204,7 +204,9 @@ Each snapshot in `data/snapshots/<id>/` holds `snapshot.json` (everything the en
 When a pull shows that a code is wrong or retired, it is corrected and recorded in `hs_code_changes.json` with the reason. The old code keeps working in saved programs and imported lists.
 
 ### 8.5 Updates
-A weekly job reads the official sources, builds a new snapshot and lists what changed, for a person to review before it goes live. Duties set by proclamation or notice are not in any tariff feed: a person reads the notice and updates `measures.json` and `us_lists.json`.
+Two jobs read the official sources. **Every day** the website reads the US, UK and EU tariffs and the Federal Register, for the button *Refresh tariffs*. **Every week** a job builds a new snapshot and lists what changed, for a person to review before it goes live.
+
+The daily reading takes over plain figures only: the normal rate of a tariff line, and the percentage of an extra duty whose heading in Chapter 99 of the US tariff the data names (`measures.json`, `headings`). Each figure it changes says so in its note. What a program cannot read for sure is listed and changes nothing: a heading that is new, gone or worded differently, a tariff code that has disappeared, a rate that is no longer a percentage, a new notice. The lists of goods behind an extra duty are in the legal notes, which no feed carries: a person reads the notice and updates `measures.json` and `us_lists.json`.
 
 ## 9. Two factories and routes to market
 `app/js/plants.js` runs the program once per factory. The second factory buys each part from the main factory's supplier country, from its own region's usual suppliers, or from the country set for that part. Each market is worked out from both.
@@ -235,7 +237,7 @@ With `V` the car's ex-works value and `D` the parts duty paid at the factory:
 **Which country a car comes from.** The US applies the substantial-transformation test. Body, paint, battery pack and final assembly normally give the car the origin of the factory's country. A car bolted together from a nearly complete Chinese kit can stay Chinese, and then the duties on Chinese EVs apply. The app raises a flag for this.
 
 ## 10. Components and search
-**Components** (`data/curated/components.csv`, 656 rows): name, other names, system, US HTS code, usual supplier countries, and the subassemblies it goes into. **Teardowns** (`teardowns.csv`, 389 links) give each subassembly's split into components by share of its value: a typical teardown, not supplier data.
+**Components** (`data/curated/components.csv`, 684 rows): name, other names, system, US HTS code, usual supplier countries, and the subassemblies it goes into. **Teardowns** (`teardowns.csv`, 389 links) give each subassembly's split into components by share of its value: a typical teardown, not supplier data.
 
 **Whole or in pieces.** A component bought alone has its own code. Built into a subassembly that is imported as a unit, it takes the unit's code. The comparison sets the unit's rate against the sum of its components' rates from the same country. Components shipped together as a kit for the unit are classified as the unit (General Rule 2(a)).
 

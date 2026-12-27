@@ -6,18 +6,25 @@
 
   function width(el, fallback) { return Math.max(300, Math.floor((el && el.clientWidth) || fallback || 640)); }
 
+  /* In a short chart the names go above the bars as soon as one of them would be cut off beside them. */
+  function above(rows, labelW) { return rows.length <= 12 && rows.some(function (r) { return String(r.label).length > Math.floor(labelW / 7); }); }
+  function label(r, up, labelW, y, barH) {
+    return '<text class="lab' + (r.current ? " cur" : "") + (up ? '" x="2" y="' + (y - 5) + '">' + U.esc(r.label) : '" x="' + (labelW - 8) + '" y="' + (y + barH / 2 + 4) + '" text-anchor="end">' + U.esc(trunc(r.label, Math.floor(labelW / 7)))) + "</text>";
+  }
+
   /* Horizontal stacked bars. rows: [{label, sub, values:{key:number}, note}], segs: [{key,label,cls}] */
   function stackedBars(el, rows, segs, o) {
     o = o || {};
-    var W = width(el), labelW = Math.min(o.labelW || 170, Math.floor(W * 0.38)), valW = 74, barH = 18, gap = 14, top = 8;
+    var W = width(el), labelW = Math.min(o.labelW || 170, Math.floor(W * 0.38)), valW = 74, barH = 18, gap = 14, top = 8, up = above(rows, labelW), lead = up ? 17 : 0;
+    if (up) labelW = 2;
     var plotW = Math.max(60, W - labelW - valW - 8);
     var maxV = o.max || Math.max.apply(null, rows.map(function (r) { return segs.reduce(function (s, g) { return s + Math.max(0, r.values[g.key] || 0); }, 0); }).concat([1]));
-    var H = top + rows.length * (barH + gap) + 4;
+    var H = top + rows.length * (lead + barH + gap) + 4;
     var svg = ['<svg class="chart" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + U.esc(o.aria || "Stacked bar chart") + '">'];
     rows.forEach(function (r, i) {
-      var y = top + i * (barH + gap), x = labelW;
+      var y = top + i * (lead + barH + gap) + lead, x = labelW;
       var total = 0;
-      svg.push('<text class="lab' + (r.current ? " cur" : "") + '" x="' + (labelW - 8) + '" y="' + (y + barH / 2 + 4) + '" text-anchor="end">' + U.esc(trunc(r.label, Math.floor(labelW / 7))) + "</text>");
+      svg.push(label(r, up, labelW, y, barH));
       var segsOn = segs.filter(function (g) { return (r.values[g.key] || 0) > 0; });
       segsOn.forEach(function (g, j) {
         var v = r.values[g.key], w = v / maxV * plotW;
@@ -31,7 +38,7 @@
       if (r.blocked) svg.push('<text class="val crit" x="' + (labelW + 4) + '" y="' + (y + barH / 2 + 4) + '">Blocked – ' + U.esc(r.blocked) + "</text>");
       var tv = r.total !== undefined ? r.total : total;
       svg.push('<text class="val" x="' + (Math.min(x, labelW + plotW) + 6) + '" y="' + (y + barH / 2 + 4) + '">' + (o.fmt ? o.fmt(tv) : U.pct(tv)) + "</text>");
-      if (r.current) svg.push('<rect class="curbox" x="1" y="' + (y - 4) + '" width="' + (W - 2) + '" height="' + (barH + 8) + '" rx="6"/>');
+      if (r.current) svg.push('<rect class="curbox" x="1" y="' + (y - lead - 4) + '" width="' + (W - 2) + '" height="' + (lead + barH + 8) + '" rx="6"/>');
     });
     svg.push("</svg>");
     el.innerHTML = legend(segs.filter(function (g) { return rows.some(function (r) { return (r.values[g.key] || 0) > 0; }); })) + svg.join("");
@@ -50,18 +57,19 @@
   /* Simple horizontal bars, one series. rows: [{label, value, current, tip, cls}] */
   function bars(el, rows, o) {
     o = o || {};
-    var W = width(el), labelW = Math.min(o.labelW || 150, Math.floor(W * 0.36)), valW = 70, barH = 16, gap = 10, top = 4;
+    var W = width(el), labelW = Math.min(o.labelW || 150, Math.floor(W * 0.36)), valW = 70, barH = 16, gap = 10, top = 4, up = above(rows, labelW), lead = up ? 17 : 0;
+    if (up) labelW = 2;
     var plotW = Math.max(60, W - labelW - valW - 8);
     var vals = rows.map(function (r) { return r.value; });
     var maxV = Math.max.apply(null, vals.concat([o.minMax || 1e-9]));
-    var H = top + rows.length * (barH + gap);
+    var H = top + rows.length * (lead + barH + gap);
     var s = ['<svg class="chart" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + U.esc(o.aria || "Bar chart") + '">'];
     rows.forEach(function (r, i) {
-      var y = top + i * (barH + gap), w = Math.max(r.value > 0 ? 2 : 0, r.value / maxV * plotW);
-      s.push('<text class="lab' + (r.current ? " cur" : "") + '" x="' + (labelW - 8) + '" y="' + (y + barH / 2 + 4) + '" text-anchor="end">' + U.esc(trunc(r.label, Math.floor(labelW / 7))) + "</text>");
+      var y = top + i * (lead + barH + gap) + lead, w = Math.max(r.value > 0 ? 2 : 0, r.value / maxV * plotW);
+      s.push(label(r, up, labelW, y, barH));
       if (w > 0) s.push(roundedEnd(labelW, y, w, barH, r.cls || "s1", r.tip || U.esc(r.label) + ": " + (o.fmt ? o.fmt(r.value) : r.value)));
       s.push('<text class="val" x="' + (labelW + w + 6) + '" y="' + (y + barH / 2 + 4) + '">' + U.esc(o.fmt ? o.fmt(r.value) : r.value) + (r.suffix ? " " + U.esc(r.suffix) : "") + "</text>");
-      if (r.current) s.push('<rect class="curbox" x="1" y="' + (y - 3) + '" width="' + (W - 2) + '" height="' + (barH + 6) + '" rx="6"/>');
+      if (r.current) s.push('<rect class="curbox" x="1" y="' + (y - lead - 3) + '" width="' + (W - 2) + '" height="' + (lead + barH + 6) + '" rx="6"/>');
     });
     s.push("</svg>");
     el.innerHTML = s.join("");
@@ -116,7 +124,7 @@
         (local ? "Local: no import duty" : "Average tariff " + U.pct(g.rate));
       s.push('<path class="link st-' + st + '" d="M' + (xL + nodeW) + "," + yc + " C" + ((xL + xM) / 2) + "," + yc + " " + ((xL + xM) / 2) + "," + ty + " " + xM + "," + ty + '" stroke-width="' + sw.toFixed(1) + '" data-tip="' + U.esc(tip) + '"/>');
       s.push('<rect class="node st-' + st + '" x="' + xL + '" y="' + (yc - 9) + '" width="' + nodeW + '" height="18" rx="3" data-tip="' + U.esc(tip) + '"/>');
-      s.push('<text class="lab" x="' + (xL - 6) + '" y="' + (yc - 1) + '" text-anchor="end">' + U.esc(trunc(name, narrow ? 12 : 20)) + "</text>");
+      s.push('<text class="lab" x="' + (xL - 6) + '" y="' + (yc - 1) + '" text-anchor="end">' + U.esc(trunc(name, narrow ? 14 : 20)) + "</text>");
       s.push('<text class="sub" x="' + (xL - 6) + '" y="' + (yc + 11) + '" text-anchor="end">' + (local ? "local" : U.pct(g.rate)) + " · " + g.lines + " part" + (g.lines === 1 ? "" : "s") + "</text>");
     });
     var aTop = mY + (mH - maxStroke) / 2;
@@ -135,7 +143,7 @@
         (m.blocked ? "<br><b>Blocked: " + U.esc(m.blockReason) + "</b>" : "");
       s.push('<path class="link click st-' + st + '" data-veh="' + m.code + '" d="M' + (xM + nodeW) + "," + sy + " C" + ((xM + xR) / 2) + "," + sy + " " + ((xM + xR) / 2) + "," + yc + " " + xR + "," + yc + '" stroke-width="' + sw.toFixed(1) + '" data-tip="' + U.esc(tip) + '"/>');
       s.push('<rect class="node click st-' + st + '" data-veh="' + m.code + '" x="' + xR + '" y="' + (yc - 9) + '" width="' + nodeW + '" height="18" rx="3" data-tip="' + U.esc(tip) + '"/>');
-      s.push('<text class="lab" x="' + (xR + nodeW + 6) + '" y="' + (yc - 1) + '">' + U.esc(trunc(m.name, narrow ? 11 : 20)) + "</text>");
+      s.push('<text class="lab" x="' + (xR + nodeW + 6) + '" y="' + (yc - 1) + '">' + U.esc(trunc(m.name, narrow ? 14 : 20)) + "</text>");
       s.push('<text class="sub" x="' + (xR + nodeW + 6) + '" y="' + (yc + 11) + '">' + (m.blocked ? "blocked" : m.vehicle.domestic ? "domestic" : U.pct(m.vehicle.totalRate) + (m.vehicle.pref ? " · " + m.vehicle.pref : "")) + "</text>");
     });
     s.push("</svg>");

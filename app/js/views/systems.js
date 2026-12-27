@@ -119,7 +119,7 @@
         if (ui.color === "plan" && ui.sys === sys) { var l = currentLane(); if (l && l.id !== "today") { res = l.result; tag = l.name; } }
         var g = rateMap(res, strat)[sys + "|" + sub];
         var head = "<b>" + U.esc(label) + "</b><br>" + U.esc(sub) + " · " + U.esc(sysOf(sys) ? sysOf(sys).name : sys);
-        if (!g) return head + '<br><span class="muted">Not in your BOM</span>';
+        if (!g) return head + '<br><span class="muted">Not in your parts list</span>';
         var sa = subA(sys, sub);
         return head + "<br>" + U.esc(tag) + ": " + (g.dom ? "made in the plant's customs territory, no import duty" : "tariff " + U.pct(g.rate)) +
           "<br>From " + U.esc(g.origins.map(function (o) { return eng.countryName(o); }).join(", ")) +
@@ -135,7 +135,7 @@
         var th = theme();
         box.innerHTML = '<span class="muted">' + (ui.color === "plan" ? "Duty after the selected scenario" : "Effective duty rate today") + ":</span>" +
           RAMP[th].map(function (c, i) { return '<span><i class="sw" style="background:' + c + '"></i>' + BIN_LABELS[i] + "</span>"; }).join("") +
-          '<span><i class="sw" style="background:' + LOCAL[th] + '"></i>Local, no import</span><span><i class="sw" style="background:' + NODATA[th] + ';box-shadow:inset 0 0 0 1px var(--line)"></i>Not in BOM</span>';
+          '<span><i class="sw" style="background:' + LOCAL[th] + '"></i>Local, no import</span><span><i class="sw" style="background:' + NODATA[th] + ';box-shadow:inset 0 0 0 1px var(--line)"></i>Not in your list</span>';
       }
       function paint3d() {
         if (viewer && viewer.mode !== "none") viewer.update({ systems: systems, selection: { sys: ui.sys, sub: ui.sub }, colorOf: colorFn(), describe: describe });
@@ -205,7 +205,7 @@
         var body = ui.sub
           ? "<h3>" + U.esc(ui.sub) + ' <button class="link small" id="x-clear-sub">show whole system</button></h3>' +
             (sa ? '<p class="muted small">Tariff ' + U.pct(sa.rate) + (sa.bestRate < sa.rate - 0.05 ? " today, " + U.pct(sa.bestRate) + " at lowest-tariff supplier countries" : "") + ".</p>" + partsTable(sa.lines)
-              : '<p class="muted">This subassembly is on the model but not in your parts list. Add it from the parts library on Parts &amp; sourcing.</p>')
+              : '<p class="muted">This subassembly is on the model but not in your parts list. <button class="link" id="x-add">Add a part</button></p>')
           : '<h3>Subsystems</h3><div class="tbl-wrap"><table class="tbl compact x-subtbl"><thead><tr><th>Subsystem</th><th>Tariff codes</th><th class="num">Today</th><th class="num">Lowest</th></tr></thead><tbody>' +
             a.subsystems.map(function (g) {
               var dom = g.lines.every(function (lv) { return lv.domestic; });
@@ -221,12 +221,13 @@
             kpi("Highest part", top ? U.pct(top.rate) : "–", top ? top.name : "") +
           "</div>" + body +
           (rsys.exposure ? '<details class="opts"><summary>Tariff exposure and levers for this system</summary><p class="small">' + U.esc(rsys.exposure) + '</p><ul class="small">' + (rsys.levers || []).map(function (l) { return "<li>" + U.esc(l) + "</li>"; }).join("") + "</ul></details>" : "") +
-          '<div class="row-actions"><button class="btn sm" id="x-open-bom">Open in Sourcing by part</button><button class="btn sm ghost" id="x-open-rm">EV roadmap for this system</button></div>';
+          '<div class="row-actions"><button class="btn sm" id="x-open-bom">Open in the parts list</button><button class="btn sm ghost" id="x-open-rm">Roadmap for this system</button></div>';
         U.$all("[data-open]", box).forEach(function (b) { b.onclick = function () { App.openPart(b.getAttribute("data-open")); }; });
         U.$all("[data-subpick]", box).forEach(function (b) { b.onclick = function () { select(ui.sys, b.getAttribute("data-subpick")); }; });
         if (U.$("#x-clear-sub", box)) U.$("#x-clear-sub", box).onclick = function () { select(ui.sys, null); };
-        U.$("#x-open-bom", box).onclick = function () { App.ui.bom = { system: ui.sys, q: "", onlyGain: false }; App.go("bom"); };
-        U.$("#x-open-rm", box).onclick = function () { App.ui.rm = Object.assign(App.ui.rm || { when: "upcoming", jur: "all" }, { open: ui.sys }); App.go("roadmap"); };
+        U.$("#x-open-bom", box).onclick = function () { App.ui.bom = { open: {} }; App.ui.bom.open[ui.sys] = true; App.go("bom"); var g = U.$('[data-grp="' + ui.sys + '"]'); if (g) g.scrollIntoView({ block: "center" }); };
+        if (U.$("#x-add", box)) U.$("#x-add", box).onclick = function () { App.go("bom"); EVTN.views.bom.add(App); };
+        U.$("#x-open-rm", box).onclick = function () { App.ui.rm = Object.assign(App.ui.rm || { when: "upcoming", jur: "all" }, { open: ui.sys }); App.go("roadmap"); U.$("#rm-sys").scrollIntoView(); };
       }
       function kpi(l, v, s) { return '<div class="x-kpi"><div class="k-l">' + U.esc(l) + '</div><div class="k-v">' + U.esc(v) + '</div><div class="k-s">' + U.esc(s) + "</div></div>"; }
 
@@ -415,7 +416,7 @@
           sc.id = "sc" + Date.now();
           sc.name = s.short + ": " + lane.name + (ui.premium ? " (+" + ui.premium + "% price)" : "");
           App.update(function (st) { st.scenarios.push(sc); }, { render: false });
-          U.toast("Saved to Scenarios: " + sc.name);
+          U.toast("Saved under What-if: " + sc.name);
         };
         U.$("#x-apply", box).onclick = function () {
           if (!lane.moves.length) return;

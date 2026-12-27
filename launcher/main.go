@@ -3,8 +3,9 @@
 // The app is a single self-contained HTML page (scripts/bundle.py writes dist/ev-tariff-navigator.html, three.js
 // included). The launcher embeds that page, writes it to the user's local app-data folder (only when the copy
 // there is missing or different) and opens it in an app window of Microsoft Edge, else Google Chrome, else the
-// default browser. Nothing is installed, no server is started, no network is needed, and saved programs stay in
-// the browser's storage for that file, so they survive new versions of the launcher.
+// default browser. Nothing is installed, no server is started, and no network is needed except for the button
+// "Refresh tariffs". Saved programs stay in the browser's storage for that file, so they survive new versions of the
+// launcher.
 //
 // Flags:
 //

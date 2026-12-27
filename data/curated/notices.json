@@ -1,0 +1,13 @@
+{
+  "_comment": "What is asked of the Federal Register for new tariff notices: by the pipeline (evtariff.sources.federal_register) and by the update button in the app (app/js/updates.js). Everyone sends the same questions; nothing about a user's parts is in them. queries: a search term, the agencies that publish such notices (Federal Register agency slugs) and, where the term finds too much, what a title must name to be kept. skip: titles that are never about a duty on goods. Both are regular expressions without regard to case.",
+  "queries": [
+    {"id": "duties",
+     "term": "\"section 232\" | \"section 301\" | \"section 338\" | \"modify the Harmonized Tariff Schedule\" | \"modifications to the Harmonized Tariff Schedule\" | \"corrections to the Harmonized Tariff Schedule\" | \"clarifications to the Harmonized Tariff Schedule\"",
+     "agencies": ["trade-representative-office-of-united-states", "industry-and-security-bureau", "international-trade-administration", "u-s-customs-and-border-protection", "executive-office-of-the-president", "international-trade-commission"]},
+    {"id": "remedies",
+     "term": "(antidumping | countervailing) (\"active anode material\" | graphite | \"lithium-ion\" | \"aluminum extrusions\" | \"aluminum foil\" | \"copper foil\" | \"electrical steel\" | magnets | \"steel wheels\" | \"aluminum wheels\" | \"light truck tires\" | \"brake drums\" | \"bearings\" | \"wire harnesses\" | fasteners | \"air compressors\" | \"truck bed\" | \"silicon metal\")",
+     "agencies": ["international-trade-administration"],
+     "keep": "anode|graphite|lithium|batter(y|ies)|aluminum (extrusion|foil|wheel|sheet)|copper foil|electrical steel|magnet|steel wheels|vehicle and light truck tires|brake|bearing|wire harness|fastener|air compressor|truck bed|silicon metal|semiconductor|printed circuit"}
+  ],
+  "skip": ["^Foreign-Trade Zone", "Information Collection", "Debarment", "Binational Panel", "Opportunity To Request Administrative Review", "Initiation of Antidumping and Countervailing Duty Administrative Reviews", "Sunset Reviews?$", "^Delegation of", "Extending Deadlines", "Protecting Americans From"]
+}

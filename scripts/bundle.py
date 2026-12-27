@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Build dist/ev-tariff-navigator.html: the whole app (CSS, scripts, data snapshot) in one file.
 
-The single file opens straight from disk (double-click), can be e-mailed or put on a shared drive, needs no
-server and makes no network request (its content security policy blocks them). The development copy under app/
-stays split into plain files.
+The single file opens straight from disk (double-click), can be e-mailed or put on a shared drive and needs no server.
+It goes online only when its Refresh tariffs button is pressed, and its content security policy lets it reach two
+addresses: the daily reading (evtn:feed) and the Federal Register. The development copy under app/ stays split into
+plain files.
 
 With --artifact it also writes dist/artifact/index.html, the entry page for hosting app/ as a Claude artifact: it is
 app/index.html with the vendored three.js swapped for the identical npm file on jsDelivr, pinned by a
 subresource-integrity hash computed from app/vendor/three.min.js (a changed CDN file is refused by the browser).
 
 The links "Get the newest version" and "Report an error" in the app come from package.json (homepage, bugs.url) or
-from the environment variables EVTN_HOME and EVTN_ISSUES; without them the app leaves the links out.
+from the environment variables EVTN_HOME and EVTN_ISSUES; without them the app leaves the links out. The daily reading
+is the folder feed/ under that homepage, or EVTN_FEED.
 
 Usage:  python3 scripts/bundle.py [--out dist/ev-tariff-navigator.html] [--artifact] [--full]
   --full   the private full edition: private/app/snapshot.js (evtariff.build_snapshot --full) into
@@ -27,6 +29,7 @@ import re
 import sys
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "app"
@@ -34,11 +37,12 @@ DEFAULT_OUT = ROOT / "dist" / "ev-tariff-navigator.html"
 ARTIFACT_INDEX = ROOT / "dist" / "artifact" / "index.html"
 PRIVATE = ROOT / "private"
 CSP_RE = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n')
+FEED_RE = re.compile(r'<meta name="evtn:feed" content="([^"]*)">\n')
 THREE_TAG = '<script src="vendor/three.min.js"></script>'
 ARTIFACT_SEARCH = ("EV Tariff Navigator: a free tariff planning tool for EV supply managers. Pick your automaker to load its public factory list (20 automakers, about 150 plants), choose a main factory and one to compare, "
                    "and see the HTS tariff code and the tariff % for every system, subsystem and part from every sourcing country, the lowest-tariff "
                    "supplier countries, and the total tariff on the car in each market. "
-                   "Look up 650+ components by name, abbreviation or code, pick systems on an exploded 3D EV, run what-if "
+                   "Look up more than 750 parts by any of 12,000 names, abbreviations or codes, pick systems on an exploded 3D EV, run what-if "
                    "scenarios and export a report. Percentages and codes only; not legal advice; not endorsed by any automaker.")
 
 SCRIPT_RE = re.compile(r'<script src="([^"]+)"></script>')
@@ -55,15 +59,27 @@ def _inline_css(text: str) -> str:
 
 
 def links() -> dict[str, str]:
-    """Where this build lives and where errors are reported: meta tags the app reads."""
+    """Where this build lives, where errors are reported and where the daily reading is: meta tags the app reads."""
     pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     bugs = pkg.get("bugs")  # package.json allows both forms: {"url": …} and a plain address
+    home = (pkg.get("homepage") or "").rstrip("/")
     return {"evtn:home": os.environ.get("EVTN_HOME") or pkg.get("homepage") or "",
-            "evtn:issues": os.environ.get("EVTN_ISSUES") or (bugs.get("url") if isinstance(bugs, dict) else bugs) or ""}
+            "evtn:issues": os.environ.get("EVTN_ISSUES") or (bugs.get("url") if isinstance(bugs, dict) else bugs) or "",
+            "evtn:feed": os.environ.get("EVTN_FEED") or (home + "/feed/" if home else "")}
 
 
 def with_links(html: str) -> str:
-    tags = "".join(f'<meta name="{k}" content="{escape(v, quote=True)}">\n' for k, v in links().items() if v)
+    """The tags of this build. Its feed replaces the one in app/index.html, also in the list of addresses the page may read."""
+    got = links()
+    feed = FEED_RE.search(html)
+    if not feed:
+        raise SystemExit("bundle: no evtn:feed tag in app/index.html")
+    was, now = (urlsplit(u) for u in (feed.group(1), got["evtn:feed"]))
+    if now.scheme not in ("https", "") or re.search(r"[\s;'\"]", got["evtn:feed"]):
+        raise SystemExit("bundle: EVTN_FEED must be an https address")
+    old, new = f" {was.scheme}://{was.netloc}", f" https://{now.netloc}" if now.netloc else ""
+    html = CSP_RE.sub(lambda m: m.group(0).replace(old, new), FEED_RE.sub("", html))
+    tags = "".join(f'<meta name="{k}" content="{escape(v, quote=True)}">\n' for k, v in got.items() if v)
     return html.replace('<meta name="theme-color"', tags + '<meta name="theme-color"', 1)
 
 

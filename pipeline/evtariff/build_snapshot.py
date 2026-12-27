@@ -89,6 +89,19 @@ def parse_teardowns(rows: list[dict]) -> list[dict]:
     return [{"parent": r["parent"], "component": r["component"], "share_pct": float(r["share_pct"])} for r in rows]
 
 
+def parse_part_names(rows: list[dict]) -> dict:
+    """More names for each part: part id -> names in general use, brand names, and what one company calls it ("by": the
+    company's id in automakers.json or a supplier's name, the name as the company writes it, and the page it was read on)."""
+    out: dict[str, dict] = {}
+    for r in rows:
+        p = out.setdefault(r["part_id"], {"names": [], "brands": [], "by": []})
+        if r.get("used_by"):
+            p["by"].append({"who": r["used_by"], "name": r["name"], "url": r["source"]})
+        else:
+            p["brands" if r.get("kind") == "brand" else "names"].append(r["name"])
+    return out
+
+
 def load_curated(curated: Path = CURATED, overlay: bool = True, wits: bool = False) -> dict:
     """Curated layer plus the machine-written live_overlay.json (open official sources) and, with wits=True,
     wits_overlay.json (five more countries, for own use only; never part of the public repository)."""
@@ -99,7 +112,18 @@ def load_curated(curated: Path = CURATED, overlay: bool = True, wits: bool = Fal
             if (curated / name).exists():
                 apply_overlay(data, read_json(curated / name))
         close_gaps(data)
+        compared(data)
     return data
+
+
+def compared(data: dict) -> None:
+    """scripts/check_hts.js --accept records a comparison of the whole US schedule with the data (hts_reviewed.json). When every
+    normal rate agreed, the US source was checked on that day, also when its last automatic reading is older."""
+    rec = data.get("hts_reviewed") or {}
+    src = next((s for s in data["sources"] if s["id"] == "SRC-USITC-HTS"), None)
+    if src and rec.get("same") and str(rec.get("read") or "") > src["retrieved"]:
+        src["notes"] = f"{src.get('notes') or ''} Compared on {rec['read']} with {rec.get('release') or 'the official export'}: all {rec['same']} rates agree.".strip()
+        src["retrieved"] = rec["read"]
 
 
 def _load_files(curated: Path) -> dict:
@@ -115,9 +139,12 @@ def _load_files(curated: Path) -> dict:
         "components": parse_components(read_csv(curated / "components.csv")) if (curated / "components.csv").exists() else [],
         "teardowns": parse_teardowns(read_csv(curated / "teardowns.csv")) if (curated / "teardowns.csv").exists() else [],
         "search_terms": {k: v for k, v in read_json(curated / "search_terms.json").items() if not k.startswith("_")} if (curated / "search_terms.json").exists() else {},
+        "part_names": parse_part_names(read_csv(curated / "part_names.csv")) if (curated / "part_names.csv").exists() else {},
         "automakers": {k: v for k, v in read_json(curated / "automakers.json").items() if not k.startswith("_")} if (curated / "automakers.json").exists() else {},
         "roadmap": read_json(curated / "roadmap.json"),
         "hs_code_changes": read_json(curated / "hs_code_changes.json")["changes"] if (curated / "hs_code_changes.json").exists() else [],
+        "hts_reviewed": {k: v for k, v in read_json(curated / "hts_reviewed.json").items() if not k.startswith("_")} if (curated / "hts_reviewed.json").exists() else {},
+        "notices": {k: v for k, v in read_json(curated / "notices.json").items() if not k.startswith("_")} if (curated / "notices.json").exists() else {},
     }
 
 
@@ -193,6 +220,8 @@ def build(snapshot_id: str | None = None, built_at: str | None = None, live: boo
         ov_path = curated / "live_overlay.json"
         _, rep = refresh_live(load_curated(curated, overlay=False), fr_since=fr_since, overlay=load_overlay(ov_path))
         write_json(ov_path, rep["overlay"])
+        if rep.get("schedule"):  # for scripts/check_hts.js, which compares the extra duties of Chapter 99
+            write_json(curated.parent / "raw" / "usitc_hts" / "latest.json", rep["schedule"], indent=None)
         if not quiet:
             print("refresh:", {k: v for k, v in rep["connectors"].items()}, f"errors {len(rep['errors'])}")
     data = load_curated(curated, wits=wits)
@@ -206,7 +235,7 @@ def build(snapshot_id: str | None = None, built_at: str | None = None, live: boo
     pulled = max(s["retrieved"] for s in data["sources"])
     built_at = built_at or dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     datasets = ["sources", "countries", "hs_catalog", "vehicle_rates", "agreements", "measures",
-                "programs_flags", "library", "roadmap", "hs_code_changes", "components", "teardowns", "search_terms", "automakers"]
+                "programs_flags", "library", "roadmap", "hs_code_changes", "components", "teardowns", "search_terms", "automakers", "part_names", "hts_reviewed", "notices"]
     dataset_hashes = {k: sha256(data[k]) for k in datasets}
     snapshot_hash = sha256(dataset_hashes)
     snapshot_id = snapshot_id or next_snapshot_id(pulled, snapshot_hash, out_root)
@@ -228,6 +257,10 @@ def build(snapshot_id: str | None = None, built_at: str | None = None, live: boo
             "vehicle_markets": len(data["vehicle_rates"]["rates"]), "flags": len(data["programs_flags"]["flags"]),
             "library_parts": len(data["library"]), "timeline_events": len(data["programs_flags"]["timeline"]),
             "components": len(data.get("components", [])), "teardown_links": len(data.get("teardowns", [])),
+            "part_names": sum(len(c["aka"]) + 1 for c in data.get("components", [])) + len(data["library"])
+                          + sum(len(v) for v in (data.get("search_terms") or {}).get("also_called", {}).values())
+                          + sum(len(p["names"]) + len(p["brands"]) + len(p["by"]) for p in (data.get("part_names") or {}).values()),
+            "company_names": sum(len(p["by"]) for p in (data.get("part_names") or {}).values()),
             "automakers": len((data.get("automakers") or {}).get("companies", [])),
             "automaker_plants": sum(len(c["plants"]) for c in (data.get("automakers") or {}).get("companies", [])),
         },

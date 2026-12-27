@@ -6,6 +6,7 @@ on errors and prints warnings.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from .us_flags import compare as compare_us_flags
@@ -129,6 +130,16 @@ def validate(data: dict) -> Report:
             r.err(f"measure {m['id']}: bad conf {m.get('conf')}")
         if m.get("scope") not in {"part", "vehicle", "both"}:
             r.err(f"measure {m['id']}: bad scope")
+        # The Chapter 99 heading behind each figure (read by app/js/hts.js): every key must lead to a figure of this measure.
+        for key, v in (m.get("headings") or {}).items():
+            known = (key == "*" and isinstance(m.get("rate"), (int, float))) or key in (m.get("by_origin") or {}) or key in (m.get("metal_rates") or {}) \
+                or (isinstance(m.get("vehicle_rate"), dict) and key in m["vehicle_rate"]) or (m.get("list_col") and key in (m.get("list_labels") or {}))
+            if not known:
+                r.err(f"measure {m['id']}: heading given for {key!r}, which has no rate")
+            for h in [e.get("heading") for e in v] if isinstance(v, list) else [v]:
+                if not re.fullmatch(r"9903\.\d\d\.\d\d", h or ""):
+                    r.err(f"measure {m['id']}: {h!r} is not a Chapter 99 heading")
+    check_reading_rules(data, r)
 
     pf = data["programs_flags"]
     for f in pf["flags"]:
@@ -194,6 +205,25 @@ def validate(data: dict) -> Report:
         if not f.get("id") or f["id"] in fam_ids or not f.get("name") or not f.get("words") or not isinstance(f.get("codes"), list):
             r.err(f"search_terms.families: bad or duplicate family {f.get('id')!r}")
         fam_ids.add(f.get("id"))
+    # Other names of a part: a known part, no name twice, and a name given to one company needs that company and its source.
+    makers = {c.get("id") for c in (data.get("automakers") or {}).get("companies", [])}
+    for pid, p in (data.get("part_names") or {}).items():
+        if pid not in lib_ids and pid not in comp_ids:
+            r.err(f"part_names: unknown part id {pid!r}")
+        seen_names: set[str] = set()
+        for nm in p["names"] + p["brands"]:
+            if not nm.strip() or nm.strip().lower() in seen_names:
+                r.err(f"part_names {pid}: blank or repeated name {nm!r}")
+            seen_names.add(nm.strip().lower())
+        seen_by: set[tuple] = set()
+        for b in p["by"]:
+            if not b["name"].strip() or (b["who"], b["name"].lower()) in seen_by:
+                r.err(f"part_names {pid}: blank or repeated name {b['name']!r} for {b['who']}")
+            seen_by.add((b["who"], b["name"].lower()))
+            if b["who"] not in makers and not b["who"][:1].isupper():
+                r.err(f"part_names {pid}: {b['who']!r} is neither an automaker id nor a company name")
+            if not (b["url"] or "").startswith("https://"):
+                r.err(f"part_names {pid}: {b['name']!r} is given to {b['who']} without a source link")
     # Automakers' public plant footprint: ids unique, countries modelled, types and statuses known, sources cited.
     am = data.get("automakers") or {}
     seen_ids: set[str] = set()
@@ -271,6 +301,37 @@ def validate(data: dict) -> Report:
         if lead:
             r.warn(f"lead_months: no entry for {sub} (default used)")
     return r
+
+
+def check_reading_rules(data: dict, r: Report) -> None:
+    """What the app and the daily reading go by: the record of Chapter 99 (hts_reviewed.json) and the questions for the
+    Federal Register (notices.json). Both files are also read by JavaScript, so their patterns must work in both languages."""
+    rec = data.get("hts_reviewed") or {}
+    if rec:
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", rec.get("read") or ""):
+            r.err("hts_reviewed: missing or bad date in 'read'")
+        seen: set[str] = set()
+        for rate, tails in (rec.get("rates") or {}).items():
+            for t in tails:
+                if not re.fullmatch(r"\d\d\.\d\d", t) or t in seen:
+                    r.err(f"hts_reviewed: bad or repeated heading {t!r} under {rate!r}")
+                seen.add(t)
+        for h in rec.get("scope") or {}:
+            if h[5:] not in seen:
+                r.err(f"hts_reviewed: heading {h} has a scope but no rate")
+    rules = data.get("notices") or {}
+    ids: set[str] = set()
+    for q in rules.get("queries") or []:
+        if not q.get("id") or q["id"] in ids or not q.get("term") or not q.get("agencies"):
+            r.err(f"notices: bad or duplicate query {q.get('id')!r}")
+        ids.add(q.get("id"))
+    for pat in [q["keep"] for q in rules.get("queries") or [] if q.get("keep")] + list(rules.get("skip") or []):
+        try:
+            re.compile(pat)
+        except re.error as e:
+            r.err(f"notices: {pat!r} is not a valid pattern: {e}")
+        if "(?" in pat:
+            r.err(f"notices: {pat!r} uses a group that JavaScript may read differently")
 
 
 def main() -> int:

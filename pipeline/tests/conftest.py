@@ -10,6 +10,17 @@ if str(PIPELINE) not in sys.path:
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """A connector that a test did not replace fails at once instead of going online."""
+    from evtariff.sources import http
+
+    class Blocked:
+        def open(self, *a, **kw):
+            raise OSError("403 Forbidden: the tests do not use the network")
+    monkeypatch.setattr(http, "_OPENER", Blocked())
+
+
 @pytest.fixture
 def fixtures() -> Path:
     return FIXTURES

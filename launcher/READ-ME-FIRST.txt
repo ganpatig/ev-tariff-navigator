@@ -12,6 +12,11 @@ START IT
 It opens in its own Microsoft Edge window (or Chrome, or your default
 browser). Nothing is installed, and it works offline.
 
+GET THE NEWEST TARIFFS
+Press "Refresh tariffs" in the app. This needs the internet for a few
+seconds. It brings in the newest official US, UK and EU tariffs and
+tells you what changed. Nothing you entered is sent.
+
 IF WINDOWS SAYS "Windows protected your PC"
 The program is not code-signed, so Windows asks the first time.
 Click "More info", then "Run anyway".
@@ -28,8 +33,8 @@ download.
 PLEASE NOTE
 For planning, not legal or customs advice: confirm the tariff code, the
 origin and the rate with a customs broker before you act on a number.
-Tariffs change often: get the newest version before you rely on it.
-Every source is in the app, under "Data & sources".
+Every source is in the app, under Rules & updates, "Data & sources".
 
 An independent project, not endorsed by any automaker or government.
-Company names only identify public plant locations. MIT licence.
+Company names only identify public plant locations and the names
+companies use for parts. MIT licence.

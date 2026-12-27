@@ -1,6 +1,6 @@
 {
   "name": "ev-tariff-navigator",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "Free tariff planning tool for EV supply managers: tariff codes, stacked duties, rules of origin and lower-tariff supplier countries, on a versioned, cited data snapshot.",
   "scripts": {

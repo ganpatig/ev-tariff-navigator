@@ -50,13 +50,13 @@
       if (!best || gap > best.gap) best = { pl: pl, r: r, gap: gap };
     });
     if (!best) return "";
-    var a = best.r[0], b = best.r[1], p1 = N.plants[0].name, p2 = N.plants[1].name, mk = rt.name;
-    return '<div class="explain"><p><b>Example: ' + U.esc(best.pl.name) + " from " + U.esc(best.pl.p1.originName) + ".</b> Into the " + U.esc(p1) + " plant it pays <b>" + U.pct(a.rate) + "</b>. " +
-      "Into the " + U.esc(p2) + " plant it pays " + U.pct(b.rate) + (b.refundPts > 0 ? ", " + U.pct(b.refundPts) + " of it refunded on export" : "") +
+    var the = EVTN.app.the, a = best.r[0], b = best.r[1], p1 = the(N.plants[0].name), p2 = the(N.plants[1].name), mk = the(rt.name);
+    return '<div class="explain"><p><b>Example: ' + U.esc(best.pl.name) + " from " + U.esc(best.pl.p1.originName) + ".</b> Into " + U.esc(p1) + " it pays <b>" + U.pct(a.rate) + "</b>. " +
+      "Into " + U.esc(p2) + " it pays " + U.pct(b.rate) + (b.refundPts > 0 ? ", " + U.pct(b.refundPts) + " of it refunded on export" : "") +
       "; a car built there and sold in " + U.esc(mk) + " then pays " + U.pct(b.vehicleRate) + " on its whole value, this part and its duty included, so along that route the part carries <b>" +
       U.pct(b.total) + "</b> instead of " + U.pct(a.total) + ".</p>" +
-      "<p>The " + U.esc(mk) + " rates on the part itself no longer apply, because the car's origin is " + U.esc(p2) + " if it is really built there. But the car rate also falls on every part that would have been duty-free in " +
-      U.esc(p1) + " and on the assembly itself, so compare whole routes first: the table above.</p></div>";
+      "<p>The part's own rate into " + U.esc(mk) + " no longer applies, because a car really built there is a product of " + U.esc(the(N.plants[1].countryName)) + ". But the car duty falls on the whole car, also on parts that would have been duty-free in " +
+      U.esc(p1) + ", so compare whole routes first, in the table above.</p></div>";
   }
 
   EVTN.views.plants = {
@@ -127,28 +127,27 @@
       el.innerHTML =
         '<section class="card"><div class="card-head"><div><h2>Routes to market</h2><p class="muted">' + U.esc(p1.name) + " and " + U.esc(p2.name) + ": the tariff on parts into each, the total tariff on a car from each factory into each market, what is refunded when a car is exported, and what happens to a part's tariff when the car is built in the other factory.</p></div></div>" +
           '<div class="plant-cards">' + plantCard(App, p1, "Main") + plantCard(App, p2, "Comparison") + "</div>" +
-          '<p class="muted small">The comparison factory buys its parts from ' + (P.plant2_sourcing === "regional" ? "its own region's usual supplier countries" : "the main factory's supplier countries") + " (change on Company &amp; factories, or per part). Codes and rates of each part in each factory: Parts &amp; sourcing and the part drawer.</p>" +
+          '<p class="muted small">The comparison factory buys its parts from ' + (P.plant2_sourcing === "regional" ? "its own region's usual supplier countries" : "the main factory's supplier countries") + '. Change that under <button class="link" data-go="factories">Company &amp; factories</button>, or for one part in its details.</p>' +
         "</section>" +
-        '<section class="card"><h3>Total tariff on a car, by market and factory</h3>' +
+        '<section class="card"><h2>Total tariff on a car, by market and factory</h2>' +
           '<p class="muted small">Duty kept on the car\'s parts plus the duty on the finished car, both as % of the car\'s value (parts are about ' + U.pct(share, 0) + " of it). A car sold where it is built pays no car duty. Choose which factory supplies each market; the lower route is marked.</p>" +
           '<div class="tbl-wrap"><table class="tbl compact routes"><thead><tr><th>Market</th><th>Built in ' + U.esc(p1.name) + "</th><th>Built in " + U.esc(p2.name) + "</th><th>Builds it</th></tr></thead><tbody>" + routeRows + "</tbody></table></div>" +
         "</section>" +
-        '<section class="card"><h3>What happens to a part\'s tariff when the car is built in the other factory</h3>' + example(N) +
+        '<section class="card"><h2>What happens to a part\'s tariff when the car is built in the other factory</h2>' + example(N) +
           '<div class="filters"><label class="fld inline"><span>Car sold in</span><select id="pr-mk">' + N.routes.map(function (rt) { return opt(rt.market, rt.name, mk); }).join("") + "</select></label>" +
             '<label class="fld inline"><span>Sort</span><select id="pr-sort">' + opt("gap", "Largest difference first", ui.sort) + opt("name", "By name", ui.sort) + "</select></label></div>" +
           '<div class="tbl-wrap"><table class="tbl compact routes parts"><thead><tr><th>Part</th><th>Bought from · code</th><th>Built in ' + U.esc(p1.name) + "</th><th>Built in " + U.esc(p2.name) + '</th><th class=num title="Plant 2 route minus plant 1 route, in percentage points">Comparison vs main</th></tr></thead><tbody>' + partRows + "</tbody></table></div>" +
           (rows.length > 15 ? '<p><button class="btn sm ghost" id="pr-all">' + (ui.all ? "Show the 15 largest only" : "Show all " + rows.length + " parts") + "</button></p>" : "") +
           '<p class="muted small">Each cell: the part\'s own rate into that plant, less any refund when the car is exported, plus the car\'s duty in ' + U.esc(mkName) + ", which the part's value pays as part of the car.</p>" +
         "</section>" +
-        '<section class="card"><h3>Systems and subsystems in both factories</h3><p class="muted small">Average tariff on the parts of each system into each factory, weighted by part value.</p>' +
-          '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>System · subsystem</th><th class=num>' + U.esc(p1.name) + "</th><th class=num>" + U.esc(p2.name) + "</th><th class=num>Difference</th></tr></thead><tbody>" + sysRows + "</tbody></table></div>" +
-        "</section>" +
-        '<section class="card"><h3>Can the duty on parts be reclaimed when the car is exported?</h3>' +
+        App.fold("pl-sys", "Systems and subsystems in both factories", "Average parts tariff", '<p class="muted small">Average tariff on the parts of each system into each factory, weighted by part value.</p>' +
+          '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>System · subsystem</th><th class=num>' + U.esc(p1.name) + "</th><th class=num>" + U.esc(p2.name) + "</th><th class=num>Difference</th></tr></thead><tbody>" + sysRows + "</tbody></table></div>") +
+        App.fold("pl-refund", "Can the duty on parts be reclaimed when the car is exported?", "Refund rules on each route",
           '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Route</th><th class=num>Parts duty refunded</th><th>Rule</th></tr></thead><tbody>' + (refundRows.join("") || '<tr><td colspan="3" class="muted">No exported routes.</td></tr>') + "</tbody></table></div>" +
           '<div class="flags">' + notes + "</div>" +
-          '<p class="muted small">Planning view, not legal advice: drawback and zone treatment need claims, licences and records. Sources are in each car-duty breakdown and on the Data & sources tab.</p>' +
-        "</section>";
+          '<p class="muted small">Planning view, not legal advice: drawback and zone treatment need claims, licences and records. Sources are in each car-duty breakdown and under Rules &amp; updates.</p>');
 
+      U.$all("[data-go]", el).forEach(function (b) { b.onclick = function () { App.go(b.getAttribute("data-go")); }; });
       U.$all("[data-popt]", el).forEach(function (c) { c.onchange = function () { var k = c.getAttribute("data-popt"); App.update(function (x) { x.program.options[k] = c.checked; }); }; });
       U.$all("[data-rtp]", el).forEach(function (s) {
         s.onchange = function () { var code = s.getAttribute("data-rtp"); App.update(function (x) { x.program.markets.forEach(function (m) { if (m.code === code) m.plant = Number(s.value); }); }); };

@@ -54,6 +54,7 @@ test("misspellings still find the part, with a corrected query to try", () => {
   assert.ok(/harness/i.test(fd.search("harnes")[0].item.name));
   assert.equal(fd.search("harness").suggestion, null, "no correction for a known word");
   assert.equal(fd.search("harnes").suggestion, null, "no correction for the start of a known word");
+  assert.equal(fd.search("qwxzv blorp").suggestion, null, "no correction that finds nothing either");
 });
 
 test("a query with no close match never comes back empty: the closest parts, flagged", () => {

@@ -80,3 +80,42 @@ def test_automaker_plants_are_checked(curated):
     errs = " | ".join(validate(bad).errors)
     for want in ("unknown country 'ZZ'", "bad status 'closed?'", "unknown source SRC-NOPE", "duplicate plant id"):
         assert want in errs, want
+
+
+def test_company_names_need_a_known_part_and_a_source(curated):
+    import copy
+    names = curated["part_names"]
+    assert sum(len(p["names"]) for p in names.values()) > 5000 and sum(len(p["by"]) for p in names.values()) > 200
+    bad = copy.deepcopy(curated)
+    pid = next(iter(bad["part_names"]))
+    bad["part_names"]["C-NOPE"] = {"names": ["nothing"], "brands": [], "by": []}
+    bad["part_names"][pid]["names"].append(bad["part_names"][pid]["names"][0].upper())
+    bad["part_names"][pid]["by"] += [{"who": "nobody", "name": "Thing", "url": "https://example.com"}, {"who": "tesla", "name": "Another thing", "url": ""}]
+    errs = " | ".join(validate(bad).errors)
+    for want in ("unknown part id 'C-NOPE'", "blank or repeated name", "'nobody' is neither an automaker id nor a company name", "'Another thing' is given to tesla without a source link"):
+        assert want in errs, want
+
+
+def test_the_rules_for_reading_the_official_sites_are_checked(curated):
+    import copy
+    bad = copy.deepcopy(curated)
+    next(m for m in bad["measures"]["measures"] if m["id"] == "US-301-CN")["headings"]["9Z"] = "9903.88"
+    bad["hts_reviewed"]["rates"]["10"].append("5.1")
+    bad["notices"]["queries"][0].pop("term")
+    bad["notices"]["skip"].append("(unclosed")
+    errs = " | ".join(validate(bad).errors)
+    for want in ("heading given for '9Z'", "'9903.88' is not a Chapter 99 heading", "bad or repeated heading '5.1'", "bad or duplicate query 'duties'", "'(unclosed' is not a valid pattern"):
+        assert want in errs, want
+
+
+def test_a_comparison_with_the_whole_us_schedule_dates_the_us_rates():
+    from evtariff.build_snapshot import compared
+    def data(**rec):
+        return {"sources": [{"id": "SRC-USITC-HTS", "retrieved": "2026-12-22", "notes": "Read."}], "hts_reviewed": {"release": "Revision 24", "read": "2026-12-26", **rec}}
+    d = data(same=375)
+    compared(d)
+    assert d["sources"][0] == {"id": "SRC-USITC-HTS", "retrieved": "2026-12-26", "notes": "Read. Compared on 2026-12-26 with Revision 24: all 375 rates agree."}
+    for rec in ({"same": 0}, {}, {"same": 375, "read": "2026-12-20"}):  # a rate differed, not recorded, older than the last reading
+        d = data(**rec)
+        compared(d)
+        assert d["sources"][0]["retrieved"] == "2026-12-22", rec

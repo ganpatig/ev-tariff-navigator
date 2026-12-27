@@ -44,7 +44,7 @@ jobs:
           - **ev-tariff-navigator.html**: any computer. Save it and double-click it: it opens in your browser and works offline.
           - **EV-Tariff-Navigator-Windows.zip**: Windows. Extract it, then double-click EV-Tariff-Navigator.exe. Windows may warn you, because the program is not code-signed: click More info, then Run anyway.
 
-          Tariff data: $DATA. For planning, not legal advice.
+          Tariff data: $DATA. Press "Refresh tariffs" in the app for the newest US, UK and EU figures. For planning, not legal advice.
           NOTES
           gh release create "$TAG" --target "$GITHUB_SHA" --title "EV Tariff Navigator $TAG" --notes-file notes.md \
             dist/ev-tariff-navigator.html dist/EV-Tariff-Navigator-Windows.zip

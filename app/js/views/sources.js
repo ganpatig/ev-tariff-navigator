@@ -26,10 +26,10 @@
           '<select id="s-ver" aria-label="Verification">' + opt("all", "All verification levels", ui.ver) + ["official", "secondary", "curated"].map(function (v) { return opt(v, v, ui.ver); }).join("") + "</select>" +
           '<input type="search" id="s-q" placeholder="Search sources" value="' + U.esc(ui.q) + '" aria-label="Search sources"></div>' +
           '<div class="tbl-wrap"><table class="tbl compact src-tbl"><thead><tr><th>Source</th><th>Jurisdiction</th><th>Published / effective</th><th>Retrieved</th><th>Verification</th></tr></thead><tbody>' +
-          src.map(function (s) {
+          src.slice(0, ui.all ? src.length : 25).map(function (s) {
             return "<tr><td><b>" + U.esc(s.agency) + "</b><br>" + (s.url ? '<a href="' + U.esc(s.url) + '" target="_blank" rel="noopener">' + U.esc(s.title) + "</a>" : U.esc(s.title)) + '<div class="muted tiny">' + U.esc(s.id) + (s.notes ? " · " + U.esc(s.notes) : "") + "</div></td><td>" + U.esc(s.jurisdiction) +
               "</td><td>" + U.esc(U.fmtDate(s.published) || "–") + (s.effective ? '<div class="muted tiny">eff. ' + U.esc(U.fmtDate(s.effective)) + "</div>" : "") + "</td><td>" + U.esc(U.fmtDate(s.retrieved)) + "</td><td>" + U.confBadge(s.verification) + "</td></tr>";
-          }).join("") + "</tbody></table></div>";
+          }).join("") + "</tbody></table></div>" + (src.length > 25 ? '<p><button class="btn sm ghost" id="s-all">' + (ui.all ? "Show the first 25 only" : "Show all " + src.length + " sources") + "</button></p>" : src.length ? "" : '<p class="muted">No source matches.</p>');
       } else if (ui.tab === "measures") {
         body = '<div class="tbl-wrap"><table class="tbl compact wide-tbl"><thead><tr><th>Measure</th><th>Into</th><th>Origins</th><th>Rate</th><th>Status</th><th>Effective</th><th>Sources</th></tr></thead><tbody>' +
           eng.measures.map(function (x) {
@@ -55,7 +55,7 @@
           "<li><b>Averages and recommendations.</b> System, subsystem and program rates weight each part's rate by its typical value; no prices are shown. A recommended country must already make the part (the parts library's regional sources); a cheaper country that does not is shown as \"check capability\".</li></ol>" +
           "<h3>Limits you should know</h3><ul><li>Part rates for the US, UK, EU, Canada, Mexico, Japan and China are read from their official tariffs; Türkiye applies the EU rate. Outside the US they are matched at the 6-digit code: where the national lines under it differ and none is clearly right, their average is used and marked as an estimate.</li>" +
           "<li>" + U.esc(App.gapText()) + "</li>" +
-          "<li>Licensed plants in Saudi Arabia, and car makers in Canada, can import parts duty-free under conditions (options in Setup).</li>" +
+          "<li>Licensed plants in Saudi Arabia, and car makers in Canada, can import parts duty-free under conditions (options on Vehicle &amp; assumptions).</li>" +
           "<li>Rules of origin are simplified (no tracing of sub-component content, no super-core averaging, no tolerance rules).</li>" +
           "<li>AD/CVD rates are country-wide indicative rates; exporter-specific cash-deposit rates differ.</li>" +
           "<li>Forced-labor 301 rates for some origins (marked estimate) and several 2026 measures (marked secondary or verify) should be checked against the Federal Register and CBP CSMS messages.</li>" +
@@ -65,7 +65,7 @@
         '<section class="card"><h2>Data & sources</h2>' +
           '<div class="audit-grid">' +
             '<div class="akv"><div class="muted small">Data version</div><div><b>' + U.esc(m.label) + '</b></div></div><div class="akv"><div class="muted small">Pulled from sources</div><div>' + U.esc(U.fmtDate(m.pulled_at)) + "</div></div>" +
-            '<div class="akv"><div class="muted small">Snapshot</div><div>' + U.esc(m.snapshot_id) + '</div></div><div class="akv"><div class="muted small">Hash</div><div><code class="hash">' + U.esc(m.snapshot_hash.slice(0, 16)) + "…</code></div></div>" +
+            '<div class="akv"><div class="muted small">Snapshot</div><div>' + U.esc(m.snapshot_id) + '</div></div><div class="akv"><div class="muted small">Fingerprint' + (App.later ? " of the reviewed data" : "") + '</div><div><code class="hash">' + U.esc(App.own.meta.snapshot_hash.slice(0, 16)) + "…</code></div></div>" +
             '<div class="akv"><div class="muted small">Sources</div><div>' + Object.keys(m.source_verification).map(function (k) { return U.confBadge(k) + " " + m.source_verification[k]; }).join(" ") + "</div></div>" +
             '<div class="akv"><div class="muted small">Coverage</div><div>' + m.counts.hs_lines + " HS lines · " + m.counts.measures + " measures · " + m.counts.agreements + " agreements · " + m.counts.vehicle_markets + " vehicle markets</div></div>" +
             (m.refresh ? '<div class="akv akv-wide"><div class="muted small">Read from official tariffs</div><div>' + App.liveSummary(m) + "</div></div>" : "") +
@@ -77,6 +77,8 @@
       var j = U.$("#s-jur", el), v = U.$("#s-ver", el), qq = U.$("#s-q", el);
       if (j) j.onchange = function () { ui.jur = j.value; App.render(); };
       if (v) v.onchange = function () { ui.ver = v.value; App.render(); };
+      var all = U.$("#s-all", el);
+      if (all) all.onclick = function () { ui.all = !ui.all; App.render(); };
       if (qq) qq.oninput = U.debounce(function () { ui.q = qq.value; App.render(); var n = U.$("#s-q"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250);
     }
   };

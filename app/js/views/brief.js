@@ -18,16 +18,16 @@
   function mkText(m) { return m.blocked ? "blocked" : m.domestic ? "domestic" : U.pct(m.rate) + (m.pref ? " " + m.pref : ""); }
 
   function headline(App, D) {
-    var A = D.A, o = A.overall, out = [];
-    out.push("Assembling in " + A.assemblyName + ", parts carry an average tariff of " + U.pct(o.rate) + " (weighted by part value). Sourcing each part from the lowest-tariff country that already makes it would bring that to " + U.pct(o.bestRate) +
+    var the = App.the, A = D.A, o = A.overall, out = [];
+    out.push("Assembling in " + the(A.assemblyName) + ", parts carry an average tariff of " + U.pct(o.rate) + " (weighted by part value). Sourcing each part from the lowest-tariff country that already makes it would bring that to " + U.pct(o.bestRate) +
       (o.withGain ? ": " + o.withGain + " of " + o.count + " parts have a lower-tariff supplier country." : "."));
     var topSys = A.systems.filter(function (s) { return (s.rate || 0) > 0; }).sort(function (a, b) { return b.rate - a.rate; }).slice(0, 3);
     if (topSys.length) out.push("Highest-tariff systems: " + topSys.map(function (s) { return s.name + " " + U.pct(s.rate); }).join(", ") + ".");
     var okAsm = D.asm.filter(function (a) { return !a.blocked; });
     var best = okAsm[0], cur = D.asm.filter(function (a) { return a.current; })[0];
     if (best && cur && best.assembly !== cur.assembly && cur.partsRate - best.partsRate >= 0.1) out.push("With the same suppliers, the lowest parts tariff would be in " + best.name + " (" + U.pct(best.partsRate) + " against " + U.pct(cur.partsRate) + " today); check vehicle duty into your markets before moving.");
-    else if (cur) out.push(A.assemblyName + " already has the lowest parts tariff for these suppliers among unblocked plant locations.");
-    if (A.markets.length) out.push("Vehicle duty from " + A.assemblyName + ": " + A.markets.map(function (m) { return m.name + " " + mkText(m); }).join(", ") + ".");
+    else if (cur) out.push(the(A.assemblyName).replace(/^t/, "T") + " already has the lowest parts tariff for these suppliers among unblocked plant locations.");
+    if (A.markets.length) out.push("Vehicle duty from " + the(A.assemblyName) + ": " + A.markets.map(function (m) { return m.name + " " + mkText(m); }).join(", ") + ".");
     var crit = D.R.flags.filter(function (f) { return f.severity === "critical"; });
     if (crit.length) out.push("Blocker: " + crit.map(function (f) { return f.title; }).join("; ") + ".");
     return out;
@@ -42,7 +42,7 @@
     var watch = R.lines.filter(function (x) { return x.imp.flagsInLayers && x.imp.flagsInLayers.length; });
     if (watch.length) out.push(watch.length + " line" + (watch.length > 1 ? "s carry" : " carries") + " a duty layer that is in litigation or marked verify: add a tariff-change reopener to those contracts.");
     var approx = A.lines.filter(function (lv) { return !lv.code.exact; }).length;
-    if (approx) out.push(approx + " part" + (approx > 1 ? "s show" : " shows") + " the international 6-digit code for " + A.assemblyName + ": confirm the national tariff line with your broker before quoting.");
+    if (approx) out.push(approx + " part" + (approx > 1 ? "s show" : " shows") + " the international 6-digit code for " + the(A.assemblyName) + ": confirm the national tariff line with your broker before quoting.");
     out.push("Ask every FTA-claimed supplier for a signed origin certification and the cost data behind it.");
     return out;
   }
@@ -132,7 +132,7 @@
     var L = [];
     L.push("# Tariff sourcing brief – " + P.name);
     L.push("");
-    L.push("*" + m.label + " (snapshot " + m.snapshot_id + ", pulled " + U.fmtDate(m.pulled_at) + ", hash " + m.snapshot_hash.slice(0, 12) + "). Tariffs in force on " + U.fmtDate(R.evalDate) + "; rules of origin for SOP " + R.year + ". Rates are % of customs value.*");
+    L.push("*" + App.dataName() + ". Tariffs in force on " + U.fmtDate(R.evalDate) + "; rules of origin for SOP " + R.year + ". Rates are % of customs value.*");
     L.push("");
     L.push("## Bottom line");
     headline(App, D).forEach(function (s) { L.push("- " + s); });
@@ -160,7 +160,7 @@
       });
       PD.partRoutes.forEach(function (pr) {
         L.push("");
-        L.push("**A part's tariff along each route, car sold in " + pr.name + "** (own rate into the plant − refund on export + car duty in the market):");
+        L.push("**A part's tariff along each route, car sold in " + App.the(pr.name) + "** (own rate into the plant − refund on export + car duty in the market):");
         L.push("");
         L.push("| Part | From | Built in " + PD.p1.name + " | Built in " + PD.p2.name + " |");
         L.push("|---|---|---|---|");
@@ -172,7 +172,7 @@
       PD.notes.forEach(function (f) { L.push("- **" + f.title + "**: " + f.detail); });
       L.push("");
     }
-    L.push("## Tariff by system and subsystem (assembly in " + A.assemblyName + ")");
+    L.push("## Tariff by system and subsystem (assembly in " + App.the(A.assemblyName) + ")");
     L.push("| System / subsystem | Tariff codes | Today | At lowest-tariff supplier countries |");
     L.push("|---|---|---:|---:|");
     A.systems.forEach(function (S) {
@@ -225,7 +225,7 @@
     cited.forEach(function (s) { citedIds[s.id] = 1; });
     var summary = [
       [{ v: "Tariff sourcing brief – " + P.name, s: "title" }],
-      [{ v: m.label + " · snapshot " + m.snapshot_id + " · pulled " + U.fmtDate(m.pulled_at) + " · hash " + m.snapshot_hash.slice(0, 12), s: "note" }],
+      [{ v: App.dataName(), s: "note" }],
       [{ v: "Tariffs in force on " + U.fmtDate(R.evalDate) + "; rules of origin for SOP " + R.year + ". Rates are % of customs value. Generated " + U.fmtDate(new Date().toISOString().slice(0, 10)) + ".", s: "note" }],
       [],
       [{ v: "Key figures", s: "bold" }],
@@ -360,7 +360,7 @@
   function pdfBrief(App, D) {
     var F = EVTN.files, eng = App.eng, R = D.R, A = D.A, P = App.state.program, m = eng.meta, V = P.vehicle;
     var doc = new F.PdfDoc({ title: "Tariff sourcing brief - " + P.name, created: new Date() });
-    var badge = m.label + " | Pulled " + U.fmtDate(m.pulled_at) + " | snapshot " + m.snapshot_id;
+    var badge = m.label + (App.later ? " | not yet reviewed" : " | snapshot " + m.snapshot_id);
     doc.decorate = function (d, i, n) {
       d.rect(0, d.H - 34, d.W, 34, "#10223a");
       d.rect(0, d.H - 37, d.W, 3, "#ff7a1a");
@@ -369,7 +369,7 @@
       d.text(d.W - d.m.r, d.H - 22, badge, { size: 8.2, color: "#ffffff", align: "right" });
       d.line(d.m.l, 38, d.W - d.m.r, 38, "#d5dde5", 0.5);
       d.text(d.m.l, 26, "Planning estimate. Confirm classification, origin and rates with a licensed customs broker before filing.", { size: 7.2, color: "#5a6b7d" });
-      d.text(d.W - d.m.r, 26, "Hash " + m.snapshot_hash.slice(0, 12) + "  |  Page " + (i + 1) + " of " + n, { size: 7.2, color: "#5a6b7d", align: "right" });
+      d.text(d.W - d.m.r, 26, (App.later ? "" : "Hash " + m.snapshot_hash.slice(0, 12) + "  |  ") + "Page " + (i + 1) + " of " + n, { size: 7.2, color: "#5a6b7d", align: "right" });
     };
     doc.y -= 6;
     doc.para("Tariff sourcing brief", { size: 21, bold: true, after: 0 });
@@ -397,7 +397,7 @@
           return [r.market, r.built, cell(r.a), cell(r.b), r.lower === PDp.p1.name ? "1" : r.lower ? "2" : ""];
         }), { size: 7.8 });
       PDp.partRoutes.forEach(function (pr) {
-        doc.para("A part's tariff along each route, car sold in " + pr.name + " (own rate into the plant, less any refund, plus the car duty):", { size: 8.6, bold: true });
+        doc.para("A part's tariff along each route, car sold in " + App.the(pr.name) + " (own rate into the plant, less any refund, plus the car duty):", { size: 8.6, bold: true });
         doc.table([{ label: "Part", w: 0.3 }, { label: "From", w: 0.14 }, { label: "Built in " + PDp.p1.name, w: 0.28 }, { label: "Built in " + PDp.p2.name, w: 0.28 }],
           pr.rows.slice(0, 10).map(function (x) { return [x.pl.name, x.pl.p1.originName, pr.text(x.a), pr.text(x.b)]; }), { size: 7.6 });
       });
@@ -467,7 +467,7 @@
     doc.table([{ label: "ID", w: 0.2 }, { label: "Source", w: 0.56 }, { label: "Published", w: 0.12 }, { label: "Verification", w: 0.12 }], cited.map(function (s) {
       return [s.id, { t: s.agency + ": " + s.title, sub: s.url || "", subUri: s.url }, U.fmtDate(s.published), s.verification];
     }), { size: 7.6 });
-    doc.para(m.label + ", snapshot " + m.snapshot_id + ", pulled " + U.fmtDate(m.pulled_at) + ", built " + m.built_at + ", SHA-256 " + m.snapshot_hash + ".", { size: 7.4, color: "#5a6b7d" });
+    doc.para(App.later ? App.dataName() + "." : m.label + ", snapshot " + m.snapshot_id + ", pulled " + U.fmtDate(m.pulled_at) + ", built " + m.built_at + ", SHA-256 " + m.snapshot_hash + ".", { size: 7.4, color: "#5a6b7d" });
     return doc.build();
   }
 
@@ -500,8 +500,8 @@
       }).join("");
       el.innerHTML =
         '<section class="card brief">' +
-          '<div class="card-head"><div><h2>Sourcing report</h2><p class="muted">Generated from the current program, parts list and ' + U.esc(eng.meta.label) + ". Rates are % of customs value. Export it for sourcing reviews and supplier negotiations.</p></div>" +
-          '<div class="row-actions"><button class="btn primary" id="br-copy">' + U.icon("copy", 16) + ' Copy brief</button><button class="btn ghost" data-save id="br-pdf">' + U.icon("download", 16) + ' PDF</button><button class="btn ghost" data-save id="br-xlsx">' + U.icon("download", 16) + ' Excel</button><button class="btn ghost" id="br-md">' + U.icon("download", 16) + ' Markdown</button><button class="btn ghost" id="br-json">' + U.icon("download", 16) + " JSON</button></div></div>" +
+          '<div class="card-head"><div><h2>Sourcing report</h2><p class="muted">Your factories, markets and parts list with ' + U.esc(eng.meta.label) + ". Rates are % of customs value.</p></div>" +
+          '<div class="row-actions"><button class="btn primary" id="br-copy">' + U.icon("copy", 16) + ' Copy the text</button><button class="btn ghost" data-save id="br-pdf">' + U.icon("download", 16) + ' PDF</button><button class="btn ghost" data-save id="br-xlsx">' + U.icon("download", 16) + ' Excel</button></div></div><p class="muted small">Also as <button class="link" id="br-md">Markdown</button> or, for other programs, <button class="link" id="br-json">JSON</button>.</p>' +
           '<div class="bottom-line"><h3>Bottom line</h3><ul>' + hl.map(function (s) { return "<li>" + U.esc(s) + "</li>"; }).join("") + "</ul></div>" +
           plantsHtml(App) +
           '<h3>Tariff by system and subsystem</h3><div class="tbl-wrap"><table class="tbl compact brief-sys"><thead><tr><th>System / subsystem</th><th>Tariff codes (' + U.esc(A.assemblyName) + ')</th><th class=num>Today</th><th class=num>At lowest-tariff supplier countries</th></tr></thead><tbody>' + sysRows + "</tbody></table></div>" +
@@ -514,7 +514,7 @@
                 a.markets.map(function (x) { return '<span class="mk-duty"><b>' + U.esc(x.code) + "</b> " + U.esc(mkText(x)) + "</span>"; }).join("") + "</td><td>" + U.esc(b.name || "") + (b.blocked ? " " + U.chip("critical", "Blocked") : "") + "</td><td class=num>" + (b.partsRate !== undefined ? U.pct(b.partsRate) : "") + "</td></tr>";
             }).join("") + "</tbody></table></div>" +
           '<h3>Risks and actions</h3><ul class="flags">' + flags + "</ul>" +
-          '<p class="muted small">Planning estimate. Confirm classification, origin and rates with a licensed customs broker before filing. Rates marked verify or in litigation can change; see Data & sources.</p>' +
+          '<p class="muted small">Planning estimate. Confirm classification, origin and rates with a licensed customs broker before filing. Rates marked verify or in litigation can change; every source is under Rules &amp; updates.</p>' +
         "</section>";
       var md = null;
       function getMd() { return md || (md = markdown(App, D)); }

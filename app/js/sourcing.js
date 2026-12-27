@@ -92,7 +92,7 @@
     }
     function optionOf(imp, origin, current, known) {
       return { origin: origin, name: eng.countryName(origin), rate: rd(imp.totalRate), domestic: !!imp.domestic, pref: imp.pref || null, known: known !== false,
-        base: imp.base ? imp.base.id : "MFN", layers: (imp.layers || []).map(function (L) { return { id: L.id, label: L.label, add: rd(L.additional || 0), status: L.status }; }),
+        base: imp.base ? imp.base.id : "MFN", layers: (imp.layers || []).map(function (L) { return { id: L.id, label: L.label, add: rd(L.additional || 0), status: L.status, category: L.category }; }),
         conf: imp.conf, current: !!current };
     }
     function sortOptions(list) {

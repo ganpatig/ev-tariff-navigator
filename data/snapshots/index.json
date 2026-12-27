@@ -6,7 +6,14 @@
    "pulled_at": "2026-12-22",
    "snapshot_hash": "26a14b7dadc2934efdca6dfc79f6df8514a4c29da5d4be00aa2314eb72ced70e",
    "mode": "live-refresh"
+  },
+  {
+   "snapshot_id": "2026.12.26-r1",
+   "built_at": "2026-12-27T03:52:53Z",
+   "pulled_at": "2026-12-26",
+   "snapshot_hash": "82d5fed3b34834ca4f4240eade977da60110932ec4e960cf76194f941a11825b",
+   "mode": "live-refresh"
   }
  ],
- "latest": "2026.12.22-r1"
+ "latest": "2026.12.26-r1"
 }

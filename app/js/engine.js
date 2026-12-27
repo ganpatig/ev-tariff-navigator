@@ -277,6 +277,21 @@
       return true;
     }
 
+    /* The Chapter 99 heading of the US tariff schedule a duty is declared under (measures.json: headings), or "". */
+    function headingOf(m, ctx, quotaOut) {
+      var h = m.headings, v;
+      if (!h) return "";
+      if (m.metal_rates) v = ctx.row && h[ctx.row.us_232_metal];
+      else if (m.vehicle_rate && ctx.kind === "vehicle") v = h[ctx.vclass];
+      else if (m.list_col) v = ctx.row && h[ctx.row[m.list_col]];
+      else v = quotaOut ? h["*"] : h[ctx.origin] || h[territoryOf(ctx.origin)] || h["*"];
+      if (Array.isArray(v)) {
+        var d = ctx.row.code.replace(/\D/g, "");
+        v = (v.filter(function (e) { return !e.codes || e.codes.some(function (c) { return d.indexOf(c.replace(/\D/g, "")) === 0; }); })[0] || {}).heading;
+      }
+      return v || "";
+    }
+
     /* Resolve one measure into a layer (or null when it contributes nothing). */
     function measureLayer(m, ctx, baseRate) {
       var ov = overrideFor(m.by_origin, ctx.origin) || {};
@@ -318,7 +333,7 @@
       if (rate === 0 && additional === 0 && mode !== "quota" && !m.oem_rates) return null;
       return { id: m.id, label: m.label, category: m.category, rate: rate, additional: additional, mode: mode, conf: conf,
         status: m.status, sources: srcs, note: note.trim(), stacking: m.stacking || "", excludes: m.excludes || [], exempt_if: m.exempt_if || [],
-        base: m.base || "full", base_if_qualifying: m.base_if_qualifying || null, min_amount_usd: m.min_amount_usd || null, m: m };
+        base: m.base || "full", base_if_qualifying: m.base_if_qualifying || null, min_amount_usd: m.min_amount_usd || null, heading: headingOf(m, ctx, quotaState === "out of quota"), m: m };
     }
 
     /* Layers for a good. An elective measure (one the importer can choose) is used only when the total gets lower. */

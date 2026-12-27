@@ -286,11 +286,12 @@ def refresh_live(data: dict, today: str | None = None, connectors=DEFAULT_CONNEC
     connectors = tuple(c for x in connectors for c in (NATIONAL if x == "national" else (x,)))
 
     if "us" in connectors:
-        parsed, log, errs = usitc_hts.refresh(cat, soft=soft)
+        parsed, log, errs, schedule = usitc_hts.refresh(cat, soft=soft)
         n = _collect(ov, data, parsed, "US", "general", usitc_hts.SOURCE_ID, today, report)
         report["fetch_log"] += log
         report["errors"] += errs
-        report["connectors"]["us"] = {"lines": n, "errors": len(errs)}
+        report["connectors"]["us"] = {"lines": n, "errors": len(errs), **({"edition": schedule["release"]} if schedule and schedule["release"] else {})}
+        report["schedule"] = schedule  # the rows read, Chapter 99 included: compared by scripts/check_hts.js
 
     for key in ("uk", "eu"):
         if key in connectors:
@@ -306,7 +307,8 @@ def refresh_live(data: dict, today: str | None = None, connectors=DEFAULT_CONNEC
 
     if "fr" in connectors:
         since = fr_since or previous_pulled_at() or (dt.date.fromisoformat(today) - dt.timedelta(days=30)).isoformat()
-        docs, errs = federal_register.refresh(since, soft=soft)
+        known = {d["document_number"]: d for d in ov.get("federal_register") or []}
+        docs, errs = federal_register.refresh(since, soft=soft, read=known)
         for d in docs:
             d["catalog_hits"] = catalog_hits(d.get("hts_codes", []), cat)
         report["federal_register"] = docs
@@ -327,8 +329,9 @@ def refresh_live(data: dict, today: str | None = None, connectors=DEFAULT_CONNEC
     ov["rates"] = {c: v for c, v in ov["rates"].items() if c in current}
     if any(v.get("lines") for v in report["connectors"].values() if isinstance(v, dict)) or report["federal_register"]:
         ov["refreshed_at"] = report["ran_at"]
-    # Connectors that did not run this time keep their last result, so the file always says where each rate is from.
-    ov["connectors"] = {**(ov.get("connectors") or {}), **report["connectors"]}
+    # Connectors that did not run or read nothing this time keep their last result, so the file always says where each rate is from.
+    last = ov.get("connectors") or {}
+    ov["connectors"] = {**last, **{k: v for k, v in report["connectors"].items() if k == "fr" or v.get("lines") or k not in last}}
     ov["errors"] = report["errors"][:200]
     report["overlay"] = ov
     return apply_overlay(data, ov), report
@@ -366,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
         _, report = refresh_live(load_curated(overlay=False), connectors=rest, fr_since=args.since, overlay=load_overlay(), files=args.files)
         if not args.dry_run:
             write_json(OVERLAY, report["overlay"])
-        print(json.dumps({k: v for k, v in report.items() if k != "overlay"}, indent=1, default=str)[:20000])
+        print(json.dumps({k: v for k, v in report.items() if k not in ("overlay", "schedule")}, indent=1, default=str)[:20000])
     return 0
 
 

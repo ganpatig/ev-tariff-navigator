@@ -1,8 +1,14 @@
 """USITC Harmonized Tariff Schedule (HTSUS) connector.
 
 Endpoints (USITC HTS REST API, see https://hts.usitc.gov/ "Developer" / reststop):
-  GET https://hts.usitc.gov/reststop/exportList?from=8507&to=8508&format=JSON&styles=false
+  GET https://hts.usitc.gov/reststop/exportList?from=0101&to=9999&format=JSON&styles=false   the whole schedule, 13 MB
+  GET https://hts.usitc.gov/reststop/exportList?from=8507&to=8508&format=JSON&styles=false   one heading
   GET https://hts.usitc.gov/reststop/search?keyword=8507.60.00
+  GET https://hts.usitc.gov/reststop/currentRelease                                         the edition in force
+
+The whole schedule in one request is the normal way (`fetch_all`): it also brings Chapter 99, where the extra duties
+are. The site is slow with programs and sometimes does not answer them at all, so the request may take minutes and is
+tried a few times; `refresh` reads heading by heading if it still fails, for a limited time.
 
 Each item has: htsno, indent, description, superior, units, general, special, other, footnotes,
 quotaQuantity, additionalDuties. Duty rates live on the 8-digit "rate line"; 10-digit statistical
@@ -14,7 +20,9 @@ Footnotes that cite Chapter 99 headings (e.g. 9903.88.xx = Section 301, 9903.94.
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
+import time
 from typing import Iterable
 
 from ..util import parse_hts_rate
@@ -24,16 +32,37 @@ BASE = "https://hts.usitc.gov/reststop"
 SOURCE_ID = "SRC-USITC-HTS"
 CH99 = re.compile(r"\b99\d{2}\.\d{2}\.\d{2}\b")
 SPI = re.compile(r"\(([A-Z+*,\s]+)\)")
+EXTRA = "9903"      # temporary changes to the tariff: the headings of the Section 232, 301 and 338 duties
+PATIENCE = 15 * 60  # seconds for the heading-by-heading way: what is not read by then waits for the next run
 
 
 def digits(code: str) -> str:
     return re.sub(r"\D", "", code or "")
 
 
+def fetch_all(retries: int = 3, timeout: float = 240) -> Fetched:
+    """The whole schedule in one JSON file, as the site's own Export button gives it."""
+    return get(f"{BASE}/exportList", "usitc_hts", {"from": "0101", "to": "9999", "format": "JSON", "styles": "false"}, timeout=timeout, retries=retries)
+
+
+def fetch_release() -> str:
+    """Name of the edition in force, such as '2026 HTS Revision 24'. Empty when the site does not answer."""
+    try:
+        return str(get(f"{BASE}/currentRelease", "usitc_hts", timeout=60, retries=2, cache=False).json().get("description") or "")
+    except (FetchError, ValueError, AttributeError):
+        return ""
+
+
 def fetch_heading(heading4: str) -> Fetched:
     """Export one 4-digit heading as JSON."""
     nxt = f"{int(heading4) + 1:04d}"
-    return get(f"{BASE}/exportList", "usitc_hts", {"from": heading4, "to": nxt, "format": "JSON", "styles": "false"})
+    return get(f"{BASE}/exportList", "usitc_hts", {"from": heading4, "to": nxt, "format": "JSON", "styles": "false"}, timeout=60, retries=2)
+
+
+def rows_of(f: Fetched) -> list[dict]:
+    """The rows of an export or search result."""
+    data = f.json()
+    return data if isinstance(data, list) else data.get("results") or data.get("data") or []
 
 
 def fetch_search(code: str) -> Fetched:
@@ -83,24 +112,42 @@ def parse_items(items: Iterable[dict], codes: Iterable[str]) -> dict[str, dict]:
     return out
 
 
-def refresh(catalog: list[dict], soft: bool = True) -> tuple[dict[str, dict], list[dict], list[str]]:
-    """Fetch every heading used by the catalog. Returns (parsed, fetch_log, errors)."""
+def refresh(catalog: list[dict], soft: bool = True) -> tuple[dict[str, dict], list[dict], list[str], dict | None]:
+    """The general rate of every catalog line. Returns (parsed, fetch_log, errors, schedule). schedule holds the rows that
+    were read, for scripts/check_hts.js: {"release", "read_at", "complete", "rows"}, complete when every heading in use and
+    Chapter 99 are in it; None when nothing could be read."""
     codes = [r["code"] for r in catalog if len(digits(r["code"])) >= 8]
     headings = sorted({digits(c)[:4] for c in codes})
-    parsed: dict[str, dict] = {}
     log: list[dict] = []
     errors: list[str] = []
-    for h in headings:
-        want = [c for c in codes if digits(c).startswith(h)]
-        try:
-            f = fetch_heading(h)
-            data = f.json()
-            items = data if isinstance(data, list) else data.get("results") or data.get("data") or []
-            parsed.update(parse_items(items, want))
-            log.append({"source": SOURCE_ID, "url": f.url, "sha256": f.sha256, "fetched_at": f.fetched_at, "cache": f.cache_path,
-                        "lines": len(want)})
-        except (FetchError, ValueError) as e:
-            errors.append(f"USITC heading {h}: {e}")
-            if not soft:
-                raise
-    return parsed, log, errors
+    rows: list[dict] = []
+
+    def take(f: Fetched) -> None:
+        got = rows_of(f)
+        if not got:
+            raise ValueError("no rows in the answer")
+        rows.extend(got)
+        log.append({"source": SOURCE_ID, "url": f.url, "sha256": f.sha256, "fetched_at": f.fetched_at, "cache": f.cache_path, "rows": len(got)})
+
+    try:
+        take(fetch_all())
+    except (FetchError, ValueError) as e:
+        errors.append(f"USITC whole schedule: {e}")
+        if not soft:
+            raise
+    if not rows:
+        stop = time.monotonic() + PATIENCE
+        for n, h in enumerate(headings + [EXTRA]):
+            if time.monotonic() > stop:
+                errors.append(f"USITC: {len(headings) + 1 - n} headings left out, the site was too slow")
+                break
+            try:
+                take(fetch_heading(h))
+            except (FetchError, ValueError) as e:
+                errors.append(f"USITC heading {h}: {e}")
+    if not rows:
+        return {}, log, errors, None
+    have = {digits(r.get("htsno"))[:4] for r in rows}
+    schedule = {"release": fetch_release(), "read_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+                "complete": all(h in have for h in headings + [EXTRA]), "rows": rows}
+    return parse_items(rows, codes), log, errors, schedule

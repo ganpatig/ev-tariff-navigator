@@ -74,7 +74,8 @@
       flag: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
       database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
       menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
-      chevron: '<path d="m6 9 6 6 6-6"/>'
+      chevron: '<path d="m6 9 6 6 6-6"/>',
+      refresh: '<path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5"/><path d="M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/>'
     }[name] || "";
     return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
   }
@@ -142,14 +143,26 @@
     del: function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* ignore */ } }
   };
 
-  function toast(msg, kind) {
-    var el = document.createElement("div");
+  /* undo: a function that takes the change back; the message then has a button for it and stays longer. */
+  function toast(msg, kind, undo) {
+    var el = document.createElement("div"), ms = undo ? 7000 : 2600;
+    $all(".toast").forEach(function (t) { t.remove(); });
     el.className = "toast " + (kind || "");
     el.setAttribute("role", "status");
     el.textContent = msg;
+    if (undo) {
+      var b = document.createElement("button");
+      b.className = "link"; b.textContent = "Undo";
+      b.onclick = function () {
+        el.remove(); undo();
+        var v = $("#view");
+        if (v && document.activeElement === document.body) v.focus({ preventScroll: true });
+      };
+      el.appendChild(b);
+    }
     document.body.appendChild(el);
-    setTimeout(function () { el.classList.add("out"); }, 2600);
-    setTimeout(function () { el.remove(); }, 3200);
+    setTimeout(function () { el.classList.add("out"); }, ms);
+    setTimeout(function () { el.remove(); }, ms + 600);
   }
 
   async function copyText(text) {

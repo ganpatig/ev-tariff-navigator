@@ -1,6 +1,6 @@
 {
  "_comment": "Written by evtariff.refresh from official APIs. Do not edit by hand; edit the curated files instead.",
- "refreshed_at": "2026-12-22T02:28:24Z",
+ "refreshed_at": "2026-12-27T03:52:20Z",
  "connectors": {
   "ca": {
    "lines": 375,
@@ -39,8 +39,8 @@
    "errors": 0
   },
   "fr": {
-   "since": "2026-12-21",
-   "documents": 0,
+   "since": "2026-12-22",
+   "documents": 1,
    "touching_catalog": 0,
    "errors": 0
   }
@@ -111,7 +111,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507600015",
@@ -132,7 +132,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507600015",
@@ -216,7 +216,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507600015",
@@ -237,7 +237,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507600015",
@@ -321,7 +321,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507908055",
@@ -332,7 +332,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507908055",
@@ -407,7 +407,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501535010",
@@ -422,7 +422,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501535010",
@@ -498,7 +498,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8503002090"
@@ -508,7 +508,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8503001090",
@@ -591,7 +591,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8505111099"
@@ -601,7 +601,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8505111020",
@@ -662,7 +662,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504408390"
@@ -672,7 +672,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504408390"
@@ -722,7 +722,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504408790"
@@ -732,7 +732,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504408790"
@@ -784,7 +784,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541290000"
@@ -794,7 +794,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541290000"
@@ -846,7 +846,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541290000"
@@ -856,7 +856,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541290000"
@@ -907,7 +907,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542319000"
@@ -917,7 +917,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542319000"
@@ -968,7 +968,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542319000"
@@ -978,7 +978,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542319000"
@@ -1051,7 +1051,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708402020",
@@ -1069,7 +1069,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708402020",
@@ -1144,7 +1144,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708502015",
@@ -1164,7 +1164,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708502015",
@@ -1248,7 +1248,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482101090"
@@ -1258,7 +1258,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482101015",
@@ -1333,7 +1333,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482109000"
@@ -1343,7 +1343,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482109000"
@@ -1414,7 +1414,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482109000"
@@ -1424,7 +1424,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482109000"
@@ -1496,7 +1496,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482200000"
@@ -1506,7 +1506,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482200000"
@@ -1578,7 +1578,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8543709015",
@@ -1596,7 +1596,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8543709015",
@@ -1655,7 +1655,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8413703589"
@@ -1665,7 +1665,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8413703589"
@@ -1739,7 +1739,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544300020",
@@ -1759,7 +1759,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544300020",
@@ -1839,7 +1839,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544429010",
@@ -1856,7 +1856,7 @@
    "EU": {
     "rate": 3.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544429010",
@@ -1935,7 +1935,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544111000"
@@ -1945,7 +1945,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544111000"
@@ -2017,7 +2017,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699082",
@@ -2031,7 +2031,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699082",
@@ -2107,7 +2107,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536490040",
@@ -2119,7 +2119,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536490040",
@@ -2196,7 +2196,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536109090"
@@ -2206,7 +2206,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536109090"
@@ -2277,7 +2277,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8537109830",
@@ -2298,7 +2298,7 @@
    "EU": {
     "rate": 2.1,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8537109830",
@@ -2380,7 +2380,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8538909950",
@@ -2393,7 +2393,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8538909950",
@@ -2467,7 +2467,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8538901100",
@@ -2484,7 +2484,7 @@
    "EU": {
     "rate": 1.63,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8538901100",
@@ -2567,7 +2567,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8415200010",
@@ -2578,7 +2578,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8415200010",
@@ -2633,7 +2633,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414308150",
@@ -2645,7 +2645,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414308150",
@@ -2700,7 +2700,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8419508090"
@@ -2710,7 +2710,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8419508090"
@@ -2791,7 +2791,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481805920",
@@ -2808,7 +2808,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481805920",
@@ -2886,7 +2886,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481805920",
@@ -2903,7 +2903,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481805920",
@@ -2981,7 +2981,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8516299900"
@@ -2991,7 +2991,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8516299900"
@@ -3068,7 +3068,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7616999001",
@@ -3083,7 +3083,7 @@
    "EU": {
     "rate": 6.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7616999001",
@@ -3160,7 +3160,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7608208190"
@@ -3170,7 +3170,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7608208190"
@@ -3244,7 +3244,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4009420020",
@@ -3255,7 +3255,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4009420020",
@@ -3327,7 +3327,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708912020",
@@ -3339,7 +3339,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708912020",
@@ -3414,7 +3414,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -3425,7 +3425,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -3505,7 +3505,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -3516,7 +3516,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -3590,7 +3590,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708802010",
@@ -3601,7 +3601,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708802010",
@@ -3674,7 +3674,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -3686,7 +3686,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -3764,7 +3764,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708942000"
@@ -3774,7 +3774,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708942000"
@@ -3850,7 +3850,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701085"
@@ -3860,7 +3860,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701015",
@@ -3935,7 +3935,7 @@
    "UK": {
     "rate": 3.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701050"
@@ -3945,7 +3945,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701015",
@@ -4022,7 +4022,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4011100000"
@@ -4032,7 +4032,7 @@
    "EU": {
     "rate": 4.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4011100000"
@@ -4106,7 +4106,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708101010",
@@ -4117,7 +4117,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708101010",
@@ -4190,7 +4190,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007212000"
@@ -4200,7 +4200,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007212000"
@@ -4277,7 +4277,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007212000"
@@ -4287,7 +4287,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007212000"
@@ -4359,7 +4359,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007111010",
@@ -4370,7 +4370,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007111010",
@@ -4425,7 +4425,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512200025",
@@ -4440,7 +4440,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512200025",
@@ -4499,7 +4499,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9401200000"
@@ -4509,7 +4509,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9401200000"
@@ -4581,7 +4581,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708211000"
@@ -4591,7 +4591,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708211000"
@@ -4663,7 +4663,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708951020",
@@ -4675,7 +4675,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708951020",
@@ -4750,7 +4750,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926300040",
@@ -4762,7 +4762,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926300040",
@@ -4837,7 +4837,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -4850,7 +4850,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -4933,7 +4933,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -4946,7 +4946,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -5018,7 +5018,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318158880"
@@ -5028,7 +5028,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318158880"
@@ -5100,7 +5100,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3506919040",
@@ -5112,7 +5112,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3506919040",
@@ -5187,7 +5187,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3910000010",
@@ -5208,7 +5208,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3910000010",
@@ -5271,7 +5271,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8525890000"
@@ -5281,7 +5281,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8525890000"
@@ -5332,7 +5332,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8526100090"
@@ -5342,7 +5342,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8526100090"
@@ -5393,7 +5393,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9031499000"
@@ -5403,7 +5403,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9031499000"
@@ -5455,7 +5455,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8471500000"
@@ -5465,7 +5465,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8471500000"
@@ -5537,7 +5537,7 @@
    "UK": {
     "rate": 14.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8528590020",
@@ -5549,7 +5549,7 @@
    "EU": {
     "rate": 14.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8528590020",
@@ -5622,7 +5622,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8524110000"
@@ -5632,7 +5632,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8524110000"
@@ -5683,7 +5683,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9029203150",
@@ -5694,7 +5694,7 @@
    "EU": {
     "rate": 2.6,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9029203150",
@@ -5746,7 +5746,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8517620000"
@@ -5756,7 +5756,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8517620000"
@@ -5808,7 +5808,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8527213000"
@@ -5818,7 +5818,7 @@
    "EU": {
     "rate": 10.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8527219800"
@@ -5875,7 +5875,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518220090"
@@ -5885,7 +5885,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518220090"
@@ -5958,7 +5958,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2841904000"
@@ -5968,7 +5968,7 @@
    "EU": {
     "rate": 5.05,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2841903010",
@@ -6050,7 +6050,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2842902000"
@@ -6060,7 +6060,7 @@
    "EU": {
     "rate": 2.65,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2842901010",
@@ -6124,7 +6124,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3801101000"
@@ -6134,7 +6134,7 @@
    "EU": {
     "rate": 3.6,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3801101000",
@@ -6189,7 +6189,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2504100000"
@@ -6199,7 +6199,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2504100000"
@@ -6272,7 +6272,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3824999630",
@@ -6293,7 +6293,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3824999630",
@@ -6376,7 +6376,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3920108940",
@@ -6387,7 +6387,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3920108940",
@@ -6460,7 +6460,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7410110050",
@@ -6471,7 +6471,7 @@
    "EU": {
     "rate": 5.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7410110050",
@@ -6542,7 +6542,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7607111996"
@@ -6552,7 +6552,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7607111910",
@@ -6629,7 +6629,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2825200010",
@@ -6640,7 +6640,7 @@
    "EU": {
     "rate": 5.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2825200010",
@@ -6712,7 +6712,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2836910020",
@@ -6723,7 +6723,7 @@
    "EU": {
     "rate": 5.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2836910020",
@@ -6795,7 +6795,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2833240000"
@@ -6805,7 +6805,7 @@
    "EU": {
     "rate": 5.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2833240000"
@@ -6881,7 +6881,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2833293000"
@@ -6891,7 +6891,7 @@
    "EU": {
     "rate": 5.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2833293000"
@@ -6964,7 +6964,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318141090",
@@ -6976,7 +6976,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318141090",
@@ -7030,7 +7030,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -7051,7 +7051,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -7112,7 +7112,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -7133,7 +7133,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -7213,7 +7213,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -7234,7 +7234,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -7299,7 +7299,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318163190",
@@ -7314,7 +7314,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318163190",
@@ -7373,7 +7373,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318163190",
@@ -7388,7 +7388,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318163190",
@@ -7466,7 +7466,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318210021",
@@ -7481,7 +7481,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318210021",
@@ -7541,7 +7541,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318220021",
@@ -7554,7 +7554,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318220021",
@@ -7610,7 +7610,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318230090"
@@ -7620,7 +7620,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318230090"
@@ -7693,7 +7693,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318240040",
@@ -7704,7 +7704,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318240040",
@@ -7778,7 +7778,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318290090"
@@ -7788,7 +7788,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318290090"
@@ -7862,7 +7862,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7326903000",
@@ -7883,7 +7883,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7326903000",
@@ -7972,7 +7972,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7320202090",
@@ -7985,7 +7985,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7320202090",
@@ -8066,7 +8066,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7320202090",
@@ -8079,7 +8079,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7320202090",
@@ -8135,7 +8135,7 @@
    "UK": {
     "rate": 50.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7210490020",
@@ -8148,7 +8148,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7210490020",
@@ -8205,7 +8205,7 @@
    "UK": {
     "rate": 50.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7225191090"
@@ -8219,7 +8219,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7225191010",
@@ -8273,7 +8273,7 @@
    "UK": {
     "rate": 50.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7225920020",
@@ -8286,7 +8286,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7225920020",
@@ -8360,7 +8360,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7407100000"
@@ -8370,7 +8370,7 @@
    "EU": {
     "rate": 4.8,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7407100000"
@@ -8432,7 +8432,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7419801000",
@@ -8445,7 +8445,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7419809098"
@@ -8522,7 +8522,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7604210000"
@@ -8532,7 +8532,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7604210000"
@@ -8605,7 +8605,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7604291000",
@@ -8616,7 +8616,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7604291000",
@@ -8695,7 +8695,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7606121100",
@@ -8716,7 +8716,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7606121100",
@@ -8799,7 +8799,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7609000030",
@@ -8813,7 +8813,7 @@
    "EU": {
     "rate": 5.9,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7609000030",
@@ -8894,7 +8894,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7616991091",
@@ -8911,7 +8911,7 @@
    "EU": {
     "rate": 6.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7616991091",
@@ -8974,7 +8974,7 @@
    "UK": {
     "rate": 0.78,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2710191110",
@@ -8999,7 +8999,7 @@
    "EU": {
     "rate": 1.13,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2710191110",
@@ -9087,7 +9087,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2811210000"
@@ -9097,7 +9097,7 @@
    "EU": {
     "rate": 5.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2811210000"
@@ -9170,7 +9170,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2903510010",
@@ -9182,7 +9182,7 @@
    "EU": {
     "rate": 5.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2903510010",
@@ -9254,7 +9254,7 @@
    "UK": {
     "rate": 3.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "3208201010",
@@ -9272,7 +9272,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3208201010",
@@ -9348,7 +9348,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3208901990"
@@ -9362,7 +9362,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3208901990"
@@ -9439,7 +9439,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3209100000"
@@ -9449,7 +9449,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3209100000"
@@ -9525,7 +9525,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3214101000",
@@ -9536,7 +9536,7 @@
    "EU": {
     "rate": 5.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3214101000",
@@ -9614,7 +9614,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3403990000"
@@ -9624,7 +9624,7 @@
    "EU": {
     "rate": 4.6,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3403990000"
@@ -9695,7 +9695,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3810100010",
@@ -9706,7 +9706,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3810100010",
@@ -9781,7 +9781,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3819000090"
@@ -9791,7 +9791,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3819000090"
@@ -9862,7 +9862,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3820000010",
@@ -9873,7 +9873,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3820000010",
@@ -9948,7 +9948,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "3907300005",
@@ -9969,7 +9969,7 @@
    "EU": {
     "rate": 4.33,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "3907300005",
@@ -10053,7 +10053,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3909509090"
@@ -10067,7 +10067,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3909509090"
@@ -10147,7 +10147,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3917320020",
@@ -10159,7 +10159,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3917320020",
@@ -10234,7 +10234,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3917400020",
@@ -10246,7 +10246,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3917400020",
@@ -10320,7 +10320,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3919101200",
@@ -10341,7 +10341,7 @@
    "EU": {
     "rate": 6.4,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "3919101200",
@@ -10425,7 +10425,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3919908099"
@@ -10439,7 +10439,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3919908099"
@@ -10519,7 +10519,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3920621999",
@@ -10534,7 +10534,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3920621999",
@@ -10612,7 +10612,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3920910052",
@@ -10627,7 +10627,7 @@
    "EU": {
     "rate": 6.1,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3920910052",
@@ -10708,7 +10708,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3921131000",
@@ -10719,7 +10719,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3921131000",
@@ -10801,7 +10801,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926909790"
@@ -10815,7 +10815,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926909790"
@@ -10890,7 +10890,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4008190000"
@@ -10900,7 +10900,7 @@
    "EU": {
     "rate": 2.9,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4008190000"
@@ -10971,7 +10971,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016910000"
@@ -10981,7 +10981,7 @@
    "EU": {
     "rate": 2.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016910000"
@@ -11061,7 +11061,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016930030",
@@ -11072,7 +11072,7 @@
    "EU": {
     "rate": 2.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016930030",
@@ -11153,7 +11153,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016930030",
@@ -11164,7 +11164,7 @@
    "EU": {
     "rate": 2.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016930030",
@@ -11246,7 +11246,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016930030",
@@ -11257,7 +11257,7 @@
    "EU": {
     "rate": 2.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016930030",
@@ -11338,7 +11338,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016995210",
@@ -11355,7 +11355,7 @@
    "EU": {
     "rate": 2.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016995210",
@@ -11443,7 +11443,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016995210",
@@ -11460,7 +11460,7 @@
    "EU": {
     "rate": 2.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4016995210",
@@ -11546,7 +11546,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4107121100",
@@ -11559,7 +11559,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4107121900"
@@ -11633,7 +11633,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5407611000",
@@ -11646,7 +11646,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5407611000",
@@ -11704,7 +11704,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5603131020",
@@ -11719,7 +11719,7 @@
    "EU": {
     "rate": 4.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5603131020",
@@ -11799,7 +11799,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5703291000",
@@ -11812,7 +11812,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5703291000",
@@ -11886,7 +11886,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5806321000",
@@ -11897,7 +11897,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5806321000",
@@ -11964,7 +11964,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5903201000",
@@ -11976,7 +11976,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5903201000",
@@ -12031,7 +12031,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6806900000"
@@ -12041,7 +12041,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6806900000"
@@ -12096,7 +12096,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6807100000"
@@ -12106,7 +12106,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6807100000"
@@ -12168,7 +12168,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6813810090"
@@ -12178,7 +12178,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6813810090"
@@ -12250,7 +12250,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6814100010",
@@ -12262,7 +12262,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6814100010",
@@ -12339,7 +12339,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7009100030",
@@ -12352,7 +12352,7 @@
    "EU": {
     "rate": 4.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7009100030",
@@ -12426,7 +12426,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8301200000"
@@ -12436,7 +12436,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8301200000"
@@ -12511,7 +12511,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302100020",
@@ -12522,7 +12522,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302100020",
@@ -12600,7 +12600,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302300020",
@@ -12611,7 +12611,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302300020",
@@ -12689,7 +12689,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302300020",
@@ -12700,7 +12700,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302300020",
@@ -12775,7 +12775,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414592590",
@@ -12791,7 +12791,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414592590",
@@ -12851,7 +12851,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414900015",
@@ -12868,7 +12868,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414900015",
@@ -12950,7 +12950,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8415900015",
@@ -12964,7 +12964,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8415900015",
@@ -13022,7 +13022,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8418610091",
@@ -13033,7 +13033,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8418610091",
@@ -13088,7 +13088,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421292000",
@@ -13099,7 +13099,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421298090"
@@ -13178,7 +13178,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481309130",
@@ -13192,7 +13192,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481309130",
@@ -13273,7 +13273,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481801190",
@@ -13294,7 +13294,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481801190",
@@ -13382,7 +13382,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481801190",
@@ -13403,7 +13403,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8481801190",
@@ -13486,7 +13486,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482400000"
@@ -13496,7 +13496,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482400000"
@@ -13568,7 +13568,7 @@
    "UK": {
     "rate": 8.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482500020",
@@ -13579,7 +13579,7 @@
    "EU": {
     "rate": 8.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8482500020",
@@ -13633,7 +13633,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8483102190",
@@ -13650,7 +13650,7 @@
    "EU": {
     "rate": 4.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8483102190",
@@ -13731,7 +13731,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8483902090",
@@ -13746,7 +13746,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8483902090",
@@ -13828,7 +13828,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8484100090"
@@ -13838,7 +13838,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8484100090"
@@ -13913,7 +13913,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8487904090",
@@ -13927,7 +13927,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8487904090",
@@ -14005,7 +14005,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501101020",
@@ -14026,7 +14026,7 @@
    "EU": {
     "rate": 3.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8501101020",
@@ -14115,7 +14115,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501101020",
@@ -14136,7 +14136,7 @@
    "EU": {
     "rate": 3.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8501101020",
@@ -14226,7 +14226,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501310045",
@@ -14247,7 +14247,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501310045",
@@ -14333,7 +14333,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501320040",
@@ -14345,7 +14345,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501320040",
@@ -14423,7 +14423,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501522050",
@@ -14439,7 +14439,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8501522050",
@@ -14516,7 +14516,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8503001090",
@@ -14537,7 +14537,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8503001090",
@@ -14623,7 +14623,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504312190",
@@ -14638,7 +14638,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504312190",
@@ -14718,7 +14718,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504320090"
@@ -14728,7 +14728,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504320090"
@@ -14781,7 +14781,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504500000"
@@ -14791,7 +14791,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504500000"
@@ -14841,7 +14841,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504901100",
@@ -14855,7 +14855,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504901100",
@@ -14909,7 +14909,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504901100",
@@ -14923,7 +14923,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504901100",
@@ -14977,7 +14977,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504901100",
@@ -14991,7 +14991,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8504901100",
@@ -15066,7 +15066,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8505191090",
@@ -15081,7 +15081,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8505191090",
@@ -15156,7 +15156,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8505902100",
@@ -15170,7 +15170,7 @@
    "EU": {
     "rate": 1.93,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8505902100",
@@ -15252,7 +15252,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8506501000",
@@ -15266,7 +15266,7 @@
    "EU": {
     "rate": 4.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8506501000",
@@ -15323,7 +15323,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518100090"
@@ -15333,7 +15333,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518100090"
@@ -15386,7 +15386,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518290090"
@@ -15396,7 +15396,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518290090"
@@ -15452,7 +15452,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518400090"
@@ -15462,7 +15462,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518400090"
@@ -15517,7 +15517,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8523511000",
@@ -15528,7 +15528,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8523511000",
@@ -15580,7 +15580,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8523520000"
@@ -15590,7 +15590,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8523520000"
@@ -15667,7 +15667,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8524910000"
@@ -15677,7 +15677,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8524910000"
@@ -15736,7 +15736,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8524920000"
@@ -15746,7 +15746,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8524920000"
@@ -15800,7 +15800,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8526912000",
@@ -15811,7 +15811,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8526912000",
@@ -15868,7 +15868,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8526920090"
@@ -15878,7 +15878,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8526920090"
@@ -15930,7 +15930,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8529101100",
@@ -15945,7 +15945,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8529101100",
@@ -16003,7 +16003,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8531202090",
@@ -16015,7 +16015,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8531202090",
@@ -16096,7 +16096,7 @@
    "UK": {
     "rate": 1.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8531804090",
@@ -16111,7 +16111,7 @@
    "EU": {
     "rate": 1.1,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8531804090",
@@ -16168,7 +16168,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532210000"
@@ -16178,7 +16178,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532210000"
@@ -16230,7 +16230,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532220000"
@@ -16240,7 +16240,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532220000"
@@ -16292,7 +16292,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532220000"
@@ -16302,7 +16302,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532220000"
@@ -16355,7 +16355,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532230000"
@@ -16365,7 +16365,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532230000"
@@ -16417,7 +16417,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532240000"
@@ -16427,7 +16427,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532240000"
@@ -16482,7 +16482,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532250000"
@@ -16492,7 +16492,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532250000"
@@ -16545,7 +16545,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532290000"
@@ -16555,7 +16555,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8532290000"
@@ -16608,7 +16608,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533100000"
@@ -16618,7 +16618,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533100000"
@@ -16670,7 +16670,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533210000"
@@ -16680,7 +16680,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533210000"
@@ -16733,7 +16733,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533290000"
@@ -16743,7 +16743,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533290000"
@@ -16796,7 +16796,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533401000",
@@ -16807,7 +16807,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533401000",
@@ -16861,7 +16861,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533401000",
@@ -16872,7 +16872,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8533401000",
@@ -16925,7 +16925,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8534001100",
@@ -16937,7 +16937,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8534001100",
@@ -16991,7 +16991,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8534001100",
@@ -17003,7 +17003,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8534001100",
@@ -17057,7 +17057,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8534001100",
@@ -17069,7 +17069,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8534001100",
@@ -17146,7 +17146,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536201090",
@@ -17157,7 +17157,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536201090",
@@ -17232,7 +17232,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536411020",
@@ -17246,7 +17246,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536411020",
@@ -17324,7 +17324,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536411020",
@@ -17338,7 +17338,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536411020",
@@ -17414,7 +17414,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536490040",
@@ -17426,7 +17426,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536490040",
@@ -17482,7 +17482,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536500300",
@@ -17498,7 +17498,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536500300",
@@ -17559,7 +17559,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536900100",
@@ -17572,7 +17572,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536909500"
@@ -17631,7 +17631,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536900100",
@@ -17644,7 +17644,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536909500"
@@ -17707,7 +17707,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8539510000"
@@ -17717,7 +17717,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8539510000"
@@ -17786,7 +17786,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8539520000"
@@ -17796,7 +17796,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8539520000"
@@ -17848,7 +17848,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541100000"
@@ -17858,7 +17858,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541100000"
@@ -17910,7 +17910,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541100000"
@@ -17920,7 +17920,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541100000"
@@ -17973,7 +17973,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541210000"
@@ -17983,7 +17983,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541210000"
@@ -18036,7 +18036,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541300000"
@@ -18046,7 +18046,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541300000"
@@ -18101,7 +18101,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541410000"
@@ -18111,7 +18111,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541410000"
@@ -18164,7 +18164,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541490000"
@@ -18174,7 +18174,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541490000"
@@ -18227,7 +18227,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541490000"
@@ -18237,7 +18237,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541490000"
@@ -18290,7 +18290,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541490000"
@@ -18300,7 +18300,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541490000"
@@ -18352,7 +18352,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541600000"
@@ -18362,7 +18362,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541600000"
@@ -18413,7 +18413,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542311100",
@@ -18425,7 +18425,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542311100",
@@ -18478,7 +18478,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -18497,7 +18497,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -18557,7 +18557,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -18576,7 +18576,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -18636,7 +18636,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542331000",
@@ -18647,7 +18647,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542331000",
@@ -18699,7 +18699,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542391100",
@@ -18711,7 +18711,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542391100",
@@ -18764,7 +18764,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542391100",
@@ -18776,7 +18776,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542391100",
@@ -18829,7 +18829,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542391100",
@@ -18841,7 +18841,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542391100",
@@ -18918,7 +18918,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544200030",
@@ -18929,7 +18929,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544200030",
@@ -19007,7 +19007,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544499390",
@@ -19022,7 +19022,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544499390",
@@ -19080,7 +19080,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8545200000"
@@ -19090,7 +19090,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8545200000"
@@ -19143,7 +19143,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8547200000"
@@ -19153,7 +19153,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8547200000"
@@ -19230,7 +19230,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512301000",
@@ -19242,7 +19242,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512309090"
@@ -19323,7 +19323,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512301000",
@@ -19335,7 +19335,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512309090"
@@ -19411,7 +19411,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512400010",
@@ -19422,7 +19422,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512400010",
@@ -19495,7 +19495,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512901000",
@@ -19506,7 +19506,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512909000"
@@ -19563,7 +19563,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512901000",
@@ -19574,7 +19574,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8512909000"
@@ -19655,7 +19655,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9002110018",
@@ -19671,7 +19671,7 @@
    "EU": {
     "rate": 6.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9002110018",
@@ -19731,7 +19731,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9025190090"
@@ -19741,7 +19741,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9025190090"
@@ -19795,7 +19795,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9026202000",
@@ -19807,7 +19807,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9026202000",
@@ -19864,7 +19864,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9030332090",
@@ -19875,7 +19875,7 @@
    "EU": {
     "rate": 1.05,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "9030332090",
@@ -19934,7 +19934,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9031802000",
@@ -19945,7 +19945,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9031802000",
@@ -20020,7 +20020,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9032890030",
@@ -20033,7 +20033,7 @@
    "EU": {
     "rate": 2.8,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9032890030",
@@ -20100,7 +20100,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9401991090",
@@ -20115,7 +20115,7 @@
    "EU": {
     "rate": 2.37,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "9401991090",
@@ -20188,7 +20188,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9401991090",
@@ -20203,7 +20203,7 @@
    "EU": {
     "rate": 2.37,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "9401991090",
@@ -20276,7 +20276,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9401991090",
@@ -20291,7 +20291,7 @@
    "EU": {
     "rate": 2.37,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "9401991090",
@@ -20373,7 +20373,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -20390,7 +20390,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -20475,7 +20475,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -20495,7 +20495,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -20583,7 +20583,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -20603,7 +20603,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -20692,7 +20692,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708402020",
@@ -20717,7 +20717,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708402020",
@@ -20809,7 +20809,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708502015",
@@ -20834,7 +20834,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708502015",
@@ -20926,7 +20926,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708802010",
@@ -20947,7 +20947,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708802010",
@@ -21029,7 +21029,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708942000",
@@ -21054,7 +21054,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708942000",
@@ -21144,7 +21144,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708951020",
@@ -21165,7 +21165,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708951020",
@@ -21258,7 +21258,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -21283,7 +21283,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -21378,7 +21378,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -21403,7 +21403,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -21489,7 +21489,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007191000",
@@ -21506,7 +21506,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7007191000",
@@ -21566,7 +21566,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8516802020",
@@ -21579,7 +21579,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8516802020",
@@ -21637,7 +21637,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7607209900"
@@ -21651,7 +21651,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7607209900"
@@ -21738,7 +21738,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926909790"
@@ -21752,7 +21752,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926909790"
@@ -21829,7 +21829,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7506100000"
@@ -21839,7 +21839,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7506100000"
@@ -21909,7 +21909,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7409110000"
@@ -21919,7 +21919,7 @@
    "EU": {
     "rate": 4.8,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7409110000"
@@ -21977,7 +21977,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2803000000"
@@ -21987,7 +21987,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2803000000"
@@ -22063,7 +22063,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3904698099"
@@ -22077,7 +22077,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3904698099"
@@ -22153,7 +22153,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3912310000"
@@ -22163,7 +22163,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3912310000"
@@ -22220,7 +22220,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4002191000",
@@ -22233,7 +22233,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4002191000",
@@ -22307,7 +22307,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2933790090"
@@ -22321,7 +22321,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2933790090"
@@ -22402,7 +22402,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2826901000",
@@ -22414,7 +22414,7 @@
    "EU": {
     "rate": 5.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2826908090"
@@ -22496,7 +22496,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2920901090",
@@ -22511,7 +22511,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2920901090",
@@ -22569,7 +22569,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2818200010",
@@ -22580,7 +22580,7 @@
    "EU": {
     "rate": 4.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2818200010",
@@ -22650,7 +22650,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2822000000"
@@ -22660,7 +22660,7 @@
    "EU": {
     "rate": 4.6,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2822000000"
@@ -22739,7 +22739,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2833292000",
@@ -22754,7 +22754,7 @@
    "EU": {
     "rate": 5.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2833298080"
@@ -22813,7 +22813,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4821101000",
@@ -22824,7 +22824,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4821101000",
@@ -22878,7 +22878,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9027101000",
@@ -22889,7 +22889,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9027101000",
@@ -22965,7 +22965,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9030332090",
@@ -22976,7 +22976,7 @@
    "EU": {
     "rate": 1.05,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "9030332090",
@@ -23053,7 +23053,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6806100000"
@@ -23063,7 +23063,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6806100000"
@@ -23116,7 +23116,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8516802020",
@@ -23129,7 +23129,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8516802020",
@@ -23207,7 +23207,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507102090",
@@ -23218,7 +23218,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8507102090",
@@ -23271,7 +23271,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6815130000"
@@ -23281,7 +23281,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6815130000"
@@ -23350,7 +23350,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -23371,7 +23371,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7318152000",
@@ -23464,7 +23464,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -23489,7 +23489,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708991055",
@@ -23557,7 +23557,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541900000"
@@ -23567,7 +23567,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8541900000"
@@ -23640,7 +23640,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7605190010",
@@ -23651,7 +23651,7 @@
    "EU": {
     "rate": 7.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7605190010",
@@ -23731,7 +23731,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708912020",
@@ -23755,7 +23755,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708912020",
@@ -23822,7 +23822,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9026102100",
@@ -23835,7 +23835,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9026102100",
@@ -23913,7 +23913,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9025802000",
@@ -23926,7 +23926,7 @@
    "EU": {
     "rate": 2.65,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "9025802000",
@@ -23987,7 +23987,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421391500",
@@ -24000,7 +24000,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421392590",
@@ -24080,7 +24080,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414900015",
@@ -24097,7 +24097,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414900015",
@@ -24184,7 +24184,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708101010",
@@ -24201,7 +24201,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708101010",
@@ -24287,7 +24287,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -24304,7 +24304,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708291011",
@@ -24364,7 +24364,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302500000"
@@ -24374,7 +24374,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8302500000"
@@ -24443,7 +24443,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5602101100",
@@ -24458,7 +24458,7 @@
    "EU": {
     "rate": 6.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "5602101100",
@@ -24520,7 +24520,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414801190",
@@ -24541,7 +24541,7 @@
    "EU": {
     "rate": 2.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414801190",
@@ -24631,7 +24631,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708802010",
@@ -24652,7 +24652,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708802010",
@@ -24741,7 +24741,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -24761,7 +24761,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708301040",
@@ -24821,7 +24821,7 @@
    "UK": {
     "rate": 50.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7306301200",
@@ -24841,7 +24841,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7306301200",
@@ -24929,7 +24929,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701015",
@@ -24954,7 +24954,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701015",
@@ -25047,7 +25047,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701015",
@@ -25072,7 +25072,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708701015",
@@ -25163,7 +25163,7 @@
    "UK": {
     "rate": 4.25,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "4011201000",
@@ -25178,7 +25178,7 @@
    "EU": {
     "rate": 4.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4011201000",
@@ -25249,7 +25249,7 @@
    "UK": {
     "rate": 3.33,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8407341010",
@@ -25269,7 +25269,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "8407341010",
@@ -25356,7 +25356,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8409910028",
@@ -25377,7 +25377,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8409910028",
@@ -25465,7 +25465,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8409910028",
@@ -25486,7 +25486,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8409910028",
@@ -25572,7 +25572,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511100090"
@@ -25582,7 +25582,7 @@
    "EU": {
     "rate": 3.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511100090"
@@ -25658,7 +25658,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511300030",
@@ -25670,7 +25670,7 @@
    "EU": {
     "rate": 3.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511300030",
@@ -25748,7 +25748,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511400090"
@@ -25758,7 +25758,7 @@
    "EU": {
     "rate": 3.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511400090"
@@ -25834,7 +25834,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511500090"
@@ -25844,7 +25844,7 @@
    "EU": {
     "rate": 3.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8511500090"
@@ -25918,7 +25918,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8413302030",
@@ -25933,7 +25933,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8413302030",
@@ -26012,7 +26012,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414592590",
@@ -26028,7 +26028,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8414592590",
@@ -26105,7 +26105,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4010360000"
@@ -26115,7 +26115,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4010360000"
@@ -26187,7 +26187,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4010320000"
@@ -26197,7 +26197,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4010320000"
@@ -26269,7 +26269,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421230090"
@@ -26279,7 +26279,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421230090"
@@ -26355,7 +26355,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421310090"
@@ -26365,7 +26365,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421310090"
@@ -26421,7 +26421,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421320090"
@@ -26431,7 +26431,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8421320090"
@@ -26508,7 +26508,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708922000",
@@ -26525,7 +26525,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live-enduse",
     "codes": [
      "8708922000",
@@ -26609,7 +26609,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4009310010",
@@ -26620,7 +26620,7 @@
    "EU": {
     "rate": 3.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4009310010",
@@ -26695,7 +26695,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9013804000",
@@ -26706,7 +26706,7 @@
    "EU": {
     "rate": 4.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "9013808000"
@@ -26761,7 +26761,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8517620000"
@@ -26771,7 +26771,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8517620000"
@@ -26823,7 +26823,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8527290000"
@@ -26833,7 +26833,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8527290000"
@@ -26884,7 +26884,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542311100",
@@ -26896,7 +26896,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542311100",
@@ -26951,7 +26951,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518210000"
@@ -26961,7 +26961,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8518210000"
@@ -27032,7 +27032,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7413000020",
@@ -27043,7 +27043,7 @@
    "EU": {
     "rate": 5.2,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7413000020",
@@ -27099,7 +27099,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536900100",
@@ -27112,7 +27112,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536909500"
@@ -27191,7 +27191,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3902100020",
@@ -27202,7 +27202,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3902100020",
@@ -27271,7 +27271,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3903300000"
@@ -27281,7 +27281,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3903300000"
@@ -27355,7 +27355,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3907400025",
@@ -27368,7 +27368,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3907400025",
@@ -27445,7 +27445,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3908100010",
@@ -27456,7 +27456,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3908100010",
@@ -27528,7 +27528,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3907100000"
@@ -27538,7 +27538,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3907100000"
@@ -27615,7 +27615,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3907998090"
@@ -27629,7 +27629,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3907998090"
@@ -27707,7 +27707,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3911901110",
@@ -27718,17 +27718,17 @@
      "3911901930",
      "3911901935",
      "3911901940",
+     "3911901945",
      "3911901980",
      "3911901990",
-     "3911909200",
-     "3911909923"
+     "3911909200"
     ],
-    "national_lines": 26
+    "national_lines": 28
    },
    "EU": {
     "rate": 1.17,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "3911901110",
@@ -27813,7 +27813,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3904220090"
@@ -27823,7 +27823,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3904220090"
@@ -27895,7 +27895,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3902300020",
@@ -27909,7 +27909,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3902300020",
@@ -27983,7 +27983,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3906100000"
@@ -27993,7 +27993,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3906100000"
@@ -28061,7 +28061,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3901209000"
@@ -28075,7 +28075,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3901209000"
@@ -28156,7 +28156,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3904610020",
@@ -28167,7 +28167,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3904610020",
@@ -28220,7 +28220,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4002700000"
@@ -28230,7 +28230,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4002700000"
@@ -28287,7 +28287,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4002590000"
@@ -28297,7 +28297,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "4002590000"
@@ -28368,7 +28368,7 @@
    "UK": {
     "rate": 7.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7019110000"
@@ -28378,7 +28378,7 @@
    "EU": {
     "rate": 7.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7019110000"
@@ -28431,7 +28431,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6815110000"
@@ -28441,7 +28441,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "6815110000"
@@ -28496,7 +28496,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7601203000",
@@ -28508,7 +28508,7 @@
    "EU": {
     "rate": 6.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7601203000",
@@ -28585,7 +28585,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7403110000"
@@ -28595,7 +28595,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7403110000"
@@ -28665,7 +28665,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7408110000"
@@ -28675,7 +28675,7 @@
    "EU": {
     "rate": 4.8,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7408110000"
@@ -28746,7 +28746,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8104900000"
@@ -28756,7 +28756,7 @@
    "EU": {
     "rate": 4.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8104900000"
@@ -28829,7 +28829,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7907000010",
@@ -28840,7 +28840,7 @@
    "EU": {
     "rate": 5.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7907000010",
@@ -28891,7 +28891,7 @@
    "UK": {
     "rate": 33.33,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "7228302000",
@@ -28912,7 +28912,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7228302000",
@@ -28971,7 +28971,7 @@
    "UK": {
     "rate": 50.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7217101000",
@@ -28986,7 +28986,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7217101000",
@@ -29043,7 +29043,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7219341010",
@@ -29058,7 +29058,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7219341010",
@@ -29136,7 +29136,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3801900010",
@@ -29148,7 +29148,7 @@
    "EU": {
     "rate": 3.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3801900010",
@@ -29205,7 +29205,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2712901100",
@@ -29223,7 +29223,7 @@
    "EU": {
     "rate": 1.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2712901100",
@@ -29286,7 +29286,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542311100",
@@ -29298,7 +29298,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542311100",
@@ -29351,7 +29351,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -29370,7 +29370,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -29430,7 +29430,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -29449,7 +29449,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8542321100",
@@ -29512,7 +29512,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536500300",
@@ -29528,7 +29528,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536500300",
@@ -29590,7 +29590,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699099"
@@ -29604,7 +29604,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699099"
@@ -29664,7 +29664,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699099"
@@ -29678,7 +29678,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699099"
@@ -29738,7 +29738,7 @@
    "UK": {
     "rate": 2.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699099"
@@ -29752,7 +29752,7 @@
    "EU": {
     "rate": 2.3,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8536699099"
@@ -29808,7 +29808,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544700010",
@@ -29820,7 +29820,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8544700010",
@@ -29875,7 +29875,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8529901500",
@@ -29888,7 +29888,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8529909600"
@@ -29945,7 +29945,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8529901500",
@@ -29958,7 +29958,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8529909600"
@@ -30035,7 +30035,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8301600030",
@@ -30046,7 +30046,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8301600030",
@@ -30123,7 +30123,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8301700000"
@@ -30133,7 +30133,7 @@
    "EU": {
     "rate": 2.7,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8301700000"
@@ -30184,7 +30184,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7312102000",
@@ -30205,7 +30205,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7312102000",
@@ -30289,7 +30289,7 @@
    "UK": {
     "rate": 6.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926300040",
@@ -30301,7 +30301,7 @@
    "EU": {
     "rate": 6.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3926300040",
@@ -30349,7 +30349,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7502100000"
@@ -30359,7 +30359,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "7502100000"
@@ -30415,7 +30415,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8105200000"
@@ -30425,7 +30425,7 @@
    "EU": {
     "rate": 0.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8105200000"
@@ -30499,7 +30499,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8111001100",
@@ -30511,7 +30511,7 @@
    "EU": {
     "rate": 5.0,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "8111009000"
@@ -30568,7 +30568,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2846903000",
@@ -30589,7 +30589,7 @@
    "EU": {
     "rate": 2.6,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2846903000",
@@ -30674,7 +30674,7 @@
    "UK": {
     "rate": 3.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2805301010",
@@ -30699,7 +30699,7 @@
    "EU": {
     "rate": 4.1,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2805301010",
@@ -30786,7 +30786,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2846903000",
@@ -30807,7 +30807,7 @@
    "EU": {
     "rate": 2.6,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "derived-live-avg",
     "codes": [
      "2846903000",
@@ -30892,7 +30892,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2805191000",
@@ -30904,7 +30904,7 @@
    "EU": {
     "rate": 4.1,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2805199090"
@@ -30979,7 +30979,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2804690010",
@@ -30991,7 +30991,7 @@
    "EU": {
     "rate": 5.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2804690010",
@@ -31049,7 +31049,7 @@
    "UK": {
     "rate": 0.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3801101000",
@@ -31061,7 +31061,7 @@
    "EU": {
     "rate": 3.6,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "3801101000",
@@ -31133,7 +31133,7 @@
    "UK": {
     "rate": 4.0,
     "source": "SRC-UKGT",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2835291000",
@@ -31145,7 +31145,7 @@
    "EU": {
     "rate": 5.5,
     "source": "SRC-EU-XI",
-    "retrieved": "2026-12-22",
+    "retrieved": "2026-12-26",
     "basis": "official-live",
     "codes": [
      "2835299000"
@@ -31185,14 +31185,14 @@
    "notes": "Read 2026-12-22 from the official API: 374 lines."
   },
   "SRC-UKGT": {
-   "retrieved": "2026-12-22",
+   "retrieved": "2026-12-26",
    "verification": "official",
-   "notes": "Read 2026-12-22 from the official API: 375 lines, 8 of them an average because the national lines differ."
+   "notes": "Read 2026-12-26 from the official API: 375 lines, 8 of them an average because the national lines differ."
   },
   "SRC-EU-XI": {
-   "retrieved": "2026-12-22",
+   "retrieved": "2026-12-26",
    "verification": "official",
-   "notes": "Read 2026-12-22 from the official API: 375 lines, 23 of them an average because the national lines differ."
+   "notes": "Read 2026-12-26 from the official API: 375 lines, 23 of them an average because the national lines differ."
   },
   "SRC-FR-API": {
    "id": "SRC-FR-API",
@@ -31201,11 +31201,29 @@
    "title": "Federal Register API v1 – scan for tariff notices (Section 232/301, AD/CVD, HTS changes)",
    "url": "https://www.federalregister.gov/developers/documentation/api/v1",
    "published": "current",
-   "retrieved": "2026-12-22",
+   "retrieved": "2026-12-26",
    "verification": "official",
-   "notes": "Scan since 2026-12-21: 0 documents, 0 cite catalog HS lines."
+   "notes": "Scan since 2026-12-22: 1 documents, 0 cite catalog HS lines."
   }
  },
- "federal_register": [],
+ "federal_register": [
+  {
+   "document_number": "2026-26351",
+   "title": "Certain Aluminum Foil From the Republic of Türkiye: Preliminary Results of Countervailing Duty Administrative Review; 2024",
+   "type": "Notice",
+   "publication_date": "2026-12-28",
+   "effective_on": null,
+   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26351/certain-aluminum-foil-from-the-republic-of-trkiye-preliminary-results-of-countervailing-duty",
+   "agencies": [
+    "commerce-department",
+    "international-trade-administration"
+   ],
+   "citation": "91 FR 86153",
+   "hts_codes": [],
+   "query": "remedies",
+   "full_text_read": true,
+   "catalog_hits": []
+  }
+ ],
  "errors": []
 }

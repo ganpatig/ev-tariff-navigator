@@ -15,12 +15,13 @@ The code is under the [MIT licence](LICENSE). The tariff data comes from officia
 | Türkiye | Derived from the EU rate | As the EU rate |
 | Saudi Arabia, South Korea | One standard rate for each country, entered by hand as an estimate | None |
 | Plants and companies | Company pages and press, cited per plant | Facts with links to the source; the texts themselves are not copied |
+| What a company calls a part | Company pages, service manuals and filings, parts shops and press, [cited per name](docs/PART_NAMES.md) | Facts with links to the source; the texts themselves are not copied |
 | Components, teardowns, parts list, lead times, search words | Written for this project | MIT |
 | 3D view | [three.js](https://threejs.org/) r149, in `app/vendor/` | MIT, © 2010–2023 three.js authors |
 
 No government or authority named here endorses this project. The rates have been processed (matched to EV parts, averaged where national lines differ, rounded), so this is not an official version of any tariff. The links to every source are in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) and in the app under **Data & sources**.
 
-Company names only identify public plant locations. They belong to their owners.
+Company names only identify public plant locations and the names companies use for parts. They belong to their owners.
 
 ## Not included: UNCTAD TRAINS
 

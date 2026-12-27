@@ -4,6 +4,7 @@ import pytest
 
 from evtariff.sources import federal_register, national, uk_eu_tariff, usitc_hts
 from evtariff.sources.http import FetchError
+from evtariff.util import CURATED, read_json
 
 
 def test_usitc_parse_walks_up_to_rate_line(fixtures):
@@ -28,6 +29,36 @@ def test_federal_register_parse_and_hts_extraction(fixtures):
     assert [d["document_number"] for d in docs] == ["TEST-0001", "TEST-0002"]
     assert docs[0]["hts_codes"] == ["8507.60.00", "8504.40.95"]
     assert federal_register.extract_hts("see 9903.94.06 and 8708.99.81 and 8507.60.0010") == ["9903.94.06", "8708.99.81", "8507.60.0010"]
+
+
+def test_notices_are_sorted_out_and_their_tariff_codes_read_from_the_archive(monkeypatch):
+    def doc(n, title, date="2027-01-04"):
+        return {"document_number": n, "title": title, "publication_date": date, "hts_codes": []}
+    found = {"duties": [doc("1", "Implementing Duties on Wiring"), doc("2", "Foreign-Trade Zone (FTZ) 9; Notification")],
+             "remedies": [doc("1", "Implementing Duties on Wiring"), doc("3", "Frozen Warmwater Shrimp From India"),
+                          doc("4", "Certain Brake Drums From Türkiye", "2027-01-05"), doc("5", "Steel Wheels From China", "2027-01-06")]}
+    ask = read_json(CURATED / "notices.json")
+    by_term = {q["term"]: found[q["id"]] for q in ask["queries"]}
+    asked, wanted = [], {"1": "8544.30.00 and 9903.94.05", "4": "8708.30.5020"}
+
+    def get(url, source, **kw):
+        asked.append(url)
+        number = url.rsplit("/", 1)[1][:-4]
+        if number not in wanted:
+            raise FetchError("HTTP 404")
+        return type("R", (), {"body": f"<pre>\xa7 subheading {wanted[number]}</pre>".encode("latin-1")})
+    monkeypatch.setattr(federal_register, "search", lambda since, term=None, agencies=(): [dict(d) for d in by_term[term]])
+    monkeypatch.setattr(federal_register, "get", get)
+    docs, errs = federal_register.refresh("2027-01-01")
+    assert [(d["document_number"], d["query"], d["hts_codes"], d["full_text_read"]) for d in docs] == [
+        ("5", "remedies", [], False), ("4", "remedies", ["8708.30.5020"], True), ("1", "duties", ["8544.30.00", "9903.94.05"], True)]
+    assert "https://www.govinfo.gov/content/pkg/FR-2027-01-05/html/4.htm" in asked
+    assert len(errs) == 1 and "1 of 3" in errs[0]  # the archive has a notice a day later
+
+    # What an earlier run read is not fetched again; what it could not read is tried again.
+    asked.clear()
+    again, _ = federal_register.refresh("2027-01-01", read={d["document_number"]: d for d in docs})
+    assert [u.rsplit("/", 1)[1] for u in asked] == ["5.htm"] and again[1]["hts_codes"] == ["8708.30.5020"]
 
 
 # ---------------------------------------------------------------- UK and EU tariffs, one heading at a time

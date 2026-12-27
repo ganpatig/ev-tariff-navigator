@@ -5,6 +5,7 @@ Writes:
   docs/DATA_SOURCES.md   every official/secondary source with agency, date, URL and verification level
   docs/DATA_CATALOG.md   HS lines and rates by jurisdiction, duty measures, agreements, vehicle duties, timeline
   docs/EV_ROADMAP.md     the sourcing roadmap for the six EV systems (phases, exposure, levers, actions, KPIs, gates)
+  docs/PART_NAMES.md     what carmakers and suppliers call the parts, with the page each name was read on
 
 Usage: python3 scripts/gen_docs.py [--check]   (--check exits 1 if a generated file is stale)
 """
@@ -190,7 +191,7 @@ def data_catalog(s: dict) -> str:
 
 def roadmap(s: dict) -> str:
     meta, rm = s["meta"], s["roadmap"]
-    out = header(meta, "EV sourcing roadmap", "The same content drives the app's EV roadmap screen.")
+    out = header(meta, "EV sourcing roadmap", "The same content is in the app under Rules & updates, Dates & roadmap.")
     systems = {x["id"]: x for x in rm["systems"]}
     out += ["Six EV systems in three phases, ordered by tariff exposure and value. Each system lists where its tariff exposure comes from, the sourcing "
             "levers a supply manager can pull, dated actions, KPIs to track and decision gates. Use it with the app: the roadmap screen shows the "
@@ -237,12 +238,50 @@ def roadmap(s: dict) -> str:
     return "\n".join(out)
 
 
+def part_names(s: dict) -> str:
+    meta, names, makers = s["meta"], s.get("part_names") or {}, {c["id"]: c["name"] for c in (s.get("automakers") or {}).get("companies", [])}
+    parts = {p["id"]: p for p in s["library"] + s["components"]}
+    also = (s.get("search_terms") or {}).get("also_called") or {}
+    out = header(meta, "Part names", "The search, Add a part and the import of a parts list find a part under every one of these names.")
+
+    count = defaultdict(lambda: [0, 0])
+    for pid, p in parts.items():
+        n = names.get(pid) or {"names": [], "brands": [], "by": []}
+        count[p["system"]][0] += 1
+        count[p["system"]][1] += 1 + len(p.get("aka") or []) + len(also.get(pid) or []) + sum(len(n[k]) for k in ("names", "brands", "by"))
+    out += ["## How many", "", "| System | Parts | Names |", "|---|---:|---:|"]
+    out += [f"| {SYSTEM_LABELS.get(k, k)} | {count[k][0]:,} | {count[k][1]:,} |" for k in SYSTEM_LABELS if k in count]
+    out += [f"| **Together** | **{sum(v[0] for v in count.values()):,}** | **{sum(v[1] for v in count.values()):,}** |", "",
+            "The names in general use are in `data/curated/part_names.csv`, `components.csv` (column aka) and `search_terms.json` (also_called). "
+            "The names below belong to one company.", ""]
+
+    by = defaultdict(list)
+    for pid, n in names.items():
+        for b in n["by"]:
+            by[makers.get(b["who"], b["who"])].append((b["name"], b["url"], parts[pid]))
+    out += ["## What companies call them", "", f"{sum(len(v) for v in by.values())} names from {len(by)} companies. Each links to the page it was read on: "
+            "mostly the company's own site, its service manual or its filings with the US vehicle-safety agency NHTSA; else a parts shop, a teardown or trade press. "
+            "A name can belong to several parts.", ""]
+    for who in sorted(by, key=str.lower):
+        out += [f"### {who}", "", "| Name | Part | US tariff code |", "|---|---|---|"]
+        for name, url, p in sorted(by[who], key=lambda x: (x[0].lower(), x[2]["name"])):
+            out.append(f"| [{cell(name)}]({url.replace('(', '%28').replace(')', '%29')}) | {cell(p['name'])} | {p['hs_code']} |")
+        out.append("")
+    missing = sorted(n for n in makers.values() if n not in by)
+    if missing:
+        out += ["Carmakers in this tool without a name of their own here yet: " + ", ".join(missing) + ".", ""]
+    out += ["## Add a name", "",
+            "Add a line to `data/curated/part_names.csv`: the part's id (first column of `components.csv` or `parts_library.csv`) and the name. For a name that one company uses, "
+            "also give the company (its id in `automakers.json`, or a supplier's name) and the page where it says so. `kind` is `brand` for a brand name in general use, else empty.", ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     s = load_snapshot()
-    files = {"DATA_SOURCES.md": data_sources(s), "DATA_CATALOG.md": data_catalog(s), "EV_ROADMAP.md": roadmap(s)}
+    files = {"DATA_SOURCES.md": data_sources(s), "DATA_CATALOG.md": data_catalog(s), "EV_ROADMAP.md": roadmap(s), "PART_NAMES.md": part_names(s)}
     stale = []
     DOCS.mkdir(exist_ok=True)
     for name, text in files.items():

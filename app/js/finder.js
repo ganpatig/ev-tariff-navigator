@@ -13,11 +13,16 @@
  *   fd.lineFor(item, plant)        -> a parts-list line for the item
  *   fd.granular(state)             -> the most granular parts list
  *
- * Search vocabulary comes from the snapshot (data/curated/search_terms.json): US/UK spellings, abbreviations, related
- * words and part families. Scoring, highest first: the whole name or another name; a name that starts with the query;
- * every word found (a word may match the start of a longer word, or be one or two letters off); related words and
- * families; and the closest name by letter similarity. A query never comes back empty: with no strong match the
- * nearest parts are returned and flagged.
+ * Names: every part has its own name, the usual other names (components.csv, search_terms.json) and the many names in
+ * part_names.csv: trade terms, abbreviations, brand names, and what one company calls it with the page that shows it.
+ *
+ * Search vocabulary comes from the snapshot (data/curated/search_terms.json): US/UK spellings, the short forms of parts
+ * catalogues (PNL, BRKT), abbreviations, related words, part families, and words that do not say which part it is (LH,
+ * assembly). Scoring, highest first: the whole name or another name, however it is spaced; the same without sizes, sides
+ * and "assembly"; the same words in another order ("LAMP ASSY-HEAD, LH"); a name that starts or ends with the query; every
+ * word found (a word may match the start of a longer word, or be one or two letters off); related words and families; and
+ * the closest name by letter similarity. A query never comes back empty: with no strong match the nearest parts are
+ * returned and flagged.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -25,8 +30,16 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  function lower(s) { return String(s || "").toLowerCase().replace(/[\u2013\u2014]/g, " "); }
-  function norm(s) { return lower(s).replace(/[^a-z0-9.+\s/-]/g, " ").replace(/\s+/g, " ").trim(); }
+  function lower(s) { return String(s || "").toLowerCase().replace(/[\u2013\u2014]/g, " ").replace(/[\u00b5\u03bc]/g, "u"); }
+  function norm(s) {
+    return lower(s).replace(/['\u2019\u00b4`]/g, "")                                        // ass'y, driver's
+      .replace(/\b(?:[a-z]\.){2,}[a-z]?(?![a-z])/g, function (x) { return x.replace(/\./g, ""); })   // a.c., e.c.u.
+      .replace(/(\d)[\s-]?v(?:olts?)?(?![a-z0-9])/g, "$1v")                                 // 12 V, 12-volt: 12v
+      .replace(/(\d)\s?(mm2?|cm|inch|awg|ohms?|[unp]f|[um]h|nm|kg|kwh?|wh|ah|[kmg]?hz|amps?|watts?|w|a)(?![a-z0-9])/g, "$1$2")   // 250 amp, 10 uF
+      .replace(/\bsub[\s.-]*(?=ass'?y|asm|assembl)/g, "")                                     // sub-assy
+      .replace(/\bgen(?:eration)?[\s-]?(\d)/g, "gen$1")                                     // gen 2: a version, not a generator
+      .replace(/[^a-z0-9.+\s/-]/g, " ").replace(/\s+/g, " ").trim();
+  }
   function stem(w) {
     if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
     if (w.length > 4 && /(ches|shes|xes|sses)$/.test(w)) return w.slice(0, -2);
@@ -34,12 +47,6 @@
     return w;
   }
   function trigrams(w) { var t = {}, x = "  " + w + " "; for (var i = 0; i < x.length - 2; i++) t[x.slice(i, i + 3)] = 1; return t; }
-  function trigramSim(ta, tb) {
-    var inter = 0, na = 0, nb = 0, k;
-    for (k in ta) { na++; if (tb[k]) inter++; }
-    for (k in tb) nb++;
-    return inter / (na + nb - inter || 1);
-  }
   // Edit distance with adjacent transpositions (optimal string alignment), stopping early above max.
   function editDistance(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -62,10 +69,11 @@
   }
   function digits(s) { return String(s || "").replace(/\D/g, ""); }
   var STOP = { a: 1, an: 1, the: 1, to: 1, for: 1, of: 1, and: 1, or: 1, "in": 1, on: 1, "with": 1, my: 1, our: 1, need: 1, used: 1, use: 1, that: 1,
-    "this": 1, which: 1, from: 1, by: 1, into: 1, at: 1, as: 1, is: 1, are: 1, be: 1, part: 1, thing: 1, some: 1, any: 1, like: 1, similar: 1 };
+    "this": 1, which: 1, from: 1, by: 1, into: 1, at: 1, as: 1, is: 1, are: 1, be: 1, part: 1, thing: 1, some: 1, any: 1, like: 1, similar: 1, wo: 1, without: 1,
+    what: 1, does: 1, "do": 1, call: 1, called: 1, find: 1, show: 1, me: 1, how: 1, much: 1, tariff: 1, duty: 1, hts: 1, hs: 1, code: 1, "import": 1, rate: 1 };
 
   var UNIT = { mm: 1, cm: 1, mm2: 1, mm3: 1, inch: 1, awg: 1, ohm: 1, uf: 1, nf: 1, pf: 1, uh: 1, mh: 1, nm: 1, kg: 1, kw: 1, kwh: 1, wh: 1, ah: 1, hz: 1, khz: 1,
-    mhz: 1, amp: 1, volt: 1, watt: 1, pc: 1, pcs: 1, pn: 1, rev: 1, assy: 1, oem: 1, new: 1 };
+    mhz: 1, volt: 1, watt: 1, pc: 1, pcs: 1, pn: 1, rev: 1, mk: 1, assy: 1, oem: 1, new: 1 };
   function sizeWord(w) { return /\d/.test(w) || UNIT[w] === 1; }
 
   // Column headings of a parts list and country names people use besides the tool's own.
@@ -86,16 +94,57 @@
     var T = (eng.snapshot && eng.snapshot.search_terms) || {};
     var SPELL = T.spellings || {}, ABBR = T.abbreviations || {}, REL = {}, FAMILIES = T.families || [], ALSO = T.also_called || {};
     var phraseSpell = Object.keys(SPELL).filter(function (k) { return k.indexOf(" ") >= 0; });
-    function canon(w) { return SPELL[w] && SPELL[w].indexOf(" ") < 0 ? SPELL[w] : w; }
-    function words(s) {
-      var t = " " + norm(s) + " ";
+    var SHORT = T.shorthand || {}, NAMES = (eng.snapshot && eng.snapshot.part_names) || {};
+    var vocab = Object.create(null);       // every word of the index
+    var lettered = Object.create(null);    // words with a letter in front, as the names write them: "epump" (e-pump), "bpillar", "oring"
+    // One word in the form the index uses: spelling and short form resolved, singular. A short form can stand for two words.
+    function canon(w) {
+      var c = SPELL[w] || SHORT[w];
+      if (!c) { w = stem(w); c = SPELL[w] || SHORT[w]; }
+      return c ? c.split(" ") : [w.length > 6 ? w.replace(/iz(e|ed|er|ing|ation)$/, "is$1") : w];     // immobilizer, immobiliser
+    }
+    /* The words of a text. mode "name" also learns the words written with a letter in front; mode "query" keeps the letter
+       only where a name has it ("e-caliper" is searched as caliper). */
+    function words(s, mode) {
+      var t = " " + norm(s) + " ", out = [], ts;
       phraseSpell.forEach(function (k) { if (t.indexOf(" " + k + " ") >= 0) t = t.split(" " + k + " ").join(" " + SPELL[k] + " "); });
-      return t.split(/[\s/]+|(?=[a-z])-|-(?=[a-z])/).map(function (w) { return w.replace(/^[-.+]+|[-.+]+$/g, ""); })
-        .filter(function (w) { return w && (w.length > 1 || /\d/.test(w)) && !STOP[w]; }).map(function (w) { return canon(stem(w)); });
+      ts = t.split(" ").map(function (x) { return x.replace(/^[-.+/]+|[-.+/]+$/g, ""); }).filter(Boolean);
+      for (var i = 0; i < ts.length; i++) {
+        var x = ts[i], m;
+        if (x.length === 1 && ts[i + 1] && lettered[x + stem(ts[i + 1])]) { x = x + "-" + ts[++i]; }     // o ring, e motor
+        if ((m = /^([a-z])[/-]([a-z])$/.exec(x))) x = m[1] + m[2];                                        // a/c, i/p, l/h
+        else if ((m = /^([a-z])([/-])([a-z]{3,})(.*)$/.exec(x))) {                                        // b-pillar, o-ring, h/lamp
+          var j = m[1] + m[3];
+          if (SPELL[j] || SHORT[j]) x = j + m[4];
+          else if (m[2] === "-" && (mode !== "query" || lettered[stem(j)])) { x = j + m[4]; if (mode === "name") lettered[stem(j)] = stem(m[3]); }
+          else x = m[3] + m[4];
+        }
+        x.split(/\/|-(?=[a-z])/).forEach(function (w) {
+          w = w.replace(/^[-.+]+|[-.+]+$/g, "");
+          if (w && (w.length > 1 || /\d/.test(w)) && !STOP[w]) canon(w).forEach(function (c) { out.push(c); });
+        });
+      }
+      return out;
+    }
+    function set(list) { var o = Object.create(null); (list || []).forEach(function (w) { canon(w).forEach(function (c) { o[c] = 1; }); }); return o; }
+    var FILL = set(T.fillers), POSITION = set(T.positions), MATERIAL = set(T.materials);
+    var HEADS = Object.create(null);       // the words that name a thing: the last word of each part name
+    function soft(w) { return sizeWord(w) || FILL[w] === 1 || POSITION[w] === 1; }
+    // Place of the word that names the thing: the last one that does in a part name, else the last that is not a size, side or material.
+    function headOf(ws, lo, hi) {
+      var i, last = -1, any = -1;
+      for (i = hi - 1; i >= lo; i--) {
+        if (soft(ws[i])) continue;
+        if (any < 0) any = i;
+        if (MATERIAL[ws[i]]) continue;
+        if (HEADS[ws[i]] || !vocab[ws[i]]) return i;
+        if (last < 0) last = i;
+      }
+      return last >= 0 ? last : any;
     }
     // Related words: word -> {word or phrase: 1}. A one-word entry also works the other way round.
     Object.keys(T.related || {}).forEach(function (k) {
-      var a = canon(stem(k));
+      var a = canon(k).join(" ");
       (T.related[k] || []).forEach(function (v) {
         var ws = words(v), ph = ws.join(" ");
         if (!ws.length || ph === a) return;
@@ -105,32 +154,80 @@
     });
     FAMILIES.forEach(function (f) { f._words = {}; f.words.forEach(function (w) { words(w).forEach(function (x) { f._words[x] = 1; }); }); });
 
-    var items = [], byKey = {}, vocab = {};
+    // Company words: "chevrolet" -> gm. Suppliers count under their own name.
+    var MAKER = {}, COMPANY = Object.create(null);
+    ((eng.snapshot && eng.snapshot.automakers && eng.snapshot.automakers.companies) || []).forEach(function (c) { MAKER[c.id] = c.name.replace(/ \(.*\)$/, "").replace(/ Group$/, ""); });
+    function companyName(id) { return MAKER[id] || id; }
+    Object.keys(T.companies || {}).forEach(function (id) { T.companies[id].forEach(function (n) { COMPANY[words(n).join(" ")] = id; }); });
+    Object.keys(NAMES).forEach(function (pid) { (NAMES[pid].by || []).forEach(function (b) { if (!MAKER[b.who]) COMPANY[words(b.who).join(" ")] = b.who; }); });
+
+    /* The index. Every part has its names as phrases of canonical words; a word can also sit in its subsystem ("ctx"), its
+       system ("sys") or its tariff description ("bag" holds all of them). The index keeps, for each word, the parts that have
+       it; for each phrase, its form without spaces and its words in order, where it is; for each later word of a phrase, where
+       it starts; and for each letter triple, the phrases with it. So a search only visits what can match, however many names
+       the parts have. */
+    var items = [], byKey = {}, FIELDS = ["name", "ctx", "sys", "bag"], at = {};
+    var phItem = [], phRank = [], phText = [], phTri = [], phLabel = [], phWho = [], phHead = [], phLen = [];     // one entry per name of a part
+    var phraseAt = Object.create(null), compactAt = Object.create(null), sortedAt = Object.create(null), triAt = Object.create(null), wordAt = Object.create(null), tails = [];
+    FIELDS.forEach(function (f) { at[f] = Object.create(null); });
+    function put(index, k, v) { var l = index[k]; if (!l) index[k] = [v]; else if (l[l.length - 1] !== v) l.push(v); }
+    function without(ws, drop) { var l = ws.filter(function (w) { return !drop(w); }); return l.length ? l : ws; }
+    function filler(w) { return FILL[w] === 1; }
+    function sorted(ws) { return ws.slice().sort().filter(function (w, i, l) { return !i || l[i - 1] !== w; }).join(" "); }
+    // A name and the form in brackets after it: "Battery Energy Control Module (BECM)" is known by both.
+    function forms(name) { var m = /^(.{3,}?)\s*\(([^()]+)\)$/.exec(name); return m ? [m[1], m[2]] : [name]; }
+    function namesOf(it) {
+      var out = [], extra = (it.kind !== "line" && NAMES[it.id]) || {};
+      it.aka = (it.aka || []).concat(it.kind !== "line" && ALSO[it.id] || []);
+      it.names = extra.names || []; it.brands = extra.brands || []; it.by = extra.by || [];
+      out.push({ t: it.name, rank: 0 });
+      if (it.kind !== "line") {                                    // "Door latch / lock (left)": also "door latch"
+        var base = it.name.replace(/\s*\([^()]*\)$/, ""), alt = base.split(/\s\/\s/);
+        out.push({ t: base, rank: 0 });
+        if (alt.length > 1) alt.forEach(function (x, i) { if (i === 0 || / /.test(x) || !/ /.test(alt[0])) out.push({ t: x, rank: 1, label: "name" }); });
+      }
+      it.aka.concat(it.names).forEach(function (n) { out.push({ t: n, rank: 1, label: "also called " + n }); });
+      it.brands.forEach(function (n) { out.push({ t: n, rank: 1, label: "brand name " + n }); });
+      it.by.forEach(function (b) { forms(b.name).forEach(function (t) { out.push({ t: t, rank: 1, who: b.who, label: "called " + b.name + " at " + companyName(b.who) }); }); });
+      return out;
+    }
     function add(it) {
       it.key = it.kind + ":" + it.id;
-      if (it.kind !== "line" && ALSO[it.id]) it.aka = (it.aka || []).concat(ALSO[it.id]);
-      it.phrases = [it.name].concat(it.aka || []).map(function (p) { return words(p).join(" "); }).filter(Boolean);
-      var bag = {}, nbag = {}, cbag = {}, sbag = {};
-      it.phrases.forEach(function (ph) {
-        var ws = ph.split(" ");
-        ws.forEach(function (w, i) {
-          nbag[w] = 1; bag[w] = 1; vocab[w] = 1;
-          if (i && ws[i - 1].length > 1 && w.length > 1 && !/\d/.test(ws[i - 1] + w)) { nbag[ws[i - 1] + w] = 1; vocab[ws[i - 1] + w] = 1; }  // hub cap -> hubcap
+      it.n = items.length;
+      var bag = Object.create(null), has = { name: Object.create(null), ctx: Object.create(null), sys: Object.create(null), bag: bag }, mine = Object.create(null);
+      it.phrases = [];
+      var all = namesOf(it), main = Object.create(null);       // main: the words of its own name, usual names and description, which place it in its families
+      [it.name, it.desc, it.subsystem, eng.SYSTEM_LABELS[it.system] || ""].concat(it.aka).forEach(function (t) { words(t).forEach(function (w) { main[w] = 1; }); });
+      all.forEach(function (nm, i) {
+        var ws = words(nm.t, "name"), ph = ws.join(" "), id = phText.length, tri, core;
+        if (!ph || (mine[ph] && !nm.who)) return;
+        mine[ph] = 1;
+        if (it.phrases.indexOf(ph) < 0) it.phrases.push(ph);
+        tri = Object.keys(trigrams(ph)); core = without(ws, filler);
+        phItem.push(it.n); phRank.push(nm.rank ? 3 + Math.min(i, 40) * 0.02 : 0); phText.push(ph); phTri.push(tri.length); phLabel.push(nm.label || "name"); phWho.push(nm.who || "");
+        put(phraseAt, ph, id); put(compactAt, core.join(""), id); put(sortedAt, sorted(core), id);
+        tri.forEach(function (t) { put(triAt, t, id); });
+        for (var e = ws.length - 1; e > 0 && (soft(ws[e]) || MATERIAL[ws[e]]); e--);
+        if (it.kind !== "line") HEADS[ws[e]] = 1;
+        phHead.push(ws[e]); phLen.push(core.filter(function (w, k) { return core.indexOf(w) === k; }).length);
+        ws.forEach(function (w) { put(wordAt, w, id); });
+        ws.forEach(function (w, k) {
+          has.name[w] = 1; bag[w] = 1; vocab[w] = 1;
+          if (lettered[w]) { has.name[lettered[w]] = 1; bag[lettered[w]] = 1; vocab[lettered[w]] = 1; }       // an e-pump is a pump
+          tails.push({ s: ws.slice(k).join(" "), id: id });
+          if (k && ws[k - 1].length > 1 && w.length > 1 && !/\d/.test(ws[k - 1] + w)) { has.name[ws[k - 1] + w] = 1; vocab[ws[k - 1] + w] = 1; }  // hub cap -> hubcap
         });
       });
       if (it.kind !== "line") {
-        words(it.subsystem).forEach(function (w) { cbag[w] = 1; bag[w] = 1; vocab[w] = 1; });
-        words(eng.SYSTEM_LABELS[it.system] || it.system).forEach(function (w) { sbag[w] = 1; bag[w] = 1; vocab[w] = 1; });
+        words(it.subsystem).forEach(function (w) { has.ctx[w] = 1; bag[w] = 1; vocab[w] = 1; });
+        words(eng.SYSTEM_LABELS[it.system] || it.system).forEach(function (w) { has.sys[w] = 1; bag[w] = 1; vocab[w] = 1; });
       }
       words(it.desc).forEach(function (w) { bag[w] = 1; vocab[w] = 1; });
-      it.nameWords = Object.keys(nbag);
-      it.ctxWords = Object.keys(cbag);
-      it.sysWords = Object.keys(sbag);
-      it.words = Object.keys(bag);
-      it.tri = it.phrases.map(trigrams);
-      var hd = digits(it.hs);
+      FIELDS.forEach(function (f) { for (var w in has[f]) put(at[f], w, it.n); });
+      it.hasCtx = Object.keys(has.ctx).length > 0;
+      it.code = digits(it.hs);
       it.families = FAMILIES.filter(function (f) {
-        return f.codes.some(function (c) { return hd.indexOf(digits(c)) === 0; }) || it.words.some(function (w) { return f._words[w]; });
+        return f.codes.some(function (c) { return it.code.indexOf(digits(c)) === 0; }) || Object.keys(f._words).some(function (w) { return main[w]; });
       }).map(function (f) { return f.id; });
       items.push(it); byKey[it.key] = it;
     }
@@ -150,24 +247,39 @@
       add({ kind: "line", id: code, name: row.desc, aka: [], system: "other", subsystem: "Tariff line", hs: code, desc: row.desc, origins: [] });
     });
     Object.keys(REL).forEach(function (w) { vocab[w] = 1; });
-    var vocabList = Object.keys(vocab);
+    var vocabList = Object.keys(vocab), indexed = Object.keys(at.bag).concat(Object.keys(at.name)).sort().filter(function (w, i, l) { return !i || l[i - 1] !== w; });
+    tails.sort(function (x, y) { return x.s < y.s ? -1 : x.s > y.s ? 1 : 0; });
+    // First position in a sorted list whose text is not before s.
+    function from(list, s, text) {
+      var lo = 0, hi = list.length;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if ((text ? list[mid].s : list[mid]) < s) lo = mid + 1; else hi = mid; }
+      return lo;
+    }
 
-    // How well one query word matches an item's words: 1 exact, .9 start of a longer word, .8/.7 one/two letters off.
-    // hitTypo says whether the best hit was a misspelling.
-    var hitTypo = false;
-    function wordHit(w, itemWords) {
-      var best = 0;
-      hitTypo = false;
-      for (var i = 0; i < itemWords.length; i++) {
-        var iw = itemWords[i];
-        if (iw === w) { hitTypo = false; return 1; }
-        if (w.length >= 3 && iw.indexOf(w) === 0) { if (best < 0.9) { best = 0.9; hitTypo = false; } continue; }
-        if (w.length >= 4 && iw.length >= 4 && best < 0.8 && !vocab[w]) {       // a known word is not a misspelling of another
-          var dmax = w.length >= 8 ? 2 : 1, e = editDistance(w, iw, dmax);
-          if (e <= dmax && (e === 1 ? 0.8 : 0.7) > best) { best = e === 1 ? 0.8 : 0.7; hitTypo = true; }
+    /* The indexed words a query word can stand for: 1 the same word, .9 the start of a longer word, .8/.7 one/two letters
+       off. A known word is not taken for a misspelling of another. */
+    function like(w) {
+      var out = [[w, 1]], k;
+      if (w.length >= 3) for (k = from(indexed, w); k < indexed.length && indexed[k].indexOf(w) === 0; k++) if (indexed[k] !== w) out.push([indexed[k], 0.9]);
+      if (w.length >= 4 && !vocab[w] && !/\d/.test(w)) {
+        var dmax = w.length >= 8 ? 2 : 1, near = [];
+        for (k = 0; k < indexed.length; k++) {
+          if (indexed[k].length < 4 || Math.abs(indexed[k].length - w.length) > dmax) continue;
+          var e = editDistance(w, indexed[k], dmax);
+          if (e <= dmax && e > 0) near.push([indexed[k], e === 1 ? 0.8 : 0.7]);
         }
+        out = out.concat(near.sort(function (x, y) { return y[1] - x[1]; }));
       }
-      return best;
+      return out;
+    }
+    // How well a query word matches each part, per field.
+    function hitsOf(w) {
+      var H = { like: like(w) };
+      FIELDS.forEach(function (f) { H[f] = new Float64Array(items.length); });
+      H.like.forEach(function (x) {
+        FIELDS.forEach(function (f) { var l = at[f][x[0]], h = H[f]; if (l) for (var i = 0; i < l.length; i++) if (h[l[i]] < x[1]) h[l[i]] = x[1]; });
+      });
+      return H;
     }
     // Other words that stand for a query word: a one-word abbreviation (cap -> capacitor) or a related word
     // (headlight -> headlamp, loom -> harness).
@@ -190,12 +302,12 @@
     function suggestFor(qw) {
       var changed = false;
       var fixed = qw.map(function (w) {
-        if (vocab[w] || ABBR[w] || REL[w] || /\d/.test(w) || w.length < 4) return w;
+        if (vocab[w] || ABBR[w] || REL[w] || FILL[w] || POSITION[w] || COMPANY[w] || /\d/.test(w) || w.length < 4) return w;
         for (var k = 0; k < vocabList.length; k++) if (vocabList[k].indexOf(w) === 0 || w.indexOf(vocabList[k]) === 0 && vocabList[k].length >= w.length - 1) return w;
         var best = null, bd = 3;
         for (var i = 0; i < vocabList.length; i++) {
           var v = vocabList[i], e = editDistance(w, v, 2);
-          if (e < bd || (e === bd && best && v.length < best.length)) { bd = e; best = v; }
+          if (e < bd || (e === bd && best && (at.name[v] || []).length > (at.name[best] || []).length)) { bd = e; best = v; }
         }
         if (best && bd <= 2) { changed = true; return best; }
         return w;
@@ -203,129 +315,269 @@
       return changed ? fixed.join(" ") : null;
     }
 
-    /* Ranked matches. opts: limit (default 30), kinds (array of "component" | "library" | "line"). */
+    /* The ways to read a query: as typed; with the thing first and its details after it put in the usual order ("LAMP
+       ASSY-HEAD, LH", "Bolt, hex flange, M8"); and with abbreviations written out ("HV battery"). Each reading is a list of
+       words and the place of the word that names the thing: the last one that is not a size, a side or "assembly". */
+    function readings(q) {
+      var raw = String(q == null ? "" : q);
+      if (/\d\s?[unp\u00b5\u03bc]f\b/i.test(raw)) raw = raw.replace(/\bcap\b/gi, "capacitor");       // CAP CER 0.1UF
+      var text = raw.replace(/\b(ass'?y|assm|asm|asy|assembly|compl?|complete)[.\s]*-\s*/gi, "$1, "), m = /^\s*([A-Z]{3,})-(?=[A-Z])/.exec(text);
+      var dashed = m && !/[a-z]/.test(text) && canon(m[1].toLowerCase()).some(function (w) { return HEADS[w]; });     // BRACKET-FRT BUMPER
+      function split(t) { return t.split(/[,;:()[\]]|\s[-\u2013\u2014]+\s/).map(function (x) { return words(x, "query"); }).filter(function (x) { return x.length; }); }
+      var segs = split(text), out = [], seen = {}, whole = words(raw, "query");
+      function push(ws, head) {
+        var k = ws.join(" ") + "|" + head;
+        if (ws.length && !seen[k]) { seen[k] = 1; out.push({ qw: ws, head: head >= 0 ? head : headOf(ws, 0, ws.length) }); }
+      }
+      function flat(l) { return l.reduce(function (x, y) { return x.concat(y); }, []); }
+      push(whole, segs.length > 1 && flat(segs).join(" ") === whole.join(" ") ? headOf(whole, 0, segs[0].length) : -1);
+      if (dashed) segs = split(text.replace(/^\s*([A-Z]{3,})-/, "$1, "));
+      if (segs.length > 1) {
+        var rest = flat(segs.slice(1)), turned = rest.concat(segs[0]);
+        push(turned, headOf(turned, rest.length, turned.length));
+      }
+      out.slice().forEach(function (r) {
+        var ws = [], head = -1, any = false;
+        r.qw.forEach(function (w, i) {
+          var ab = ABBR[w] ? words(ABBR[w]) : null, use = ab && ab.length > 1 && r.qw.length > 1 && ab.indexOf(w) < 0 ? ab : [w];
+          if (use !== ab) { ws.push(w); } else { any = true; ws = ws.concat(ab); }
+          if (i === r.head) head = ws.length - 1;
+        });
+        if (any) push(ws, head);
+      });
+      return out;
+    }
+    // The part names a reading matches as a phrase: part -> [score, name id].
+    function phrasesFor(r) {
+      var qw = r.qw, best = Object.create(null), full = qw.join(" "), k, l;
+      function give(id, s) { var n = phItem[id]; s -= phRank[id]; if (r.who && phWho[id] === r.who) s += 3; if (!best[n] || s > best[n][0]) best[n] = [s, id]; }
+      function all(list, s) { if (list) for (var i = 0; i < list.length; i++) give(list[i], s); }
+      function reordered(ws, s) { if (ws.length > 1) (sortedAt[sorted(ws)] || []).forEach(function (id) { give(id, phHead[id] === qw[r.head] ? s : s - 22); }); }
+      all(phraseAt[full], 98);
+      // the same without "assembly" and sides; without sizes; without positions and colours
+      var noFill = without(qw, filler), noSize = without(noFill, sizeWord), core = without(noSize, function (w) { return POSITION[w] === 1; }), bare = without(core, function (w) { return MATERIAL[w] === 1; });
+      all(compactAt[noFill.join("")], 96); all(compactAt[noSize.join("")], 92); all(compactAt[core.join("")], 88);
+      reordered(noFill, 90); reordered(noSize, 89); reordered(core, 82);
+      if (bare.length < core.length) { all(compactAt[bare.join("")], 79); reordered(bare, 78); }
+      var short = without(bare, function (w) { return VAGUE[w] === 1; });                    // "VESS unit"
+      if (short.length < bare.length) all(compactAt[short.join("")], 74);
+      for (k = 1; k <= r.head; k++) {                                                       // ends in the part's name: "power steering rack"
+        var tail = qw.slice(k).filter(function (w) { return !filler(w); });
+        if (tail.length > 1) all(compactAt[tail.join("")], 66);
+      }
+      // starts with it, and nothing after it names a thing ("traction inverter SiC", not "battery cover gasket")
+      for (k = qw.length - 1; k > 1 && (soft(qw[k]) || MATERIAL[qw[k]] || !HEADS[qw[k]]); k--) all(phraseAt[qw.slice(0, k).join(" ")], 56);
+      if (full.length >= 3) for (k = from(tails, full, true); k < tails.length && tails[k].s.indexOf(full) === 0; k++) {
+        l = tails[k];
+        if (phText[l.id].length === l.s.length) give(l.id, 86);                              // the name starts with it
+        else if (l.s === full) give(l.id, qw.length > 1 ? 87 : 85);                          // it ends with it: a "wiper motor" is a motor
+        else if (full.length >= 4) give(l.id, 76);
+      }
+      return best;
+    }
+    // How alike the query and each part's closest name are, by letter triples (0-1).
+    function similarity(qphrase) {
+      var sim = new Float64Array(items.length), shared = new Uint16Array(phText.length), touched = [], tri = Object.keys(trigrams(qphrase));
+      tri.forEach(function (t) { (triAt[t] || []).forEach(function (id) { if (!shared[id]++) touched.push(id); }); });
+      touched.forEach(function (id) {
+        var s = shared[id] / (tri.length + phTri[id] - shared[id] || 1), n = phItem[id];
+        if (s > sim[n]) sim[n] = s;
+      });
+      return sim;
+    }
+
+    /* How well each single name covers a reading: the share of the query's words it has, the share of its own words that are
+       in the query, and whether both name the same kind of thing. Returns part -> [score, name id, every word found]. */
+    var VAGUE = { unit: 1, module: 1, system: 1, device: 1, component: 1, element: 1 };
+    var OPPOSITE = { front: "rear", rear: "front", upper: "lower", lower: "upper", inner: "outer", outer: "inner", interior: "exterior", exterior: "interior", high: "low", low: "high" };
+    function namesFor(r, W) {
+      var best = Object.create(null), acc = new Float64Array(phText.length), n = new Uint8Array(phText.length), pos = new Uint8Array(phText.length), head = new Float64Array(phText.length);
+      var mark = new Int16Array(phText.length).fill(-1), touched = [], total = 0;
+      W.forEach(function (x, wi) {
+        var w = r.qw[wi], isSoft = soft(w) && wi !== r.head, wt = wi === r.head ? 2 : MATERIAL[w] ? 0.5 : 1;
+        if (!isSoft) total += wt;
+        // Words it can stand for, but not one that is in the query itself: that one counts on its own.
+        var cand = x.H.like.concat(x.alts.filter(function (a) { return a.ws.length === 1; }).map(function (a) { return [a.w, a.weight]; }))
+          .filter(function (c) { return c[0] === w || r.qw.indexOf(c[0]) < 0; });
+        cand.sort(function (a, b) { return b[1] - a[1]; }).forEach(function (c) {
+          (wordAt[c[0]] || []).forEach(function (id) {
+            if (mark[id] === wi) return;
+            if (!acc[id] && !pos[id]) touched.push(id);
+            mark[id] = wi;
+            if (isSoft) { if (c[1] === 1) pos[id]++; return; }
+            acc[id] += wt * c[1]; n[id]++;
+            if (wi === r.head && phHead[id] === c[0]) head[id] = c[1];
+          });
+        });
+      });
+      var against = r.qw.map(function (w) { return OPPOSITE[w]; }).filter(Boolean);
+      touched.forEach(function (id) {
+        if (!acc[id] || !total) return;
+        var R = Math.min(1, acc[id] / total), P = Math.min(1, (n[id] + pos[id]) / phLen[id]), full = R > 0.89;
+        var s = R * 40 + P * 18 + head[id] * 16 + (full ? 6 : 0) + Math.min(pos[id], 2) * 1.5 - phRank[id] * 0.5, it = phItem[id];
+        if (against.length) { var t = " " + phText[id] + " "; if (against.some(function (w) { return t.indexOf(" " + w + " ") >= 0 && r.qw.indexOf(w) < 0; })) s -= 14; }
+        if (r.who && phWho[id] === r.who) s += 3;
+        if (!best[it] || s > best[it][0]) best[it] = [s, id, full];
+      });
+      return best;
+    }
+
+    // Scores every part for one reading of the query; take(n, score, why, plain) keeps the best.
+    function scoreReading(r, kinds, fams, hit, take) {
+      var qw = r.qw, head = r.head, qphrase = qw.join(" "), famIds = fams.map(function (f) { return f.id; });
+      var byPhrase = phrasesFor(r), sims = similarity(qphrase);
+      var W = qw.map(function (w) { return { w: w, H: hit(w), alts: altsFor(w).map(function (a) { a.H = a.ws.map(function (x) { return hit(x).name; }); return a; }) }; });
+      var joined = qw.map(function (w, i) { return i ? hit(qw[i - 1] + w).name : null; });
+      var single = namesFor(r, W), unknown = qw.filter(function (w, i) { return !soft(w) && !vocab[w] && W[i].H.like.length < 2 && !W[i].alts.length; }).length;
+      var plainIds = head >= 0 ? {} : null;
+      if (plainIds) (phraseAt[qw[head]] || []).forEach(function (id) { if (!phWho[id]) plainIds[phItem[id]] = 1; });
+      // Multi-word abbreviations (bms -> battery management system): the parts with the whole phrase in a name.
+      var abbr = qw.map(function (w, i) {
+        var ab = ABBR[w] && qw.every(function (x) { return x === w || soft(x); }) ? words(ABBR[w]) : [];
+        if (ab.length < 2) return null;
+        var ph = ab.join(" "), o = { i: i, phrase: ph, parts: {}, H: ab.map(function (x) { return hit(x).name; }) };
+        for (var k = from(tails, ph, true); k < tails.length && tails[k].s.indexOf(ph) === 0; k++) if (tails[k].s === ph || tails[k].s[ph.length] === " ") o.parts[phItem[tails[k].id]] = 1;
+        return o;
+      }).filter(Boolean);
+      items.forEach(function (it) {
+        if (kinds.indexOf(it.kind) < 0) return;
+        var n = it.n, ph = byPhrase[n];
+        // Each query word: a match in the name or another name counts fully; one only in the tariff description or the
+        // system name counts .7; another word for it (abbreviation, related word) counts .95/.85 in the name. A size, a
+        // side, a position or "assembly" that matches nothing is ignored rather than held against the part.
+        var least = 1, used = 0, missing = false, sum = 0, weight = 0, headHit = false, inName = true, typo = false, via = null, ctx = false;
+        var hw = W.map(function (x) {
+          var h = x.H.name[n], t = h > 0 && h < 0.9, nm = h > 0, c = false, v = null, hc, f;
+          if (h < 0.9 && it.hasCtx) {                                // the part's subsystem ("infotainment"), then its system
+            f = x.H.ctx[n]; hc = f * 0.88;
+            if (hc > h) { h = hc; t = f < 0.9; nm = true; c = it.subsystem; }
+            f = x.H.sys[n]; hc = f * 0.8;
+            if (hc > h) { h = hc; t = f < 0.9; nm = true; c = eng.SYSTEM_LABELS[it.system] || it.system; }
+          }
+          if (h < 0.9) {
+            f = x.H.bag[n]; hc = f * 0.7;
+            if (hc > h) { h = hc; t = f < 0.9; nm = false; c = false; }
+          }
+          if (h < 0.9) x.alts.forEach(function (a) {
+            var ha = a.H.every(function (l) { return l[n] >= 0.9; }) ? a.weight : 0;
+            if (ha > h) { h = ha; v = a; t = false; nm = true; c = false; }
+          });
+          return { h: h, t: t, nm: nm, c: c, v: v };
+        });
+        // two query words written as one in the name (sun roof -> sunroof)
+        for (var j = 1; j < qw.length; j++) if (hw[j - 1].h < 1 && joined[j][n] === 1) hw[j - 1] = hw[j] = { h: 1, t: false, nm: true, c: false, v: null };
+        hw.forEach(function (x, wi) {
+          var w = qw[wi], loose = soft(w);
+          if (loose && x.h < 0.9 && wi !== head && qw.length > 1) return;
+          var wt = wi === head ? 2 : loose ? 0.5 : 1;
+          if (x.h < least) least = x.h;
+          if (x.h < 0.48 && !loose && !MATERIAL[w] && vocab[w]) missing = true;      // a word we know, and not this part's
+          used++; sum += x.h * wt; weight += wt;
+          if (wi === head && x.h > 0) headHit = true;
+          if (x.h > 0 && !x.nm) inName = false;
+          if (x.t) typo = true;
+          if (x.c && !ctx) ctx = x.c;
+          if (x.v && !via) via = x.v;
+        });
+        var cover = weight ? sum / weight : 0;
+        if (used > 0 && least >= 0.48) {
+          take(n, (inName ? 43 : 41) + cover * 11, via ? (via.kind === "abbr" ? "stands for " : "same as ") + via.w : typo ? "similar spelling" : !inName ? "tariff description" :
+            ctx && qw.length === 1 ? "part of " + ctx : "every word");
+        } else take(n, cover * 44, "some of the words");
+        if (ph) take(n, ph[0] > 70 ? ph[0] : missing ? 50 + (ph[0] - 50) * 0.2 : ph[0] - unknown * 4, phLabel[ph[1]]);
+        // All of it, or most of it, in one name. A word that is known but not this part's makes it a near match at best.
+        var one = single[n];
+        if (one) {
+          var os = one[0] - unknown * 6;
+          if (missing) os = Math.min(os, 40 + os * 0.074);
+          take(n, os, one[2] && !missing && !unknown ? phLabel[one[1]] : "close to its name \u201c" + (phLabel[one[1]] === "name" ? it.name : phLabel[one[1]].replace(/^(also called|brand name|called) /, "").replace(/ at [^ ].*$/, "")) + "\u201d");
+        }
+        abbr.forEach(function (ap) {
+          if (ap.parts[n]) { take(n, 90, "stands for " + ap.phrase); return; }
+          var found = ap.H.filter(function (l) { return l[n] >= 0.9; }).length;
+          if (found >= 2 && found / ap.H.length >= 0.6) take(n, 52 + 12 * found / ap.H.length, "stands for " + ap.phrase);
+        });
+        if (famIds.length && it.families.some(function (f) { return famIds.indexOf(f) >= 0; })) {
+          take(n, 34 + cover * 10, "same family: " + fams.filter(function (f) { return it.families.indexOf(f.id) >= 0; })[0].name);
+        }
+        // the part whose own name is the word that names the thing ("stainless steel bolt": the bolt)
+        if (plainIds && plainIds[n] === 1) take(n, 43 + cover * 2, "the plain " + qw[head], true);
+        take(n, sims[n] * (headHit || !vocab[qw[head]] ? 64 : 48), "similar name");
+      });
+    }
+
+    /* Ranked matches. opts: limit (default 30), kinds (array of "component" | "library" | "line"). Each match: item, score,
+       why, plain (its own name is the word that names the thing) and who (the companies that use the name looked up). */
     function search(q, opts) {
       opts = opts || {};
       var limit = opts.limit || 30, kinds = opts.kinds || ["component", "library", "line"];
-      var qd = digits(q), qw = words(q);
+      var qd = digits(q), rs = readings(q), qw = rs.length ? rs[0].qw : [];
       var out = [];
-      out.closest = false; out.families = []; out.suggestion = null;
+      out.closest = false; out.families = []; out.suggestion = null; out.company = null;
       if (!qw.length && !qd) return out;
-      var codeQuery = qd.length >= 4 && /^[\d.\s]+$/.test(String(q).trim());
-      var qphrase = qw.join(" "), qtri = trigrams(qphrase);
-      // Without sizes and units ("M8 bolt" is a bolt), and the word that names the thing: the last one ("stainless steel bolt").
-      var core = qw.filter(function (w) { return !sizeWord(w); }), cphrase = core.length && core.length < qw.length ? core.join(" ") : "";
-      var head = qw.lastIndexOf(core[core.length - 1]);
-      var extra = codeQuery ? [] : expandQuery(qw);
-      var alts = qw.map(altsFor);
-      var abbrPhrases = codeQuery ? [] : qw.filter(function (w) { return ABBR[w]; }).map(function (w) { return { w: w, phrase: words(ABBR[w]).join(" ") }; })
-        .filter(function (ap) { return ap.phrase.indexOf(" ") > 0; });
-      var fams = codeQuery ? [] : FAMILIES.filter(function (f) { return qw.some(function (w) { return f._words[w]; }) || extra.some(function (x) { return x.kind === "abbr" && f._words[x.w]; }); });
-      out.families = fams.map(function (f) { return { id: f.id, name: f.name, count: items.filter(function (it) { return it.kind !== "line" && it.families.indexOf(f.id) >= 0; }).length }; });
-      var famIds = fams.map(function (f) { return f.id; });
-      items.forEach(function (it) {
-        if (kinds.indexOf(it.kind) < 0) return;
-        var score = 0, why = "";
-        function take(s, w) { if (s > score) { score = s; why = w; } }
-        if (codeQuery) {
-          if (digits(it.hs).indexOf(qd) === 0) take(90 - (it.kind === "line" ? 0 : 5), "tariff code");
-        } else {
-          it.phrases.forEach(function (ph, i) {
-            var alias = i ? "also called " + (it.aka[i - 1] || ph) : "name";
-            if (ph === qphrase) take(98 - (i ? 3 : 0), alias);
-            else if (qphrase.length >= 3 && ph.indexOf(qphrase) === 0) take(86 - (i ? 3 : 0), alias);
-            else if (qphrase.length >= 4 && (" " + ph + " ").indexOf(" " + qphrase) >= 0) take(76 - (i ? 3 : 0), alias);
-            if (cphrase && ph === cphrase) take(88 - (i ? 3 : 0), alias);
-            // a longer query that ends in one of the part's names of two words or more ("power steering rack")
-            if (ph.indexOf(" ") > 0 && qphrase.length > ph.length && (" " + qphrase).slice(-ph.length - 1) === " " + ph) take(66 - (i ? 3 : 0), alias);
-          });
-          // Each query word: a match in the name or another name counts fully; one only in the tariff description or
-          // the system name counts .7; another word for it (abbreviation, related word) counts .95/.85 in the name.
-          // A size or other token with digits ("m8", "12v") that matches nothing is ignored rather than held against
-          // the part.
-          var hits = [], used = 0, sum = 0, weight = 0, headHit = false, inName = true, typo = false, via = null, ctx = false;
-          var hw = qw.map(function (w, wi) {
-            var h = wordHit(w, it.nameWords), t = h > 0 && hitTypo, nm = h > 0, c = false;
-            if (h < 0.9 && it.ctxWords.length) {                       // the part's subsystem ("infotainment"), then its system
-              var hc = wordHit(w, it.ctxWords) * 0.88;
-              if (hc > h) { h = hc; t = hitTypo; nm = true; c = it.subsystem; }
-              hc = wordHit(w, it.sysWords) * 0.8;
-              if (hc > h) { h = hc; t = hitTypo; nm = true; c = eng.SYSTEM_LABELS[it.system] || it.system; }
-            }
-            if (h < 0.9) {
-              var hd = wordHit(w, it.words) * 0.7;
-              if (hd > h) { h = hd; t = hitTypo; nm = false; c = false; }
-            }
-            var v = null;
-            if (h < 0.9) alts[wi].forEach(function (a) {
-              var ha = a.ws.every(function (x) { return wordHit(x, it.nameWords) >= 0.9; }) ? a.weight : 0;
-              if (ha > h) { h = ha; v = a; t = false; nm = true; c = false; }
-            });
-            return { h: h, t: t, nm: nm, c: c, v: v };
-          });
-          // two query words written as one in the name (sun roof -> sunroof)
-          for (var j = 1; j < qw.length; j++) {
-            if (hw[j - 1].h < 1 && it.nameWords.indexOf(qw[j - 1] + qw[j]) >= 0) hw[j - 1] = hw[j] = { h: 1, t: false, nm: true, c: false, v: null };
+      var codeQuery = qd.length >= 4 && /^[\d.\s]+$/.test(String(q).trim()) && !phraseAt[qw.join(" ")];
+      var best = new Float64Array(items.length), why = [], plain = [];
+      if (codeQuery) {
+        items.forEach(function (it) {
+          if (kinds.indexOf(it.kind) >= 0 && it.code.indexOf(qd) === 0) out.push({ item: it, score: it.kind === "line" ? 84 : 85, why: "tariff code", plain: false, who: [] });
+        });
+      } else {
+        // A company in the query ("Ford BECM") is a hint, not a word of the part's name.
+        var named = null;
+        rs = rs.map(function (r) {
+          for (var len = Math.min(2, r.qw.length); len > 0; len--) for (var i = 0; i + len <= r.qw.length; i++) {
+            var id = COMPANY[r.qw.slice(i, i + len).join(" ")];
+            if (!id) continue;
+            named = named || id;
+            if (len === r.qw.length) return { qw: r.qw, head: r.head, only: id };
+            var ws = r.qw.slice(0, i).concat(r.qw.slice(i + len)), h = r.head >= i + len ? r.head - len : r.head >= i ? -1 : r.head;
+            return { qw: ws, head: h >= 0 ? h : ws.length - 1, who: id };
           }
-          hw.forEach(function (x, wi) {
-            if (x.h === 0 && sizeWord(qw[wi]) && qw.length > 1) return;
-            var wt = wi === head ? 2 : 1;
-            hits.push(x.h); used++; sum += x.h * wt; weight += wt;
-            if (wi === head && x.h > 0) headHit = true;
-            if (x.h > 0 && !x.nm) inName = false;
-            if (x.t) typo = true;
-            if (x.c && !ctx) ctx = x.c;
-            if (x.v && !via) via = x.v;
-          });
-          var cover = weight ? sum / weight : 0;
-          var allIn = used > 0 && hits.every(function (h) { return h >= 0.48; });
-          if (allIn) {
-            take((inName ? 58 : 48) + cover * 12, via ? (via.kind === "abbr" ? "stands for " : "same as ") + via.w : typo ? "similar spelling" : !inName ? "tariff description" :
-              ctx && qw.length === 1 ? "part of " + ctx : "every word");
-          } else take(cover * 52, "some of the words");
-          // A multi-word abbreviation (bms -> battery management system) found in a name.
-          abbrPhrases.forEach(function (ap) {
-            if (it.phrases.some(function (ph) { return (" " + ph + " ").indexOf(" " + ap.phrase + " ") >= 0; })) { take(90, "stands for " + ap.phrase); return; }
-            var pw = ap.phrase.split(" "), n = pw.filter(function (x) { return wordHit(x, it.nameWords) >= 0.9; }).length;
-            if (n >= 2 && n / pw.length >= 0.6) take(52 + 12 * n / pw.length, "stands for " + ap.phrase);
-          });
-          if (famIds.length && it.families.some(function (f) { return famIds.indexOf(f) >= 0; })) {
-            var fam = fams.filter(function (f) { return it.families.indexOf(f.id) >= 0; })[0];
-            take(34 + cover * 10, "same family: " + fam.name);
-          }
-          // the part whose own name is the word that names the thing ("stainless steel bolt": the bolt)
-          var plain = head >= 0 && it.phrases.indexOf(qw[head]) >= 0;
-          if (plain) take(43 + cover * 2, "the plain " + qw[head]);
-          var sim = 0;
-          it.tri.forEach(function (t) { var s = trigramSim(qtri, t); if (s > sim) sim = s; });
-          take(sim * (headHit || !vocab[qw[head]] ? 64 : 48), "similar name");
-          it._sim = sim;
-        }
-        if (score > 0) {
-          if (it.kind === "line") score -= 6;     // components and library parts before bare tariff lines
-          out.push({ item: it, score: Math.round(score * 10) / 10, why: why, plain: !!plain });
-        }
-      });
-      out.sort(function (a, b) { return b.score - a.score || (a.item.kind === "component" ? -1 : b.item.kind === "component" ? 1 : 0) || (a.item.name < b.item.name ? -1 : 1); });
+          return r;
+        });
+        out.company = named;
+        qw = rs[0].qw;
+        var extra = expandQuery(qw), hitCache = Object.create(null), hit = function (w) { return hitCache[w] || (hitCache[w] = hitsOf(w)); };
+        var fams = FAMILIES.filter(function (f) { return qw.some(function (w) { return f._words[w]; }) || extra.some(function (x) { return x.kind === "abbr" && f._words[x.w]; }); });
+        out.families = fams.map(function (f) { return { id: f.id, name: f.name, count: items.filter(function (it) { return it.kind !== "line" && it.families.indexOf(f.id) >= 0; }).length }; });
+        var take = function (n, s, w, p) { if (p) plain[n] = true; if (s > best[n]) { best[n] = s; why[n] = w; } };
+        if (rs[0].only) {                                                                     // just a company: the parts it has a name for
+          items.forEach(function (it) { var b = it.by.filter(function (x) { return x.who === rs[0].only; })[0]; if (b && kinds.indexOf(it.kind) >= 0) take(it.n, 70, "called " + b.name + " at " + companyName(b.who)); });
+        } else rs.forEach(function (r) { scoreReading(r, kinds, fams, hit, take); });
+        items.forEach(function (it) {
+          var s = best[it.n];
+          if (s <= 0) return;
+          if (it.kind === "line") s -= 6;     // components and library parts before bare tariff lines
+          out.push({ item: it, score: Math.round(s * 100) / 100, why: why[it.n], plain: !!plain[it.n], who: [] });
+        });
+      }
+      // Best first; about as good: the single component before the subassembly it belongs to, then the more usual name.
+      var kindRank = { component: 0, library: 1, line: 2 };
+      out.sort(function (a, b) { return Math.round(b.score) - Math.round(a.score) || kindRank[a.item.kind] - kindRank[b.item.kind] || b.score - a.score || (a.item.name < b.item.name ? -1 : 1); });
       var strong = out.filter(function (m) { return m.score >= 30; });
       var res;
       if (!strong.length || strong[0].score < 46) {
         // No strong match: the nearest parts overall, so the query never comes back empty.
         res = out.length ? out.slice(0, Math.max(limit, 12)) : [];
         if (!res.length && !codeQuery) {
-          res = items.filter(function (it) { return kinds.indexOf(it.kind) >= 0; }).map(function (it) {
-            var s = 0; it.tri.forEach(function (t) { s = Math.max(s, trigramSim(qtri, t)); });
-            return { item: it, score: Math.round(s * 640) / 10, why: "closest overall" };
-          }).sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
+          res = items.filter(function (it) { return kinds.indexOf(it.kind) >= 0; }).slice(0, 12).map(function (it) { return { item: it, score: 0, why: "closest overall", plain: false, who: [] }; });
         }
         res.closest = true;
       } else {
         res = strong.slice(0, limit);
         res.closest = false;
       }
+      // Who uses the name that was looked up.
+      if (!codeQuery) {
+        var forItem = Object.create(null);
+        rs.forEach(function (r) { (compactAt[without(r.qw, filler).join("")] || []).forEach(function (id) { if (phWho[id]) { var l = forItem[phItem[id]] = forItem[phItem[id]] || []; if (l.indexOf(phWho[id]) < 0) l.push(phWho[id]); } }); });
+        res.forEach(function (m) { m.who = forItem[m.item.n] || []; });
+      }
       res.families = out.families;
+      res.company = out.company;
       res.suggestion = codeQuery ? null : suggestFor(qw);
-      if (res.suggestion === qphrase) res.suggestion = null;
+      // A corrected query is only offered when it leads to a part by name.
+      if (res.suggestion === qw.join(" ") || (res.suggestion && res.closest && (opts.again || search(res.suggestion, { limit: 1, kinds: kinds, again: true }).closest))) res.suggestion = null;
       return res;
     }
 
@@ -509,9 +761,14 @@
       return out;
     }
 
-    return { search: search, family: family, families: FAMILIES, item: item, rates: rates, parentsOf: parentsOf, explode: explode, lineFor: lineFor, granular: granular,
+    // The companies whose own names for parts are in the data, the one with the most first.
+    var named = {};
+    items.forEach(function (it) { it.by.forEach(function (b) { named[b.who] = (named[b.who] || 0) + 1; }); });
+    var companies = Object.keys(named).sort(function (a, b) { return named[b] - named[a] || (companyName(a) < companyName(b) ? -1 : 1); });
+
+    return { search: search, family: family, families: FAMILIES, companies: companies, item: item, rates: rates, parentsOf: parentsOf, explode: explode, lineFor: lineFor, granular: granular,
       importRows: importRows, country: country,
-      items: items, norm: norm, words: words, editDistance: editDistance };
+      items: items, norm: norm, words: words, editDistance: editDistance, companyName: companyName };
   }
 
   return { create: create };

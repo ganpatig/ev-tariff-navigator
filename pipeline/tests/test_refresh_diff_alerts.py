@@ -15,21 +15,26 @@ def _offline(*args, **kw):
     raise FetchError("offline")
 
 
-def _fake_usitc(fixtures, monkeypatch, general="3.4%"):
-    items = json.loads((fixtures / "usitc_export_synthetic.json").read_text())
-    items[1]["general"] = general
-
+def _file(items):
     class F:
         url, sha256, fetched_at, cache_path = "fixture://usitc", "0" * 64, "2027-01-05T00:00:00Z", None
 
         def json(self):
             return items
+    return F()
+
+
+def _fake_usitc(fixtures, monkeypatch, general="3.4%"):
+    items = json.loads((fixtures / "usitc_export_synthetic.json").read_text())
+    items[1]["general"] = general
 
     def fake_heading(h):
         if h != "8507":
             raise FetchError("not in fixture")
-        return F()
+        return _file(items)
+    monkeypatch.setattr(usitc_hts, "fetch_all", _offline)
     monkeypatch.setattr(usitc_hts, "fetch_heading", fake_heading)
+    monkeypatch.setattr(usitc_hts, "fetch_release", lambda: "2027 HTS Revision 1")
 
 
 def test_refresh_applies_official_rates_and_reports_changes(curated, fixtures, monkeypatch):
@@ -42,7 +47,32 @@ def test_refresh_applies_official_rates_and_reports_changes(curated, fixtures, m
     src = next(s for s in data["sources"] if s["id"] == "SRC-USITC-HTS")
     assert src["retrieved"] == "2027-01-05" and src["verification"] == "official"
     # headings not in the fixture fail soft: curated values kept, errors listed
-    assert rep["errors"] and rep["connectors"]["us"]["lines"] >= 2
+    assert rep["errors"] and rep["connectors"]["us"]["lines"] >= 2 and rep["connectors"]["us"]["edition"] == "2027 HTS Revision 1"
+    assert rep["schedule"]["rows"] and not rep["schedule"]["complete"]  # Chapter 99 is not in the fixture
+
+
+def test_the_whole_us_schedule_is_one_request(curated, fixtures, monkeypatch):
+    rows = json.loads((fixtures / "usitc_export_synthetic.json").read_text())
+    rows += [{"htsno": c, "general": ""} for c in sorted({r["code"][:4] for r in curated["hs_catalog"]} | {"9903.94.05"})]
+    monkeypatch.setattr(usitc_hts, "fetch_all", lambda: _file(rows))
+    monkeypatch.setattr(usitc_hts, "fetch_heading", lambda h: pytest.fail("one request is enough"))
+    _, rep = refresh.refresh_live(curated, today="2027-01-05", connectors=("us",))
+    assert rep["errors"] == [] and len(rep["fetch_log"]) == 1
+    assert rep["schedule"]["complete"] and rep["schedule"]["rows"] == rows and rep["schedule"]["read_at"].endswith("Z")
+
+
+def test_a_us_site_that_does_not_answer_does_not_hold_up_the_rest(curated, monkeypatch):
+    tried = []
+
+    def slow(h):
+        tried.append(h)
+        raise FetchError("timed out")
+    monkeypatch.setattr(usitc_hts, "fetch_heading", slow)
+    monkeypatch.setattr(usitc_hts, "PATIENCE", -1)
+    before = {"connectors": {"us": {"lines": 374, "errors": 0}}, "rates": {}, "sources": {}}
+    _, rep = refresh.refresh_live(curated, today="2027-01-05", connectors=("us",), overlay=before)
+    assert tried == [] and any("too slow" in e for e in rep["errors"]) and rep["schedule"] is None
+    assert rep["overlay"]["connectors"]["us"] == {"lines": 374, "errors": 0}  # where the figures in use are from
 
 
 def test_refresh_fail_soft_keeps_curated(curated, monkeypatch):
@@ -50,7 +80,7 @@ def test_refresh_fail_soft_keeps_curated(curated, monkeypatch):
     monkeypatch.setattr(usitc_hts, "fetch_heading", lambda h: (_ for _ in ()).throw(FetchError("offline")))
     monkeypatch.setattr(uk_eu_tariff, "get", _offline)
     monkeypatch.setattr(national, "get", _offline)
-    monkeypatch.setattr(federal_register, "search", lambda since, term=None: (_ for _ in ()).throw(FetchError("offline")))
+    monkeypatch.setattr(federal_register, "search", lambda since, term=None, agencies=(): (_ for _ in ()).throw(FetchError("offline")))
     data, rep = refresh.refresh_live(curated, today="2027-01-05", connectors=("us", "uk", "eu", "fr", "national"))
     assert data["hs_catalog"] == before
     assert rep["changes"] == [] and len(rep["errors"]) > 10
@@ -59,7 +89,7 @@ def test_refresh_fail_soft_keeps_curated(curated, monkeypatch):
 
 def test_refresh_flags_federal_register_hits(curated, fixtures, monkeypatch):
     docs = federal_register.parse_results(json.loads((fixtures / "fr_documents_synthetic.json").read_text()))
-    monkeypatch.setattr(federal_register, "search", lambda since, term=None: docs)
+    monkeypatch.setattr(federal_register, "search", lambda since, term=None, agencies=(): docs)
     _, rep = refresh.refresh_live(curated, today="2027-01-05", connectors=("fr",), fr_since="2026-12-01")
     hits = {d["document_number"]: d["catalog_hits"] for d in rep["federal_register"]}
     assert "8507.60.0010" in hits["TEST-0001"] and hits["TEST-0002"] == []
@@ -192,7 +222,7 @@ def test_live_overlay_makes_live_snapshots_reproducible(tmp_path, fixtures, monk
     _fake_usitc(fixtures, monkeypatch, general="4.4%")
     monkeypatch.setattr(uk_eu_tariff, "get", _offline)
     docs = federal_register.parse_results(json.loads((fixtures / "fr_documents_synthetic.json").read_text()))
-    monkeypatch.setattr(federal_register, "search", lambda since, term=None: docs)
+    monkeypatch.setattr(federal_register, "search", lambda since, term=None, agencies=(): docs)
     live = build("live-r1", "2027-01-05T00:00:00Z", live=True, out_root=tmp_path / "s1", app_out=tmp_path / "a1", quiet=True,
                  fr_since="2026-12-01", curated=cur)
     assert (cur / "live_overlay.json").is_file()

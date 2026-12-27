@@ -1,10 +1,16 @@
 name: Website
 
-# Puts the app on GitHub Pages. Needs one setting, once: Settings > Pages > Source > GitHub Actions.
-# Then run it by hand once (Actions > Website > Run workflow). After that, every push to main updates the site.
+# Puts the app on GitHub Pages, and next to it the daily reading: the official tariffs as of today, which the app's
+# Refresh tariffs button downloads (docs/ARCHITECTURE.md, "The daily reading"). A push to main updates the app and keeps
+# the last reading; once a day, and when started by hand, the tariffs are read again.
+# Needs one setting, once: Settings > Pages > Source > GitHub Actions. Then run it by hand once (Actions > Website > Run
+# workflow). GitHub pauses the daily run after 60 days without activity in a public repository: the Actions tab then has a
+# button to turn it on again.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "41 10 * * *"   # every day, 10:41 UTC
   workflow_dispatch:
 
 permissions:
@@ -19,8 +25,9 @@ concurrency:
 jobs:
   deploy:
     # Without that setting a push skips this job instead of failing.
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
+    if: github.event_name != 'push' || github.event.repository.has_pages
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -29,14 +36,27 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
       - id: pages
         uses: actions/configure-pages@v6
       - name: Build the site
         env:
           SITE: ${{ steps.pages.outputs.base_url }}
           EVTN_HOME: ${{ steps.pages.outputs.base_url }}
+          EVTN_FEED: ${{ steps.pages.outputs.base_url }}/feed/
           EVTN_ISSUES: ${{ github.server_url }}/${{ github.repository }}/issues/new/choose
         run: python scripts/build_site.py --url "$SITE" --out _site
+      # A source that does not answer keeps its last figures, with the day they were read.
+      - name: Read the official tariffs
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+          READ: ${{ github.event_name == 'push' && 'none' || 'us,uk,eu,fr' }}
+        run: |
+          (cd pipeline && python -m evtariff.feed --prev "$SITE/feed" --out ../_site/feed --read "$READ")
+          node scripts/check_hts.js --feed _site/feed
+          python -c "import json; d = json.load(open('_site/feed/latest.json')); print(json.dumps({k: d.get(k) for k in ('made_at', 'sources', 'errors', 'hts')}, indent=1))"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
