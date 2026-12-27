@@ -47,6 +47,12 @@ def test_hash_is_deterministic(tmp_path):
     assert a["meta"]["snapshot_hash"] == b["meta"]["snapshot_hash"], "build time must not change the data hash"
 
 
+def test_built_files_have_the_same_line_endings_on_every_computer(tmp_path):
+    build("x-r1", "2026-12-19T00:00:00Z", out_root=tmp_path / "snapshots", app_out=tmp_path / "app", quiet=True)
+    files = [p for p in tmp_path.rglob("*") if p.is_file()]
+    assert len(files) == 5 and [p.name for p in files if b"\r" in p.read_bytes()] == []
+
+
 def test_rate_records_have_plan_fields(built):
     snap, tmp = built
     recs = read_csv(tmp / "snapshots" / "2026.12.19-test" / "rate_records.csv")
