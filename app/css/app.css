@@ -129,7 +129,12 @@ code, .hash { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; 
 .cat ul, ul.plain.by { list-style: none; margin: 0; padding: 0; }
 .cat li { break-inside: avoid; font-size: 0.9rem; }
 .cat .linkish { font-weight: 500; min-height: 28px; }
-.names ul.plain.by li { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.names .by > li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.names .by ul { list-style: none; margin: 0; padding: 0; }
+.names .by ul li { display: flex; justify-content: space-between; gap: 10px; padding: 1px 0; }
+.names .by > li > b { padding-top: 1px; }
+.names .by ~ .link { margin-top: 8px; font-size: 0.86rem; }
+.more:focus { outline: none; }
 
 /* ---------- a card that stays closed until it is wanted ---------- */
 .card.fold { padding: 0; }
@@ -532,7 +537,7 @@ ul.plain li { padding: 4px 0; font-size: 0.88rem; }
   .ctx-form, .ob-pick { grid-template-columns: minmax(0, 1fr); }
   .fold > summary, .fold-in { padding-left: 14px; padding-right: 14px; }
   .reads li { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .names ul.plain.by li { grid-template-columns: 100px minmax(0, 1fr) auto; }
+  .names .by > li { grid-template-columns: 100px minmax(0, 1fr); }
   .co-pick { grid-template-columns: minmax(0, 1fr); }
   .modal { padding: 18px 16px 16px; border-radius: 14px; }
   .modal-wrap { padding: 8px; }

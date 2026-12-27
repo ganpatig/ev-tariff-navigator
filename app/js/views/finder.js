@@ -36,7 +36,7 @@
     var systems = Object.keys(eng.SYSTEM_LABELS).map(function (s) { return { id: s, name: eng.SYSTEM_LABELS[s], parts: all.filter(function (it) { return it.system === s; }) }; }).filter(function (s) { return s.parts.length; });
     var cur = systems.filter(function (s) { return s.id === ui.sys; })[0], subs = [];
     if (cur) cur.parts.forEach(function (it) { if (subs.indexOf(it.subsystem) < 0) subs.push(it.subsystem); });
-    return '<p class="muted">Type what your company or supplier calls it. ' + (n.part_names ? n.part_names.toLocaleString("en-US") + " names lead to " + all.length + " parts and assemblies, with the names " + App.finder.companies.length + " companies use in their own manuals and catalogues. A misspelled name brings up the closest parts." : "A misspelled name brings up the closest parts.") + "</p>" +
+    return '<p class="muted">Type what your company or supplier calls it. ' + (n.part_names ? n.part_names.toLocaleString("en-US") + " names lead to " + all.length + " parts and assemblies, including what " + App.finder.companies.length + " companies call them. A misspelled name brings up the closest parts." : "A misspelled name brings up the closest parts.") + "</p>" +
       '<p class="lookup"><span>Try:</span> ' + EXAMPLES.map(function (x) { return '<button class="pick" data-fex="' + U.esc(x) + '">' + U.esc(x) + "</button>"; }).join("") + "</p>" +
       "<h3>Or browse by vehicle system</h3>" +
       '<div class="picks" role="group" aria-label="Vehicle system">' + systems.map(function (s) {

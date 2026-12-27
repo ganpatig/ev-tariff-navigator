@@ -13,7 +13,14 @@
    "pulled_at": "2026-12-26",
    "snapshot_hash": "82d5fed3b34834ca4f4240eade977da60110932ec4e960cf76194f941a11825b",
    "mode": "live-refresh"
+  },
+  {
+   "snapshot_id": "2026.12.27-r1",
+   "built_at": "2026-12-27T08:43:35Z",
+   "pulled_at": "2026-12-26",
+   "snapshot_hash": "dc4e14e46ae80fe9fb608e6da625ece18c52697d6e434c0044740575e2c0127b",
+   "mode": "live-refresh"
   }
  ],
- "latest": "2026.12.26-r1"
+ "latest": "2026.12.27-r1"
 }

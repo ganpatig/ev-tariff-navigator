@@ -28,7 +28,7 @@ C-MOD-BARR,Thermal-runaway barrier (mica / aerogel),mica|aerogel|fire barrier|th
 C-BUSBAR,"Busbar, copper or aluminium, fabricated",busbar|bus bar|cell connector|copper bar|interconnect,battery,Modules,8538.90.8180,3,CN|MX|DE|KR|US,BAT-CCS|CH-PDU|BAT-BDU|EP-INV,A busbar made for the pack or junction box is a part of that apparatus; bar stock is 7407.
 C-BUSBAR-STK,"Copper bar stock, rectangular",copper bar|busbar stock|flat bar,battery,Modules,7407.10.5010,8,DE|US|JP|CN,BAT-CCS,
 C-FPC,Flexible printed circuit (cell voltage sense),fpc|flex circuit|flexible pcb|sense circuit|voltage sense,battery,Modules,8534.00.0080,6,CN|KR|JP|TW,BAT-CCS,
-C-NTC,NTC thermistor (cell / coolant temperature),ntc|thermistor|temperature sensor|temp sensor|ptc,battery,BMS,8533.40.8070,0.3,CN|JP|DE|TW,BAT-CCS|BAT-BMS|EP-STATOR|TH-PTC,A thermistor in a housing with a lead may classify as a sensor (9025).
+C-NTC,NTC thermistor (cell / coolant temperature),ntc|thermistor|temperature sensor|temp sensor,battery,BMS,8533.40.8070,0.3,CN|JP|DE|TW,BAT-CCS|BAT-BMS|EP-STATOR|TH-PTC,A thermistor in a housing with a lead may classify as a sensor (9025).
 C-CCS-CARR,Busbar carrier / insulating frame (plastic),carrier|cell contacting carrier|insulator|busbar holder,battery,Modules,8547.20.0000,2,CN|MX|DE,BAT-CCS,
 C-MCU,"Microcontroller, 32-bit (automotive)",mcu|microcontroller|micro|processor|chip|controller ic,adas,E/E architecture,8542.31.0025,6,TW|DE|US|JP|MY|CN,BAT-BMS|EP-INV|CH-OBC|CH-DCDC|AD-ZONE|CS-EPS|BD-LAMP|AD-RAD|AD-TCU,
 C-AFE,Cell-monitor AFE IC,afe|bms ic|cell monitor|battery monitor ic|analog front end,battery,BMS,8542.39.0030,3,US|JP|DE|MY|CN,BAT-BMS,

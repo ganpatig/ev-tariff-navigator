@@ -379,6 +379,7 @@ C-NTC,coolant thermistor,,,
 C-NTC,thermal sensor,,,
 C-NTC,NTC element,,,
 C-NTC,thermistor chip,,,
+C-NTC,PTC thermistor,,,
 C-CCS-CARR,plastic busbar frame,,,
 C-CCS-CARR,busbar frame,,,
 C-CCS-CARR,busbar support,,,
@@ -902,8 +903,13 @@ C-FUSEBOX,engine compartment fuse box,,,
 C-FUSEBOX,engine room junction block,,,
 C-FUSEBOX,load box,,,
 C-FUSEBOX,electrical center,,,
+C-FUSEBOX,protection and switching unit,,,
+C-FUSEBOX,UPC,,,
+C-FUSEBOX,IPDM E/R,,,
 C-FUSEBOX,Power Distribution Center (PDC),,stellantis,https://static.nhtsa.gov/odi/tsbs/2025/MC-11018026-0001.pdf
 C-FUSEBOX,Fuse and fusible link block,,nissan,https://www.nissan.ie/content/dam/Nissan/ireland/Brochures/First%20Responders%20Guide/First%20responder%20guide%20ARIYA%20RHD.pdf
+C-FUSEBOX,ICU Junction Block,,kia,https://ownersmanual.kia.com/full_webhelp/NQ5KH/2025/en_US/topics/chapter9_16_3.html
+C-FUSEBOX,Power Distribution Box Assembly,,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11032027-0001.pdf
 C-WIRE,FLRY wire,,,
 C-WIRE,FLRY-B cable,,,
 C-WIRE,TXL wire,,,
@@ -1504,6 +1510,7 @@ C-POS-SENSOR,displacement sensor,,,
 C-POS-SENSOR,stroke sensor,,,
 C-POS-SENSOR,rotational speed sensor,,,
 C-POS-SENSOR,chassis height sensor,,,
+C-POS-SENSOR,Suspension Vertical Position Sensor,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-SIC-MODULE,SiC power module,,,
 C-SIC-MODULE,silicon carbide module,,,
 C-SIC-MODULE,half-bridge module,,,
@@ -1533,6 +1540,7 @@ C-CURR-SENS,closed loop current sensor,,,
 C-CURR-SENS,intelligent shunt,,,
 C-CURR-SENS,leakage current sensor,,,
 C-CURR-SENS,residual current monitor,,,
+C-CURR-SENS,Rogowski coil,,,
 C-DISCH-RES,active discharge resistor,,,
 C-DISCH-RES,passive discharge resistor,,,
 C-DISCH-RES,DC-link discharge resistor,,,
@@ -1547,6 +1555,7 @@ C-EMI-FILTER,suppression filter,,,
 C-EMI-FILTER,HV filter,,,
 C-EMI-FILTER,AC line filter,,,
 C-EMI-FILTER,common-mode filter,,,
+C-EMI-FILTER,EMC Filter Box,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-PUMP-MOTOR,brushless DC motor,,,
 C-PUMP-MOTOR,BLDC,,,
 C-PUMP-MOTOR,oil pump motor,,,
@@ -1701,7 +1710,10 @@ C-PTC-AIR,PTC heating element,,,
 C-PTC-AIR,PTC cabin heater,,,
 C-PTC-AIR,booster heater,,,
 C-PTC-AIR,supplementary heater,,,
+C-PTC-AIR,PTC,,,
 C-PTC-AIR,High-Voltage Heater (ZX17),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-PTC-AIR,High-Voltage Heater (PTC) Control Module (J848),,volkswagen,https://static.nhtsa.gov/odi/tsbs/2021/MC-10186407-0001.pdf
+C-PTC-AIR,Heating Element (PTC) 3 (Z132),,volkswagen,https://static.nhtsa.gov/odi/tsbs/2021/MC-10186407-0001.pdf
 C-HVAC-ACT,HVAC actuator,,,
 C-HVAC-ACT,blend door motor,,,
 C-HVAC-ACT,mode door actuator,,,
@@ -1794,6 +1806,7 @@ C-SOLV-REF,two-way refrigerant valve,,,
 C-SOLV-REF,magnetic valve,,,
 C-SOLV-REF,2-way valve,,,
 C-SOLV-REF,cut-off valve,,,
+C-SOLV-REF,Chiller Shut Off Valve,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-CHECKV,one-way valve,,,
 C-CHECKV,nonreturn valve,,,
 C-CHECKV,backflow preventer,,,
@@ -1928,6 +1941,9 @@ C-STAMPING,package tray panel,,,
 C-STAMPING,rear shelf panel,,,
 C-STAMPING,strut brace,,,
 C-STAMPING,body in white panel,,,
+C-STAMPING,shotgun,,,
+C-STAMPING,shotgun rail,,,
+C-STAMPING,upper rail,,,
 C-CAST-BODY,gigacast,,,
 C-CAST-BODY,megacasting,,,
 C-CAST-BODY,rear underbody casting,,,
@@ -2175,6 +2191,9 @@ C-AVAS,low speed noise emitter,,,
 C-AVAS,acoustic warning device,,,
 C-AVAS,artificial engine sound,,,
 C-AVAS,vehicle approach warning speaker,,,
+C-AVAS,vehicle sound for pedestrians,,,
+C-AVAS,VSP,,,
+C-AVAS,VSP speaker,,,
 C-WIPER,windscreen wiper,,,
 C-WIPER,wiper assembly,,,
 C-WIPER,front wiper system,,,
@@ -2270,6 +2289,9 @@ C-CTRL-ARM,semi-trailing arm,,,
 C-CTRL-ARM,control arm assembly,,,
 C-CTRL-ARM,lower wishbone,,,
 C-CTRL-ARM,upper wishbone,,,
+C-CTRL-ARM,Panhard rod,,,
+C-CTRL-ARM,track bar,,,
+C-CTRL-ARM,trackbar,,,
 C-CTRL-ARM,Front Upper Control Arm,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
 C-CTRL-ARM,Wishbone,,bmw,https://leebmann24.com/li/en/component/frnt-axle-support-wishbone-tension-strut-310624
 C-CTRL-ARM,Tension strut,,bmw,https://leebmann24.com/li/en/component/frnt-axle-support-wishbone-tension-strut-310624
@@ -2645,6 +2667,7 @@ C-ANTENNA,mast antenna,,,
 C-ANTENNA,antenna amplifier,,,
 C-ANTENNA,roof aerial,,,
 C-ANTENNA,combination antenna,,,
+C-ANTENNA,Multiband Antenna Module (MAM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-GNSS,GPS receiver,,,
 C-GNSS,positioning module,,,
 C-GNSS,location module,,,
@@ -2732,6 +2755,7 @@ C-AMP,audio power amplifier,,,
 C-AMP,multichannel amplifier,,,
 C-AMP,amplifier unit,,,
 C-AMP,Digital Sound System Control Module (J525),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-AMP,Audio Amplifier Module,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-THERMOSTAT,temperature controller,,,
 C-THERMOSTAT,temperature regulator,,,
 C-THERMOSTAT,thermal regulating unit,,,
@@ -2772,6 +2796,9 @@ C-CALIPER,four-piston caliper,,,
 C-CALIPER,disc brake cylinder,,,
 C-CALIPER,front disc brake cylinder,,,
 C-CALIPER,rear disc brake cylinder,,,
+C-CALIPER,EMB,,,
+C-CALIPER,EMB caliper,,,
+C-CALIPER,electromechanical brake caliper,,,
 C-ESC,ABS modulator,,,
 C-ESC,hydraulic control unit,,,
 C-ESC,HCU,,,
@@ -2800,6 +2827,9 @@ C-ESC,skid control ECU,,,
 C-ESC,anti-lock brake module,,,
 C-ESC,antilock brake control module,,,
 C-ESC,Hydraulic Control Unit - Brake (HCU),,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
+C-ESC,Brake Control Module 2 (BCM2),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+C-ESC,Electronic Brake Control Module (EBCM),,gm,https://static.nhtsa.gov/odi/tsbs/2017/MC-10114028-9999.pdf
+C-ESC,Hydraulic Electronic Control Unit (HECU),,hyundai,https://static.nhtsa.gov/odi/tsbs/2023/MC-10238346-0001.pdf
 C-BELT-RETR,seat belt retractor,,,
 C-BELT-RETR,seatbelt retractor,,,
 C-BELT-RETR,belt tensioner,,,
@@ -3086,6 +3116,8 @@ C-CELL-SUPERVISION-CIRCUIT-B,battery interface control module,,,
 C-CELL-SUPERVISION-CIRCUIT-B,cell controller,,,
 C-CELL-SUPERVISION-CIRCUIT-B,battery module control module,,,
 C-CELL-SUPERVISION-CIRCUIT-B,Battery Module Control Module (J1208),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-CELL-SUPERVISION-CIRCUIT-B,Brick Monitor Board (BMB),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-CELL-SUPERVISION-CIRCUIT-B,Cell Supervisory Circuit (CSC),,Jaguar Land Rover,https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V086-3810.pdf
 C-WIRELESS-BMS-MODULE,wireless battery management module,,,
 C-WIRELESS-BMS-MODULE,wireless cell monitoring,,,
 C-WIRELESS-BMS-MODULE,wBMS node,,,
@@ -3133,6 +3165,8 @@ C-BATTERY-JUNCTION-BOX-BDU-C,battery heater relay box,,,
 C-BATTERY-JUNCTION-BOX-BDU-C,High Voltage Battery Junction Box (HVBJB),,ford,https://static.nhtsa.gov/odi/rcl/2025/RCMN-25V441-8204.pdf
 C-BATTERY-JUNCTION-BOX-BDU-C,Bussed Electrical Center (BEC),,ford,https://static.nhtsa.gov/odi/rcl/2023/RMISC-23V687-5070.pdf
 C-BATTERY-JUNCTION-BOX-BDU-C,Power Relay Assembly (PRA),,hyundai,https://www.consumerreports.org/cars/car-recalls-defects/hyundai-recalls-cars-for-fire-risk-after-improper-repairs-a5704052490
+C-BATTERY-JUNCTION-BOX-BDU-C,Safety Box (S-Box),,bmw,https://static.nhtsa.gov/odi/tsbs/2016/MC-10151267-9999.pdf
+C-BATTERY-JUNCTION-BOX-BDU-C,Power Relay Assembly (PRA),,kia,https://static.nhtsa.gov/odi/tsbs/2025/MC-11025858-0001.pdf
 C-MID-PACK-FUSE,battery main fuse,,,
 C-MID-PACK-FUSE,pack main fuse,,,
 C-MID-PACK-FUSE,mid-battery fuse,,,
@@ -3241,6 +3275,8 @@ C-TRACTION-BATTERY-PACK-COMP,HV supply battery,,,
 C-TRACTION-BATTERY-PACK-COMP,EV supply battery,,,
 C-TRACTION-BATTERY-PACK-COMP,hybrid vehicle supply battery,,,
 C-TRACTION-BATTERY-PACK-COMP,EV battery assembly,,,
+C-TRACTION-BATTERY-PACK-COMP,CTB,,,
+C-TRACTION-BATTERY-PACK-COMP,Ultium battery,brand,,
 C-TRACTION-BATTERY-PACK-COMP,Drive Motor Battery,,gm,https://static.nhtsa.gov/odi/tsbs/2023/MC-10246269-0001.pdf
 C-TRACTION-BATTERY-PACK-COMP,High Voltage Drive Motor Battery,,gm,https://static.nhtsa.gov/odi/tsbs/2023/MC-10246269-0001.pdf
 C-TRACTION-BATTERY-PACK-COMP,High-voltage battery unit,,bmw,https://static.nhtsa.gov/odi/rcl/2022/RCRIT-22V541-5038.pdf
@@ -3250,6 +3286,8 @@ C-TRACTION-BATTERY-PACK-COMP,Intelligent Power Unit (IPU),,honda,https://global.
 C-TRACTION-BATTERY-PACK-COMP,Blade battery,,BYD,https://www.batterydesign.net/battery-cell/formats/prismatic-cells/blade-cells/
 C-TRACTION-BATTERY-PACK-COMP,Qilin battery,,CATL,https://www.batterydesign.net/catl-qilin-ctp-3-0/
 C-TRACTION-BATTERY-PACK-COMP,CTP 3.0,,CATL,https://www.batterydesign.net/catl-qilin-ctp-3-0/
+C-TRACTION-BATTERY-PACK-COMP,EV Supply Battery Assembly,,toyota,https://static.nhtsa.gov/odi/tsbs/2022/MC-10228592-9999.pdf
+C-TRACTION-BATTERY-PACK-COMP,EV Supply Battery Assembly,,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11029337-0001.pdf
 C-12-V-LEAD-ACID-BATTERY,absorbent glass mat battery,,,
 C-12-V-LEAD-ACID-BATTERY,lead acid battery,,,
 C-12-V-LEAD-ACID-BATTERY,EFB battery,,,
@@ -3291,9 +3329,11 @@ C-TRACTION-MOTOR-COMPLETE,drive motor assembly,,,
 C-TRACTION-MOTOR-COMPLETE,hybrid motor,,,
 C-TRACTION-MOTOR-COMPLETE,P2 motor,,,
 C-TRACTION-MOTOR-COMPLETE,three-phase current drive,,,
+C-TRACTION-MOTOR-COMPLETE,electrical machine,,,
 C-TRACTION-MOTOR-COMPLETE,Three-phase Current Drive (VX54),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
 C-TRACTION-MOTOR-COMPLETE,Traction motor,,nissan,https://www.nissan.ie/content/dam/Nissan/ireland/Brochures/First%20Responders%20Guide/First%20responder%20guide%20ARIYA%20RHD.pdf
 C-TRACTION-MOTOR-COMPLETE,Electric Drive Motor Unit,,honda,https://www.honda.ca/Content/honda.ca/6C961E95-178A-4027-B436-70DB08975B06/GenericContent_FFH/2021-03-March/2018-21%20Clarity%20Plug%20In%20Hybrid%20Emergency%20Repsonse%20Guide%20V1-CH-E.pdf
+C-TRACTION-MOTOR-COMPLETE,Power motor,,BYD,https://www.byd.com/material/byd-site/za/warranty-%26-service-booklets/ATTO%203%20WARRANTY%20%26%20SERVICE%20BOOKLET.pdf
 C-STATOR-WINDING-ASSEMBLY,copper winding,,,
 C-STATOR-WINDING-ASSEMBLY,stator windings,,,
 C-STATOR-WINDING-ASSEMBLY,wound coil,,,
@@ -3432,6 +3472,11 @@ C-ELECTRIC-DRIVE-UNIT-E-AXLE,drive unit assembly,,,
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,electric powertrain module,,,
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,electric drivetrain,,,
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,EV transmission and motor assembly,,,
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,large drive unit,,,
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,LDU,,,
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,small drive unit,,,
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,SDU,,,
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,Ultium Drive,brand,,
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,Front Drive Unit (FDU),,rivian,https://rts.i-car.com/images/pdf/oem-info/rivian/service-guidelines/76470x.pdf
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,Rear Drive Unit (RDU),,rivian,https://rts.i-car.com/images/pdf/oem-info/rivian/service-guidelines/76470x.pdf
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,Drive Unit - Rear (3DU),,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
@@ -3450,6 +3495,10 @@ C-ELECTRIC-DRIVE-UNIT-E-AXLE,EMR4,,Vitesco,https://continental.com/en/press/pres
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,Electronics motor reducer,,Vitesco,https://continental.com/en/press/press-releases/20210708-emr4
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,Integrated Drive Module (iDM),,BorgWarner,https://www.autocarpro.in/feature/borgwarner-targets-ev-makers-with-integrated-drive-module-80555
 C-ELECTRIC-DRIVE-UNIT-E-AXLE,Electric axle,,Valeo,https://valeo.com/en/catalogue/pts/high-voltage-300kw-electric-axle
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,Drive Unit - Rear - Large,,tesla,https://service.tesla.com/docs/ModelS/ServiceManual/en-us/GUID-A3176FC5-380C-4678-8E0D-F7B030502F10.html
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,Drive Unit - Rear - Small,,tesla,https://service.tesla.com/docs/ModelS/ServiceManual/en-us/GUID-77DF84D4-0A96-418F-92B8-193295D89FA9.html
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,Electric Front Axle Drive (EFAD),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+C-ELECTRIC-DRIVE-UNIT-E-AXLE,Electric powertrain (eATS),,mercedes,https://www.automotiveworld.com/news-releases/daimler-the-eqs-the-first-electric-vehicle-in-the-luxury-class/
 C-GEARBOX-INPUT-SHAFT,first shaft,,,
 C-GEARBOX-INPUT-SHAFT,primary shaft,,,
 C-GEARBOX-INPUT-SHAFT,input gear shaft,,,
@@ -3663,6 +3712,10 @@ C-CHARGING-COMMUNICATION-CON,charge management module,,,
 C-CHARGING-COMMUNICATION-CON,automatic charging control unit,,,
 C-CHARGING-COMMUNICATION-CON,ECU - Charge Port,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
 C-CHARGING-COMMUNICATION-CON,Controller - Charge Port,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
+C-CHARGING-COMMUNICATION-CON,Grid Communication Charging Controller (GCCC),,volvo,https://static.nhtsa.gov/odi/tsbs/2026/MC-11032663-0001.pdf
+C-CHARGING-COMMUNICATION-CON,Charging Interface Module (LIM),,bmw,https://static.nhtsa.gov/odi/tsbs/2017/MC-10146553-9999.pdf
+C-CHARGING-COMMUNICATION-CON,Vehicle Charging Management System (VCMS),,kia,https://static.nhtsa.gov/odi/tsbs/2025/MC-11023287-0001.pdf
+C-CHARGING-COMMUNICATION-CON,Plug In Control ECU (PWC),,toyota,https://static.nhtsa.gov/odi/tsbs/2023/MC-10241410-9999.pdf
 C-WIRELESS-CHARGING-PAD-VEHI,inductive charging pad,,,
 C-WIRELESS-CHARGING-PAD-VEHI,wireless power receiver,,,
 C-WIRELESS-CHARGING-PAD-VEHI,WPT pad,,,
@@ -3690,6 +3743,7 @@ C-HOME-WALLBOX-AC-CHARGER,residential charger,,,
 C-HOME-WALLBOX-AC-CHARGER,wall-mounted charger,,,
 C-HOME-WALLBOX-AC-CHARGER,home charging unit,,,
 C-HOME-WALLBOX-AC-CHARGER,11 kW wallbox,,,
+C-HOME-WALLBOX-AC-CHARGER,High Power Wall Connector (HPWC),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
 C-DC-FAST-CHARGER-STATION,rapid charger,,,
 C-DC-FAST-CHARGER-STATION,level 3 charger,,,
 C-DC-FAST-CHARGER-STATION,L3 charger,,,
@@ -3788,6 +3842,7 @@ C-AIR-QUALITY-SENSOR,carbon dioxide sensor,,,
 C-AIR-QUALITY-SENSOR,odour sensor,,,
 C-AIR-QUALITY-SENSOR,Air Quality Sensor (G238),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
 C-AIR-QUALITY-SENSOR,Vehicle Interior Carbon Dioxide Concentration Sensor (G929),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-AIR-QUALITY-SENSOR,Airborne Particulate Matter Sensor,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-HUMIDITY-SENSOR,relative humidity sensor,,,
 C-HUMIDITY-SENSOR,fog sensor,,,
 C-HUMIDITY-SENSOR,anti-fog sensor,,,
@@ -3806,6 +3861,7 @@ C-CABIN-AIR-IONIZER-PURIFIER,cabin purifier,,,
 C-CABIN-AIR-IONIZER-PURIFIER,UV air purifier,,,
 C-CABIN-AIR-IONIZER-PURIFIER,ionisation unit,,,
 C-CABIN-AIR-IONIZER-PURIFIER,air purification system,,,
+C-CABIN-AIR-IONIZER-PURIFIER,Air Ionizer Unit,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-HVAC-AIR-DUCT,ventilation duct,,,
 C-HVAC-AIR-DUCT,floor duct,,,
 C-HVAC-AIR-DUCT,rear air duct,,,
@@ -3893,6 +3949,12 @@ C-THERMAL-MANAGEMENT-CONTROL,heat pump controller,,,
 C-THERMAL-MANAGEMENT-CONTROL,HVAC control head,,,
 C-THERMAL-MANAGEMENT-CONTROL,climate control head,,,
 C-THERMAL-MANAGEMENT-CONTROL,climate control panel,,,
+C-THERMAL-MANAGEMENT-CONTROL,front controls interface module,,,
+C-THERMAL-MANAGEMENT-CONTROL,FCIM,,,
+C-THERMAL-MANAGEMENT-CONTROL,Remote Climate Control Module (RCCM),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-THERMAL-MANAGEMENT-CONTROL,Climate Control Module (CCM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+C-THERMAL-MANAGEMENT-CONTROL,Air Conditioning Amplifier Assembly,,toyota,https://static.nhtsa.gov/odi/tsbs/2022/MC-10228592-9999.pdf
+C-THERMAL-MANAGEMENT-CONTROL,Heating and Air Conditioning Control Module (J979),,volkswagen,https://static.nhtsa.gov/odi/tsbs/2021/MC-10186407-0001.pdf
 C-HOOD-BONNET,engine hood,,,
 C-HOOD-BONNET,front hood,,,
 C-HOOD-BONNET,hood panel,,,
@@ -4072,6 +4134,7 @@ C-ACTIVE-GRILLE-SHUTTER,radiator roller blind,,,
 C-ACTIVE-GRILLE-SHUTTER,active cooling flap,,,
 C-ACTIVE-GRILLE-SHUTTER,active radiator shutter,,,
 C-ACTIVE-GRILLE-SHUTTER,Active Grille Shutter,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
+C-ACTIVE-GRILLE-SHUTTER,Active Air Flap (AAF),,hyundai,https://static.nhtsa.gov/odi/tsbs/2023/MC-10243363-0001.pdf
 C-REAR-SPOILER,tailgate spoiler,,,
 C-REAR-SPOILER,roof spoiler,,,
 C-REAR-SPOILER,decklid spoiler,,,
@@ -4514,6 +4577,7 @@ C-INTERIOR-REAR-VIEW-MIRROR,anti-dazzle mirror,,,
 C-INTERIOR-REAR-VIEW-MIRROR,digital rear view mirror,,,
 C-INTERIOR-REAR-VIEW-MIRROR,smart mirror,,,
 C-INTERIOR-REAR-VIEW-MIRROR,full display mirror,,,
+C-INTERIOR-REAR-VIEW-MIRROR,Interior Rear View Mirror Module (IRMM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-ACCELERATOR-PEDAL-MODULE,accelerator pedal position sensor,,,
 C-ACCELERATOR-PEDAL-MODULE,APP sensor,,,
 C-ACCELERATOR-PEDAL-MODULE,accelerator pedal assembly,,,
@@ -4733,6 +4797,7 @@ C-AIRBAG-CONTROL-UNIT,SRS Unit,,honda,https://www.honda.ca/Content/honda.ca/6C96
 C-AIRBAG-CONTROL-UNIT,Air bag diagnosis sensor,,nissan,https://www.nissan.ie/content/dam/Nissan/ireland/Brochures/First%20Responders%20Guide/First%20responder%20guide%20ARIYA%20RHD.pdf
 C-AIRBAG-CONTROL-UNIT,Airbag Control Module (J234),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
 C-AIRBAG-CONTROL-UNIT,Restraint Control Module,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
+C-AIRBAG-CONTROL-UNIT,Occupant Restraint Controller (ORC),,stellantis,https://static.nhtsa.gov/odi/rcl/2025/RCRIT-25V882-4503.pdf
 C-CRASH-SENSOR,front impact sensor,,,
 C-CRASH-SENSOR,side impact sensor,,,
 C-CRASH-SENSOR,airbag sensor,,,
@@ -4877,6 +4942,7 @@ C-STEERING-COLUMN-LOCK,steering lock assembly,,,
 C-STEERING-COLUMN-LOCK,steering column lock module,,,
 C-STEERING-COLUMN-LOCK,steering lock actuator,,,
 C-STEERING-COLUMN-LOCK,steering column lock control module,,,
+C-STEERING-COLUMN-LOCK,Steering Column Lock (SCL),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-STEERING-COLUMN-SWITCH-STA,multifunction switch,,,
 C-STEERING-COLUMN-SWITCH-STA,multi-function switch,,,
 C-STEERING-COLUMN-SWITCH-STA,column stalk,,,
@@ -4900,6 +4966,9 @@ C-STEERING-COLUMN-SWITCH-STA,steering stalk,,,
 C-STEERING-COLUMN-SWITCH-STA,steering column electronics,,,
 C-STEERING-COLUMN-SWITCH-STA,SCCM,,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11014834-0001.pdf
 C-STEERING-COLUMN-SWITCH-STA,Steering Column Electronics Control Module (J527),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-STEERING-COLUMN-SWITCH-STA,Steering Column Control Module (SCCM),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-STEERING-COLUMN-SWITCH-STA,Steering Wheel Module (SWM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+C-STEERING-COLUMN-SWITCH-STA,Steering Column Control Module (SCCM),,stellantis,https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V199-8090.pdf
 C-STEERING-WHEEL-SWITCHES,steering wheel buttons,,,
 C-STEERING-WHEEL-SWITCHES,steering wheel switch,,,
 C-STEERING-WHEEL-SWITCHES,steering wheel switch pack,,,
@@ -4972,6 +5041,7 @@ C-FRONT-SUBFRAME,engine carrier,,,
 C-FRONT-SUBFRAME,suspension subframe,,,
 C-FRONT-SUBFRAME,front suspension frame,,,
 C-FRONT-SUBFRAME,front suspension cradle,,,
+C-FRONT-SUBFRAME,assembly carrier,,,
 C-FRONT-SUBFRAME,Front Subframe,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
 C-REAR-SUBFRAME,rear axle carrier,,,
 C-REAR-SUBFRAME,rear axle subframe,,,
@@ -5142,6 +5212,11 @@ C-ELECTRO-MECHANICAL-BRAKE-B,Decoupled power brake (DPB),,Bosch,https://www.bosc
 C-ELECTRO-MECHANICAL-BRAKE-B,By-wire actuator (BWA),,Bosch,https://www.bosch-engineering.com/services/mobility-solutions/motion/braking-systems/
 C-ELECTRO-MECHANICAL-BRAKE-B,Integrated Brake Control (IBC),,ZF,https://press.zf.com/press/en/releases/release_80320.html
 C-ELECTRO-MECHANICAL-BRAKE-B,MK C1,,Continental,https://continental.com/en/press/press-releases/mk-c1-brake-system
+C-ELECTRO-MECHANICAL-BRAKE-B,Electromechanical Brake Booster (IBST),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-ELECTRO-MECHANICAL-BRAKE-B,Brake Booster Module (BBM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+C-ELECTRO-MECHANICAL-BRAKE-B,Integrated Electronic Brake,,hyundai,https://static.nhtsa.gov/odi/rcl/2020/RCLYLY-20V748-0797.pdf
+C-ELECTRO-MECHANICAL-BRAKE-B,Integrated Electronic Booster (IEB),,kia,https://static.nhtsa.gov/odi/tsbs/2024/MC-11008143-0001.pdf
+C-ELECTRO-MECHANICAL-BRAKE-B,Integrated Electronic Brake (IEB),,kia,https://static.nhtsa.gov/odi/tsbs/2025/MC-11025763-0001.pdf
 C-ELECTRIC-PARKING-BRAKE-ACT,electronic parking brake,,,
 C-ELECTRIC-PARKING-BRAKE-ACT,EPB motor,,,
 C-ELECTRIC-PARKING-BRAKE-ACT,EPB actuator,,,
@@ -5492,6 +5567,7 @@ C-CORNER-RADAR,lane change sensor,,,
 C-CORNER-RADAR,side detection sensor,,,
 C-CORNER-RADAR,lane change assistance control module,,,
 C-CORNER-RADAR,Lane Change Assistance Control Module (J769),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-CORNER-RADAR,Blind Spot Detection Module (BLIS),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-THERMAL-NIGHT-VISION-CAMER,night vision camera,,,
 C-THERMAL-NIGHT-VISION-CAMER,thermal camera,,,
 C-THERMAL-NIGHT-VISION-CAMER,far infrared camera,,,
@@ -5515,6 +5591,7 @@ C-DRIVER-MONITORING-CAMERA,driver attention monitor,,,
 C-DRIVER-MONITORING-CAMERA,driver monitoring unit,,,
 C-DRIVER-MONITORING-CAMERA,in-vehicle camera,,,
 C-DRIVER-MONITORING-CAMERA,eye tracker,,,
+C-DRIVER-MONITORING-CAMERA,Driver Status Monitor Camera Module (DSMC),,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11023196-0001.pdf
 C-SURROUND-VIEW-CAMERA,around view camera,,,
 C-SURROUND-VIEW-CAMERA,around-view monitor camera,,,
 C-SURROUND-VIEW-CAMERA,360-degree camera,,,
@@ -5588,6 +5665,7 @@ C-INERTIAL-MEASUREMENT-UNIT,combined sensor,,,
 C-INERTIAL-MEASUREMENT-UNIT,acceleration sensor,,,
 C-INERTIAL-MEASUREMENT-UNIT,tilt sensor,,,
 C-INERTIAL-MEASUREMENT-UNIT,inclination sensor,,,
+C-INERTIAL-MEASUREMENT-UNIT,Yaw Rate Sensor (YRS),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
 C-RAIN-LIGHT-SENSOR,rain and light sensor,,,
 C-RAIN-LIGHT-SENSOR,rain light solar sensor,,,
 C-RAIN-LIGHT-SENSOR,solar sensor,,,
@@ -5601,6 +5679,7 @@ C-RAIN-LIGHT-SENSOR,dusk sensor,,,
 C-RAIN-LIGHT-SENSOR,solar radiation sensor,,,
 C-RAIN-LIGHT-SENSOR,sunlight sensor,,,
 C-RAIN-LIGHT-SENSOR,auto headlight sensor,,,
+C-RAIN-LIGHT-SENSOR,Rain and Light Sensor Module (RLSM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-12-V-BATTERY-SENSOR,IBS sensor,,,
 C-12-V-BATTERY-SENSOR,electronic battery sensor,,,
 C-12-V-BATTERY-SENSOR,battery state sensor,,,
@@ -5611,6 +5690,8 @@ C-12-V-BATTERY-SENSOR,battery monitoring control module,,,
 C-12-V-BATTERY-SENSOR,LIN battery sensor,,,
 C-12-V-BATTERY-SENSOR,battery condition sensor,,,
 C-12-V-BATTERY-SENSOR,Battery Monitoring Control Module (J367),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-12-V-BATTERY-SENSOR,Intelligent Battery Sensor (IBS),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-12-V-BATTERY-SENSOR,Battery Monitoring Sensor,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-CAMERA-IMAGE-SIGNAL-PROCES,ISP chip,,,
 C-CAMERA-IMAGE-SIGNAL-PROCES,image processor IC,,,
 C-CAMERA-IMAGE-SIGNAL-PROCES,vision processor,,,
@@ -5655,7 +5736,10 @@ C-UWB-DIGITAL-KEY-MODULE,UWB sensor,,,
 C-UWB-DIGITAL-KEY-MODULE,smartphone key,,,
 C-UWB-DIGITAL-KEY-MODULE,immobiliser control unit,,,
 C-UWB-DIGITAL-KEY-MODULE,immobilizer module,,,
+C-UWB-DIGITAL-KEY-MODULE,start stop unit,,,
 C-UWB-DIGITAL-KEY-MODULE,Access/Start System Interface (J965),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-UWB-DIGITAL-KEY-MODULE,Vehicle Controller - Security (VCSEC),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-UWB-DIGITAL-KEY-MODULE,Phone as Key Module (PAKM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-NFC-CARD-READER,NFC reader,,,
 C-NFC-CARD-READER,NFC module,,,
 C-NFC-CARD-READER,NFC antenna,,,
@@ -5682,9 +5766,16 @@ C-CENTRAL-GATEWAY,serial data gateway module,,,
 C-CENTRAL-GATEWAY,gateway control unit,,,
 C-CENTRAL-GATEWAY,data bus interface,,,
 C-CENTRAL-GATEWAY,diagnostic interface,,,
+C-CENTRAL-GATEWAY,integrated gateway power module,,,
+C-CENTRAL-GATEWAY,IGPM,,,
 C-CENTRAL-GATEWAY,Gateway Module (GWM),,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11014834-0001.pdf
 C-CENTRAL-GATEWAY,Data Bus Onboard Diagnostic Interface (J533),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
 C-CENTRAL-GATEWAY,ICAS1,,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-CENTRAL-GATEWAY,Gateway Module (GTW),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-CENTRAL-GATEWAY,Vehicle Gateway Module (VGM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+C-CENTRAL-GATEWAY,Central Communication Unit (CCU),,kia,https://static.nhtsa.gov/odi/tsbs/2025/MC-11023287-0001.pdf
+C-CENTRAL-GATEWAY,CAN Gateway,,nissan,https://static.nhtsa.gov/odi/tsbs/2025/MC-11012274-0001.pdf
+C-CENTRAL-GATEWAY,Security Gateway Module (SGW),,stellantis,https://static.nhtsa.gov/odi/tsbs/2019/MC-10220108-9999.pdf
 C-ECALL-MODULE,emergency call module,,,
 C-ECALL-MODULE,SOS button module,,,
 C-ECALL-MODULE,emergency calling unit,,,
@@ -5849,10 +5940,24 @@ C-BODY-CONTROL-MODULE,comfort control module,,,
 C-BODY-CONTROL-MODULE,comfort control unit,,,
 C-BODY-CONTROL-MODULE,body ECU,,,
 C-BODY-CONTROL-MODULE,vehicle electrical system control module,,,
+C-BODY-CONTROL-MODULE,front body control module,,,
+C-BODY-CONTROL-MODULE,FBCM,,,
+C-BODY-CONTROL-MODULE,rear body control module,,,
+C-BODY-CONTROL-MODULE,RBCM,,,
+C-BODY-CONTROL-MODULE,multiplex integrated control unit,,,
+C-BODY-CONTROL-MODULE,MICU,,,
+C-BODY-CONTROL-MODULE,IBU,,,
+C-BODY-CONTROL-MODULE,passenger compartment control unit,,,
+C-BODY-CONTROL-MODULE,UCH,,,
+C-BODY-CONTROL-MODULE,body integrated unit,,,
+C-BODY-CONTROL-MODULE,BIU,,,
 C-BODY-CONTROL-MODULE,BCM,,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11014834-0001.pdf
 C-BODY-CONTROL-MODULE,Central Electronic Module (CEM),,volvo,https://cdn.volvotechinfo.com/ver/MY2021-XC40RechargeFullElectric.pdf
 C-BODY-CONTROL-MODULE,Signal Acquisition and Activation Module (SAM),,mercedes,https://wolfautoparts.com/signal-acquisition-activation-module-sam-2059006047-ps136817.html
 C-BODY-CONTROL-MODULE,Vehicle Electrical System Control Module (J519),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-BODY-CONTROL-MODULE,Body Control Module (K9),,gm,https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V481-5895.pdf
+C-BODY-CONTROL-MODULE,Integrated Body Control Unit (IBU),,kia,https://ownersmanual.kia.com/full_webhelp/NQ5KH/2025/en_US/topics/chapter9_16_3.html
+C-BODY-CONTROL-MODULE,Main Body ECU,,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11032027-0001.pdf
 C-DOOR-CONTROL-MODULE,door module ECU,,,
 C-DOOR-CONTROL-MODULE,driver door module,,,
 C-DOOR-CONTROL-MODULE,passenger door module,,,
@@ -6649,6 +6754,7 @@ C-WIPER-MOTOR,wiper gear motor,,,
 C-WIPER-MOTOR,reversing wiper motor,,,
 C-WIPER-MOTOR,wiper motor assembly,,,
 C-WIPER-MOTOR,Windshield Wiper Motor (V217),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-WIPER-MOTOR,Wiper Motor Module (WMM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-HEADLAMP-HOUSING,headlight housing,,,
 C-HEADLAMP-HOUSING,headlight body,,,
 C-HEADLAMP-HOUSING,headlamp body,,,
@@ -6724,6 +6830,8 @@ C-GEAR-SELECTOR-SHIFT-BY-WIR,gear selector module,,,
 C-GEAR-SELECTOR-SHIFT-BY-WIR,shift control module,,,
 C-GEAR-SELECTOR-SHIFT-BY-WIR,column-mounted shifter,,,
 C-GEAR-SELECTOR-SHIFT-BY-WIR,Driving Mode Selector,,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10877.pdf
+C-GEAR-SELECTOR-SHIFT-BY-WIR,Electronic Gear Selector Module (EGSM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+C-GEAR-SELECTOR-SHIFT-BY-WIR,Shifter Control Unit (SCU),,hyundai,https://static.nhtsa.gov/odi/rcl/2022/RCLRPT-22V324-8424.PDF
 C-DRIVE-MODE-SELECTOR-KNOB,driving mode selector,,,
 C-DRIVE-MODE-SELECTOR-KNOB,driving mode switch,,,
 C-DRIVE-MODE-SELECTOR-KNOB,drive mode dial,,,
@@ -7026,9 +7134,17 @@ C-VEHICLE-CONTROL-UNIT,propulsion control module,,,
 C-VEHICLE-CONTROL-UNIT,drivetrain control module,,,
 C-VEHICLE-CONTROL-UNIT,vehicle integration control module,,,
 C-VEHICLE-CONTROL-UNIT,hybrid powertrain control module,,,
+C-VEHICLE-CONTROL-UNIT,HV ECU,,,
+C-VEHICLE-CONTROL-UNIT,hybrid vehicle control ECU,,,
+C-VEHICLE-CONTROL-UNIT,power management control ECU,,,
 C-VEHICLE-CONTROL-UNIT,Vehicle Control Unit (VCU),,kia,https://static.nhtsa.gov/odi/inv/2023/INCLA-PE23012-18975.pdf
 C-VEHICLE-CONTROL-UNIT,Vehicle Control Module (VCM),,nissan,https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V700-9657.pdf
 C-VEHICLE-CONTROL-UNIT,EVCU,,stellantis,https://static.nhtsa.gov/odi/tsbs/2025/MC-11018026-0001.pdf
+C-VEHICLE-CONTROL-UNIT,Hybrid/EV Powertrain Control Module 2 (HPCM2),,gm,https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V481-5895.pdf
+C-VEHICLE-CONTROL-UNIT,K114B,,gm,https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V481-5895.pdf
+C-VEHICLE-CONTROL-UNIT,EV Control ECU,,toyota,https://static.nhtsa.gov/odi/tsbs/2022/MC-10228592-9999.pdf
+C-VEHICLE-CONTROL-UNIT,EV Control ECU,,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11029337-0001.pdf
+C-VEHICLE-CONTROL-UNIT,Engine/Motor Control Module (J623),,volkswagen,https://static.nhtsa.gov/odi/tsbs/2021/MC-10186407-0001.pdf
 C-SUSPENSION-CONTROL-UNIT,air suspension ECU,,,
 C-SUSPENSION-CONTROL-UNIT,air suspension controller,,,
 C-SUSPENSION-CONTROL-UNIT,adaptive damping control module,,,
@@ -7047,6 +7163,8 @@ C-SUSPENSION-CONTROL-UNIT,chassis control module,,,
 C-SUSPENSION-CONTROL-UNIT,chassis domain controller,,,
 C-SUSPENSION-CONTROL-UNIT,active roll control module,,,
 C-SUSPENSION-CONTROL-UNIT,vertical dynamics controller,,,
+C-SUSPENSION-CONTROL-UNIT,Tesla Air Suspension Controller (TAS),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-SUSPENSION-CONTROL-UNIT,Vehicle Dynamics Domain Master (VDDM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 C-TRANSMISSION-AWD-CONTROL-U,TCM,,,
 C-TRANSMISSION-AWD-CONTROL-U,transmission ECU,,,
 C-TRANSMISSION-AWD-CONTROL-U,transmission controller,,,
@@ -7107,6 +7225,8 @@ C-SEAT-CONTROL-MODULE,rear seat control module,,,
 C-SEAT-CONTROL-MODULE,seat position memory unit,,,
 C-SEAT-CONTROL-MODULE,Power rear seat control unit,,kia,https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V173-8909.pdf
 C-SEAT-CONTROL-MODULE,Driver Seat Adjustment Control Module (J810),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+C-SEAT-CONTROL-MODULE,Memory Seat Module (MSM),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+C-SEAT-CONTROL-MODULE,Driver Front Seat Module (DSM),,ford,https://static.nhtsa.gov/odi/tsbs/2026/MC-11027722-0001.pdf
 C-PARKING-ASSIST-CONTROL-UNI,PAM,,,
 C-PARKING-ASSIST-CONTROL-UNI,PDC control unit,,,
 C-PARKING-ASSIST-CONTROL-UNI,PDC module,,,
@@ -7121,6 +7241,7 @@ C-PARKING-ASSIST-CONTROL-UNI,clearance sonar ECU,,,
 C-PARKING-ASSIST-CONTROL-UNI,reverse aid module,,,
 C-PARKING-ASSIST-CONTROL-UNI,parking aid control module,,,
 C-PARKING-ASSIST-CONTROL-UNI,Parking Assist ECU,,subaru,https://static.nhtsa.gov/odi/rcl/2025/RCRIT-25V744-3849.pdf
+C-PARKING-ASSIST-CONTROL-UNI,Park Assist ECU,,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
 C-TRAILER-TOW-MODULE,trailer light module,,,
 C-TRAILER-TOW-MODULE,trailer lighting module,,,
 C-TRAILER-TOW-MODULE,trailer brake controller,,,
@@ -7558,6 +7679,13 @@ BAT-BMS,SME,,bmw,https://static.nhtsa.gov/odi/rcl/2022/RCRIT-22V541-5038.pdf
 BAT-BMS,Battery Management System (BMS),,mercedes,https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V050-5998.pdf
 BAT-BMS,High-voltage battery electronic control unit,,honda,https://www.honda.ca/Content/honda.ca/0bd21cfc-bc95-41b4-8111-c5b3c5142ad6/GenericContent_FFH/2024-04/2024%20Prologue%20Emergency%20Response%20Guide.pdf
 BAT-BMS,High voltage controller (HVC),,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/GUID-30AA424E-D9A3-4CCF-B948-C1776C851A0D.html
+BAT-BMS,High Voltage Battery Management System (HVBMS),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+BAT-BMS,High Voltage Processor (HVP),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+BAT-BMS,Battery Management Electronics (SME),,bmw,https://static.nhtsa.gov/odi/tsbs/2016/MC-10146788-9999.pdf
+BAT-BMS,Battery Energy Control Module (BECM),,Jaguar Land Rover,https://static.nhtsa.gov/odi/rcl/2023/RCRIT-23V709-1634.pdf
+BAT-BMS,EV Battery ECU,,toyota,https://static.nhtsa.gov/odi/tsbs/2023/MC-10241410-9999.pdf
+BAT-BMS,BAT ECU,,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11029337-0001.pdf
+BAT-BMS,Battery Energy Control Module (BECM),,honda,https://static.nhtsa.gov/odi/tsbs/2025/MC-11019250-0001.pdf
 BAT-BDU,HV disconnect unit,,,
 BAT-BDU,contactor module,,,
 BAT-BDU,battery relay box,,,
@@ -7893,6 +8021,8 @@ EP-INV,rear inverter,,,
 EP-INV,traction drive inverter,,,
 EP-INV,generator inverter,,,
 EP-INV,hybrid inverter,,,
+EP-INV,SPIM,,,
+EP-INV,VTOG,,,
 EP-INV,Drive Motor Control Module,,gm,https://static.nhtsa.gov/odi/tsbs/2024/MC-10252071-0001.pdf
 EP-INV,Power Inverter Module (PIM),,stellantis,https://static.nhtsa.gov/odi/tsbs/2023/MC-10241117-9999.pdf
 EP-INV,Pulse inverter,,volkswagen,https://www.volkswagen-newsroom.com/en/press-releases/new-drive-for-the-all-electric-id-family-more-performance-and-higher-efficiency-15699
@@ -7905,6 +8035,25 @@ EP-INV,Power Drive Unit (PDU),,honda,https://global.honda/en/tech/two_motor_hybr
 EP-INV,EME Control Unit,,bmw,https://static.nhtsa.gov/odi/rcl/2022/RCRIT-22V541-5038.pdf
 EP-INV,EME,,bmw,https://static.nhtsa.gov/odi/rcl/2022/RCRIT-22V541-5038.pdf
 EP-INV,Inverter - Rear Drive Unit,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
+EP-INV,Drive Inverter (DI),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+EP-INV,Inverter High Voltage Front Axle (IHFA),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+EP-INV,Inverter ERAD Module (IEM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+EP-INV,Electrical Machine Electronics (EME),,bmw,https://static.nhtsa.gov/odi/tsbs/2018/MC-10143558-9999.pdf
+EP-INV,Electric Power Inverter Converter (EPIC),,Jaguar Land Rover,https://static.nhtsa.gov/odi/tsbs/2019/MC-10161413-9999.pdf
+EP-INV,Power Inverter Module (PIM),,gm,https://static.nhtsa.gov/odi/tsbs/2018/MC-10151881-9999.pdf
+EP-INV,Single Power Inverter Module,,LG Electronics,https://www.techinsights.com/blog/review-chevy-bolt-powertrain
+EP-INV,Inverter System Controller (SOBDMC),,ford,https://static.nhtsa.gov/odi/tsbs/2026/MC-11032756-0001.pdf
+EP-INV,Secondary On-Board Diagnostic Control Module C (SOBDMC),,ford,https://static.nhtsa.gov/odi/tsbs/2022/MC-10228801-0001.pdf
+EP-INV,MG ECU,,toyota,https://static.nhtsa.gov/odi/tsbs/2022/MC-10228592-9999.pdf
+EP-INV,MG ECU,,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11029337-0001.pdf
+EP-INV,Hybrid Control Processor (HCP),,stellantis,https://static.nhtsa.gov/odi/rcl/2025/RCRIT-25V576-0356.pdf
+EP-INV,Auxiliary Hybrid Control Processor (AHCP),,stellantis,https://static.nhtsa.gov/odi/rcl/2025/RCRIT-25V576-0356.pdf
+EP-INV,Rear axle power electronics (N147),,mercedes,https://static.nhtsa.gov/odi/rcl/2023/RCMN-23V405-5854.pdf
+EP-INV,Pulse-controlled inverter,,Porsche,https://newsroom.porsche.com/en/products/taycan/glossary-18550.html
+EP-INV,Drive motor controller,,BYD,https://www.byd.com/material/byd-site/za/warranty-%26-service-booklets/ATTO%203%20WARRANTY%20%26%20SERVICE%20BOOKLET.pdf
+EP-INV,Drive motor controller and DC assembly,,BYD,https://www.byd.com/material/byd-site/za/warranty-%26-service-booklets/ATTO%203%20WARRANTY%20%26%20SERVICE%20BOOKLET.pdf
+EP-INV,HV electric control assembly,,BYD,https://www.byd.com/material/byd-site/za/warranty-%26-service-booklets/ATTO%203%20WARRANTY%20%26%20SERVICE%20BOOKLET.pdf
+EP-INV,Power Electronics Block (PEB),,Renault,https://pmmonline.co.uk/technical/pico-tackles-a-renault-zoe-fault/
 EP-SIC,SiC modules,,,
 EP-SIC,SiC MOSFET module,,,
 EP-SIC,traction SiC module,,,
@@ -7963,6 +8112,8 @@ CH-OBC,traction battery charger,,,
 CH-OBC,charger module,,,
 CH-OBC,onboard charger control module,,,
 CH-OBC,on-vehicle charger,,,
+CH-OBC,battery charger block,,,
+CH-OBC,BCB,,,
 CH-OBC,Integrated Charging Control Unit (ICCU),,hyundai,https://hyundai.com/content/dam/hyundai/au/en/documents/IONIQ_5_Emergency_Response_Guide_2021.pdf.pdf
 CH-OBC,Integrated Charging Control Unit (ICCU),,kia,https://www.cars.com/articles/208000-plus-hyundai-genesis-kia-evs-recalled-for-damaged-charging-unit-493101
 CH-OBC,Integrated Dual Charging Module (IDCM),,stellantis,https://static.nhtsa.gov/odi/tsbs/2025/MC-11018026-0001.pdf
@@ -7977,6 +8128,15 @@ CH-OBC,Wunderbox,,lucid,https://lucidmotors.com/media-room/lucid-air-fastest-cha
 CH-OBC,Power Conversion System (PCS),,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/GUID-30AA424E-D9A3-4CCF-B948-C1776C851A0D.html
 CH-OBC,On-Board charger,,mercedes,https://rk.mb-qr.com/en/card/pdf/220/Mercedes-Benz_EQC__SUV_2019_5d_Electric_EN_293.890v2.3.pdf
 CH-OBC,Onboard Charger (OBC),,rivian,https://rts.i-car.com/images/pdf/oem-info/rivian/service-guidelines/76470x.pdf
+CH-OBC,On Board Charger (OBC),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+CH-OBC,Grid to High Voltage Converter A (GHCA),,volvo,https://static.nhtsa.gov/odi/tsbs/2026/MC-11032663-0001.pdf
+CH-OBC,Convenience Charging Electronics (KLE),,bmw,https://static.nhtsa.gov/odi/tsbs/2017/MC-10146553-9999.pdf
+CH-OBC,Battery Charger Control Module (BCCM),,Jaguar Land Rover,https://static.nhtsa.gov/odi/tsbs/2020/MC-10183922-0001.pdf
+CH-OBC,Battery Charger Control Module (BCCM),,ford,https://static.nhtsa.gov/odi/rcl/2022/RCMN-22V333-5788.pdf
+CH-OBC,Electric Converter Unit Assembly,,toyota,https://static.nhtsa.gov/odi/tsbs/2022/MC-10228592-9999.pdf
+CH-OBC,Electric Converter Unit Assembly,,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11029337-0001.pdf
+CH-OBC,High-Voltage Battery Charger Control Module (J1050),,volkswagen,https://static.nhtsa.gov/odi/tsbs/2021/MC-10186407-0001.pdf
+CH-OBC,HV electric control assembly,,BYD,https://www.byd.com/material/byd-site/za/warranty-%26-service-booklets/ATTO%203%20WARRANTY%20%26%20SERVICE%20BOOKLET.pdf
 CH-DCDC,accessory power module,,,
 CH-DCDC,auxiliary power module,,,
 CH-DCDC,APM,,,
@@ -7996,6 +8156,10 @@ CH-DCDC,bidirectional DC-DC converter,,,
 CH-DCDC,HV DC/DC converter,,,
 CH-DCDC,isolated DC-DC converter,,,
 CH-DCDC,voltage control unit,,,
+CH-DCDC,charging booster,,,
+CH-DCDC,DC charging booster,,,
+CH-DCDC,voltage booster,,,
+CH-DCDC,14 V power module,,,
 CH-DCDC,Integrated Charging Control Unit (ICCU),,hyundai,https://hyundai.com/content/dam/hyundai/au/en/documents/IONIQ_5_Emergency_Response_Guide_2021.pdf.pdf
 CH-DCDC,Integrated Charging Control Unit (ICCU),,kia,https://www.cars.com/articles/208000-plus-hyundai-genesis-kia-evs-recalled-for-damaged-charging-unit-493101
 CH-DCDC,Low Voltage DC-DC Converter (LDC),,hyundai,https://hyundai.com/content/dam/hyundai/au/en/documents/IONIQ_5_Emergency_Response_Guide_2021.pdf.pdf
@@ -8009,6 +8173,13 @@ CH-DCDC,Voltage Converter (A19),,volkswagen,https://static.nhtsa.gov/odi/inv/202
 CH-DCDC,Power Conversion System (PCS),,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/GUID-30AA424E-D9A3-4CCF-B948-C1776C851A0D.html
 CH-DCDC,DC/DC Converter,,rivian,https://rts.i-car.com/images/pdf/oem-info/rivian/service-guidelines/76470x.pdf
 CH-DCDC,Voltage Control Unit (VCU),,honda,https://global.honda/en/tech/two_motor_hybrid_system_honda_eHEV/
+CH-DCDC,Accessory DC Power Control Module (APM),,gm,https://static.nhtsa.gov/odi/tsbs/2013/SB-10063425-2273.pdf
+CH-DCDC,14V Power Module,,gm,https://static.nhtsa.gov/odi/tsbs/2013/SB-10063425-2273.pdf
+CH-DCDC,Accessory DC Power Control Module (K1),,gm,https://static.nhtsa.gov/odi/tsbs/2017/MC-10113302-9999.pdf
+CH-DCDC,HV booster,,Porsche,https://newsroom.porsche.com/christophorus/en/2019/392/taycan-components.html
+CH-DCDC,Combined Booster Charger (CBC),,Porsche,https://newsroom.porsche.com/en/press-kits/taycan/Die-Reichweite-und-das-Laden.html
+CH-DCDC,Drive motor controller and DC assembly,,BYD,https://www.byd.com/material/byd-site/za/warranty-%26-service-booklets/ATTO%203%20WARRANTY%20%26%20SERVICE%20BOOKLET.pdf
+CH-DCDC,HV electric control assembly,,BYD,https://www.byd.com/material/byd-site/za/warranty-%26-service-booklets/ATTO%203%20WARRANTY%20%26%20SERVICE%20BOOKLET.pdf
 CH-PDU,HV PDU,,,
 CH-PDU,high voltage power distribution unit,,,
 CH-PDU,high-voltage junction box,,,
@@ -8026,6 +8197,7 @@ CH-PDU,HV busbar box,,,
 CH-PDU,HV distributor,,,
 CH-PDU,High voltage power delivery assembly,,nissan,https://www.nissan.ie/content/dam/Nissan/ireland/Brochures/First%20Responders%20Guide/First%20responder%20guide%20ARIYA%20RHD.pdf
 CH-PDU,High-voltage Junction box,,hyundai,https://hyundai.com/content/dam/hyundai/au/en/documents/IONIQ_5_Emergency_Response_Guide_2021.pdf.pdf
+CH-PDU,High Voltage Junction Box (HVJB),,Jaguar Land Rover,https://static.nhtsa.gov/odi/tsbs/2021/MC-10199030-0001.pdf
 CH-INLET,charge inlet,,,
 CH-INLET,charge port assembly,,,
 CH-INLET,charging port assembly,,,
@@ -8073,6 +8245,7 @@ CH-INLET,Trickle and Normal Charge Connector,,nissan,https://www.nissan.ie/conte
 CH-INLET,Quick Charge Connector,,nissan,https://www.nissan.ie/content/dam/Nissan/ireland/Brochures/First%20Responders%20Guide/First%20responder%20guide%20ARIYA%20RHD.pdf
 CH-INLET,Charge Port,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
 CH-INLET,Charge Port,,rivian,https://rts.i-car.com/images/pdf/oem-info/rivian/service-guidelines/76470x.pdf
+CH-INLET,Electrical Vehicle Inlet,,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 CH-HVC,HV cable assembly,,,
 CH-HVC,HV cabling,,,
 CH-HVC,high voltage wiring,,,
@@ -8168,6 +8341,7 @@ TH-COMP,Air Conditioning Compressor,,rivian,https://rts.i-car.com/images/pdf/oem
 TH-COMP,A/C Compressor,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
 TH-COMP,Electrical compressor,,Valeo,https://valeo.com/en/catalogue/ths/electrical-compressors
 TH-COMP,e-compressor,,MAHLE,https://workshop-heroes.mahle.com/en/article/e-compressors-mahle
+TH-COMP,Air Condition Compressor Module A (ACCA),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 TH-CHIL,refrigerant-to-coolant heat exchanger,,,
 TH-CHIL,chiller assembly,,,
 TH-CHIL,refrigerant chiller,,,
@@ -8202,12 +8376,14 @@ TH-PTC,high-voltage PTC heater,,,
 TH-PTC,electric auxiliary heater,,,
 TH-PTC,coolant heater unit,,,
 TH-PTC,HV coolant heater unit,,,
+TH-PTC,PTC,,,
 TH-PTC,High Voltage Cooling Heater (HVCH),,volvo,https://static.nhtsa.gov/odi/tsbs/2021/MC-10187454-9999.pdf
 TH-PTC,High Voltage Coolant Heater (HVCH),,polestar,https://electrek.co/2020/10/29/polestar-2-recalls-electric-cars-inverter-battery-issues/
 TH-PTC,High-Voltage Coolant Heater (HVCH),,BorgWarner,https://borgwarner.com/newsroom/press-releases/2018/09/12/improved-battery-performance-borgwarner-s-high-voltage-coolant-heater
 TH-PTC,EH Heater,,bmw,https://static.nhtsa.gov/odi/rcl/2022/RCRIT-22V541-5038.pdf
 TH-PTC,Battery coolant heater,,nissan,https://www.nissan.ie/content/dam/Nissan/ireland/Brochures/First%20Responders%20Guide/First%20responder%20guide%20ARIYA%20RHD.pdf
 TH-PTC,Coolant Heater,,rivian,https://rts.i-car.com/images/pdf/oem-info/rivian/service-guidelines/76470x.pdf
+TH-PTC,High Voltage Coolant Heater Alfa (HVHA),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 TH-PUMP,EWP,,,
 TH-PUMP,auxiliary water pump,,,
 TH-PUMP,auxiliary coolant pump,,,
@@ -8233,6 +8409,8 @@ TH-PUMP,coolant pump assembly,,,
 TH-PUMP,electric coolant pump,,,
 TH-PUMP,Electric Water Pump (EWP),,kia,https://static.nhtsa.gov/odi/inv/2023/INCLA-PE23012-18975.pdf
 TH-PUMP,Coolant Pump - HV Battery,,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
+TH-PUMP,Electric Drivetrain Coolant Pump (EDCP),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+TH-PUMP,Coolant Pump Electric Drivetrain (CPED),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 TH-VALVE,3-way valve,,,
 TH-VALVE,three-way valve,,,
 TH-VALVE,3-way coolant valve,,,
@@ -8593,7 +8771,12 @@ AD-COMP,ADAS control unit,,,
 AD-COMP,active safety module,,,
 AD-COMP,active safety control module,,,
 AD-COMP,central ECU,,,
+AD-COMP,autonomy module,,,
+AD-COMP,autonomy computer,,,
 AD-COMP,Car Computer (HW4),,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
+AD-COMP,Active Safety Domain Master (ASDM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+AD-COMP,ADAS control unit,,nissan,https://static.nhtsa.gov/odi/tsbs/2025/MC-11013267-0001.pdf
+AD-COMP,Driver Assistance/Audio/Display Module (AXM),,rivian,https://static.nhtsa.gov/odi/tsbs/2025/MC-11013793-0001.pdf
 AD-HEAD,IVI,,,
 AD-HEAD,in-vehicle infotainment,,,
 AD-HEAD,IVI system,,,
@@ -8628,9 +8811,26 @@ AD-HEAD,display audio,,,
 AD-HEAD,infotainment unit,,,
 AD-HEAD,headunit,,,
 AD-HEAD,information electronics control module,,,
+AD-HEAD,MCU2,,,
+AD-HEAD,MCU3,,,
+AD-HEAD,audio control module,,,
+AD-HEAD,audio front control module,,,
+AD-HEAD,AVNT,,,
+AD-HEAD,experience management module,,,
+AD-HEAD,XMM,,,
+AD-HEAD,MBUX,brand,,
+AD-HEAD,SYNC,brand,,
+AD-HEAD,Uconnect,brand,,
+AD-HEAD,iDrive,brand,,
+AD-HEAD,DiLink,brand,,
+AD-HEAD,ccIC,brand,,
 AD-HEAD,Accessory Protocol Interface Module (APIM),,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11014834-0001.pdf
 AD-HEAD,Information Electronics Control Module 1 (J794),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
 AD-HEAD,ICAS3,,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+AD-HEAD,Infotainment and Connectivity ECU (ICE),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+AD-HEAD,Infotainment Head Unit (IHU),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+AD-HEAD,Connectivity Master Unit (CMU),,mazda,https://static.nhtsa.gov/odi/tsbs/2023/MC-10233569-0001.pdf
+AD-HEAD,AV Control Unit,,nissan,https://static.nhtsa.gov/odi/tsbs/2025/MC-11012277-0001.pdf
 AD-DISP,center display,,,
 AD-DISP,central display,,,
 AD-DISP,center screen,,,
@@ -8686,9 +8886,15 @@ AD-CLUS,cluster assembly,,,
 AD-CLUS,digital gauge cluster,,,
 AD-CLUS,driver information center,,,
 AD-CLUS,LCD cluster,,,
+AD-CLUS,gauge control module,,,
+AD-CLUS,gauge assembly,,,
+AD-CLUS,gauge panel,,,
+AD-CLUS,kombi,,,
 AD-CLUS,IPC,,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11014834-0001.pdf
 AD-CLUS,Instrument Panel Cluster (IPC),,stellantis,https://static.nhtsa.gov/odi/tsbs/2025/MC-11018026-0001.pdf
 AD-CLUS,Driver Information System Control Module with Display Unit (J1254),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+AD-CLUS,Driver Information Module (DIM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+AD-CLUS,Combination Meter Assembly (Meter ECU),,subaru,https://static.nhtsa.gov/odi/tsbs/2026/MC-11029337-0001.pdf
 AD-CAM,cameras,,,
 AD-CAM,camera module,,,
 AD-CAM,vision camera,,,
@@ -8725,6 +8931,9 @@ AD-CAM,lane departure camera,,,
 AD-CAM,Image Processing Module A (IPMA),,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11014834-0001.pdf
 AD-CAM,Driver Assistance Systems Front Camera (R242),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
 AD-CAM,Rearview Camera System Control Module (J772),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+AD-CAM,Forward Looking Camera 2 (FLC2),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+AD-CAM,KAFAS camera,,bmw,https://static.nhtsa.gov/odi/tsbs/2023/MC-10236236-9999.pdf
+AD-CAM,Forward Sensing Camera (FSC),,mazda,https://static.nhtsa.gov/odi/tsbs/2020/MC-10180794-0001.pdf
 AD-RAD,front radar,,,
 AD-RAD,long range radar,,,
 AD-RAD,LRR,,,
@@ -8751,6 +8960,8 @@ AD-RAD,smart cruise control radar,,,
 AD-RAD,collision avoidance radar,,,
 AD-RAD,control module for adaptive cruise control,,,
 AD-RAD,Control Module for Adaptive Cruise Control (J428),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+AD-RAD,Forward Facing Radar ECU (RADC),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+AD-RAD,Forward Looking Radar (FLR),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
 AD-LIDAR,laser radar unit,,,
 AD-LIDAR,long range LiDAR,,,
 AD-LIDAR,front lidar,,,
@@ -8780,10 +8991,18 @@ AD-TCU,telematic control unit,,,
 AD-TCU,communication control module,,,
 AD-TCU,communication interface module,,,
 AD-TCU,telematics communication interface module,,,
+AD-TCU,OnStar,brand,,
 AD-TCU,TCU,,ford,https://static.nhtsa.gov/odi/tsbs/2025/MC-11014834-0001.pdf
 AD-TCU,Telematics Control Unit (TCU),,tesla,https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html
 AD-TCU,Control Module for Emergency Call Module and Communication Unit (J949),,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
 AD-TCU,OCU,,volkswagen,https://static.nhtsa.gov/odi/inv/2024/INRD-RQ24010-10876.pdf
+AD-TCU,Telematics and Connectivity Antenna Module (TCAM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+AD-TCU,Vehicle Connectivity Module (VCM),,volvo,https://static.nhtsa.gov/odi/tsbs/2022/MC-10218325-9999.pdf
+AD-TCU,Telematic Control Module (K73),,gm,https://static.nhtsa.gov/odi/tsbs/2026/MC-11031366-0001.pdf
+AD-TCU,Vehicle Communication Interface Module (VCIM),,gm,https://static.nhtsa.gov/odi/tsbs/2015/MC-10113656-9999.pdf
+AD-TCU,OnStar Module,,gm,https://static.nhtsa.gov/odi/tsbs/2017/MC-10158895-9999.pdf
+AD-TCU,Data Connectivity Unit (DCU),,kia,https://static.nhtsa.gov/odi/tsbs/2025/MC-11026827-0001.pdf
+AD-TCU,Telematics Box Module (TBM),,stellantis,https://static.nhtsa.gov/odi/tsbs/2020/MC-10178674-9999.pdf
 AD-SPK,speakers,,,
 AD-SPK,audio system,,,
 AD-SPK,speaker set,,,
@@ -8811,6 +9030,11 @@ AD-ZONE,area controller,,,
 AD-ZONE,I/O aggregator,,,
 AD-ZONE,front zone controller,,,
 AD-ZONE,rear zone controller,,,
+AD-ZONE,Vehicle Controller - Front (VCFRONT),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+AD-ZONE,Vehicle Controller - Left (VCLEFT),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+AD-ZONE,Vehicle Controller - Right (VCRIGHT),,tesla,https://service.tesla.com/docs/Model3/ServiceManual/2024/en-us/GUID-E5D5D11C-28E3-4E83-8710-EA8854AF9AE1.html
+AD-ZONE,Power-net Domain Controller (PDC),,kia,https://static.nhtsa.gov/odi/tsbs/2025/MC-11023403-0001.pdf
+AD-ZONE,East Zone Controller (EZC),,rivian,https://rivian.com/support/article/safety-recall-12042026
 AD-MCU,microcontroller unit,,,
 AD-MCU,semiconductors,,,
 AD-MCU,chips,,,

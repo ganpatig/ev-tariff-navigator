@@ -61,7 +61,10 @@ if (!isMainThread) {
 
   test("what one company calls a part: found by it, shown with the company and the page it is from", () => {
     const top = (q) => fd.search(q)[0];
-    [["Ford BECM", "BAT-BMS", "ford"], ["GM K16", "BAT-BMS", "gm"], ["J840", "BAT-BMS", "volkswagen"], ["Bosch iBooster", "C-ELECTRO-MECHANICAL-BRAKE-B", "Bosch"]].forEach(([q, id, who]) => {
+    [["Ford BECM", "BAT-BMS", "ford"], ["GM K16", "BAT-BMS", "gm"], ["J840", "BAT-BMS", "volkswagen"], ["Bosch iBooster", "C-ELECTRO-MECHANICAL-BRAKE-B", "Bosch"],
+      ["Volvo EFAD", "C-ELECTRIC-DRIVE-UNIT-E-AXLE", "volvo"], ["eATS", "C-ELECTRIC-DRIVE-UNIT-E-AXLE", "mercedes"], ["KLE", "CH-OBC", "bmw"], ["SOBDMC", "EP-INV", "ford"], ["Jaguar EPIC", "EP-INV", "Jaguar Land Rover"],
+      ["Renault PEB", "EP-INV", "Renault"], ["BYD drive motor controller", "EP-INV", "BYD"], ["Porsche HV booster", "CH-DCDC", "Porsche"], ["Mazda CMU", "AD-HEAD", "mazda"], ["Kia IEB", "C-ELECTRO-MECHANICAL-BRAKE-B", "kia"],
+      ["HPCM2", "C-VEHICLE-CONTROL-UNIT", "gm"], ["VCFRONT", "AD-ZONE", "tesla"], ["Nissan CAN gateway", "C-CENTRAL-GATEWAY", "nissan"]].forEach(([q, id, who]) => {
       const m = top(q);
       assert.equal(m.item.id, id, q);
       assert.ok(m.who.includes(who), q + " is used at " + m.who);
@@ -74,6 +77,25 @@ if (!isMainThread) {
       assert.match(b.url, /^https:\/\//, it.id + " " + b.name);
       assert.ok(fd.companyName(b.who).length > 1);
     }));
+  });
+
+  test("a part's page lists each company once: the user's own first, then in alphabetical order", () => {
+    const it = fd.items.find((x) => x.id === "EP-INV"), plain = fd.byCompany(it, ""), own = fd.byCompany(it, "toyota");
+    const names = plain.map((c) => c.company.toLowerCase());
+    assert.ok(plain.length >= 16 && new Set(names).size === names.length, names.join(", "));
+    assert.deepEqual(names, names.slice().sort());
+    assert.equal(own[0].who, "toyota");
+    assert.deepEqual(own.slice(1), plain.filter((c) => c.who !== "toyota"));
+    [plain, own].forEach((l) => assert.equal(l.reduce((n, c) => n + c.names.length, 0), it.by.length, "no name is lost"));
+    assert.ok(plain.every((c) => c.names.every((n) => n.name && /^https:/.test(n.url))));
+  });
+
+  test("short names from workshops, forums and teardowns", () => {
+    [["LDU", "C-ELECTRIC-DRIVE-UNIT-E-AXLE"], ["small drive unit", "C-ELECTRIC-DRIVE-UNIT-E-AXLE"], ["MCU2", "AD-HEAD"], ["MBUX", "AD-HEAD"], ["SPIM", "EP-INV"], ["VTOG", "EP-INV"], ["APM", "CH-DCDC"],
+      ["charging booster", "CH-DCDC"], ["PTC", "C-PTC-AIR"], ["MICU", "C-BODY-CONTROL-MODULE"], ["rear body control module", "C-BODY-CONTROL-MODULE"], ["VSP", "C-AVAS"], ["Rogowski coil", "C-CURR-SENS"],
+      ["Panhard rod", "C-CTRL-ARM"], ["electrical machine", "C-TRACTION-MOTOR-COMPLETE"], ["CTB", "C-TRACTION-BATTERY-PACK-COMP"], ["shotgun", "C-STAMPING"]].forEach(([q, id]) => {
+      assert.equal(fd.search(q, { kinds: parts })[0].item.id, id, q);
+    });
   });
 
   test("the same word written differently is the same word", () => {

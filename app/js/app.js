@@ -380,11 +380,12 @@
   App.lowest = function (list) { return list.filter(function (r) { return !r.domestic; })[0] || list[0] || null; };
   /* Why a part was found, where its own name does not show it: called "BECM" at Ford, also called "choke". */
   App.hitNote = function (m) {
-    var w = m.why || "", who = (m.who || []).map(App.finder.companyName);
+    var w = m.why || "", own = App.state.program.company, n = (m.who || []).length;
+    var who = (m.who || []).slice().sort(function (a, b) { return (b === own) - (a === own) || (App.finder.companyName(a) < App.finder.companyName(b) ? -1 : 1); }).map(App.finder.companyName);
     if (/^(name|tariff code|every word|some of the words|tariff description)$/.test(w)) w = "";
     w = w.replace(/^called (.+) at (.+)$/, "called \u201c$1\u201d at $2").replace(/^(also called|brand name) (.+)$/, "$1 \u201c$2\u201d").replace(/^same as (.+)$/, "matches \u201c$1\u201d");
-    if (/^called/.test(w)) return w + (who.length > 1 ? " and others" : "");
-    return w + (who.length ? (w ? ", used by " : "used by ") + who.slice(0, 3).join(", ") : "");
+    if (/^called/.test(w)) return w + (n > 1 ? " and others" : "");
+    return w + (n ? (w ? ", used by " : "used by ") + (n > 3 ? who.slice(0, 3).join(", ") + " and " + (n - 3) + " more" : who.slice(0, -1).join(", ") + (n > 1 ? " and " : "") + who[n - 1]) : "");
   };
   /* One found part as a row: name and the name that matched, tariff code, lowest tariff into the main factory. */
   App.hitRow = function (m) {
@@ -436,15 +437,21 @@
     box.onmousedown = function (e) { e.preventDefault(); };       // the field keeps the focus until the click is done
     box.onclick = function (e) { var t = e.target.closest("[data-i]"); if (t) choose(Number(t.getAttribute("data-i"))); };
   };
-  /* The other names of a part: what companies call it, each with the page that shows it, then trade and brand names. */
+  /* The other names of a part: what each company calls it, every name with the page that shows it, then the names in general use and brand names. */
   App.namesBlock = function (it) {
     if (!it || it.kind === "line") return "";
     var names = it.aka.concat(it.names).filter(function (n, i, l) { return l.indexOf(n) === i; }), few = names.slice(0, 12), rest = names.slice(12);
     if (!it.by.length && !names.length && !it.brands.length) return "";
+    var by = App.finder.byCompany(it, App.state.program.company), top = by.length > 10 ? 8 : by.length;
+    function list(l, more) {
+      return '<ul class="plain by' + (more ? ' more" hidden>' : '">') + l.map(function (c) {
+        return "<li><b>" + U.esc(c.company) + "</b><ul>" + c.names.map(function (n) {
+          return "<li>" + U.esc(n.name) + (n.url ? ' <a class="small" href="' + U.esc(n.url) + '" target="_blank" rel="noopener" aria-label="Source for ' + U.esc(n.name) + '">source</a>' : "") + "</li>";
+        }).join("") + "</ul></li>";
+      }).join("") + "</ul>";
+    }
     return '<div class="names">' +
-      (it.by.length ? "<h3>What companies call it</h3><ul class=\"plain by\">" + it.by.map(function (b) {
-        return "<li><b>" + U.esc(App.finder.companyName(b.who)) + "</b> " + U.esc(b.name) + (b.url ? ' <a class="small" href="' + U.esc(b.url) + '" target="_blank" rel="noopener">source</a>' : "") + "</li>";
-      }).join("") + "</ul>" : "") +
+      (by.length ? "<h3>What companies call it</h3><div>" + list(by.slice(0, top)) + (by.length > top ? list(by.slice(top), true) + '<button class="link small" data-more>and ' + (by.length - top) + " more companies</button>" : "") + "</div>" : "") +
       (names.length ? "<h3>Also called</h3><p class=\"small\">" + U.esc(few.join(", ")) + (rest.length ? '<span class="more" hidden>, ' + U.esc(rest.join(", ")) + '</span> <button class="link" data-more>and ' + rest.length + " more</button>" : "") + "</p>" : "") +
       (it.brands.length ? '<p class="small"><span class="muted">Brand names:</span> ' + U.esc(it.brands.join(", ")) + "</p>" : "") + "</div>";
   };
@@ -500,7 +507,7 @@
       if (!t) return;
       if (t.hasAttribute("data-refresh")) App.openUpdates();
       else if (t.hasAttribute("data-look")) App.look(t.getAttribute("data-look"));
-      else { U.$(".more", t.parentNode).hidden = false; t.remove(); }
+      else { var rest = U.$(".more", t.parentNode); rest.hidden = false; rest.tabIndex = -1; t.remove(); rest.focus({ preventScroll: true }); }
     });
     // Folded cards remember that they are open ("toggle" does not bubble, so it is caught on the way down).
     document.addEventListener("toggle", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-fold"); if (k) (App.ui.folds = App.ui.folds || {})[k] = e.target.open; }, true);

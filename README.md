@@ -18,14 +18,14 @@ For people in sourcing, trade compliance, logistics and product planning. It sho
 |---|---|
 | **Find the lowest-tariff country for every part** | Each of the 69 parts of a typical EV with its HTS code, today's tariff layer by layer, and the supplier countries that pay less |
 | **Compare factories** | Pick your automaker (20 listed, 146 public sites) or just two countries: parts tariff, duty on the finished car, refunds on export |
-| **Look up any part, under any name** | 768 parts, down to bolts, chokes and transistors, under more than 12,000 names: what engineers, buyers and [29 companies](docs/PART_NAMES.md) call them. Abbreviations and typos are fine |
+| **Look up any part, under any name** | 768 parts, down to bolts, chokes and transistors, under more than 12,000 names: what engineers, buyers and [34 companies](docs/PART_NAMES.md) call them. Abbreviations and typos are fine |
 | **See it in 3D** | Click through an exploded EV, system by system, with ways to lower each one's tariff |
 | **Ask "what if"** | Another assembly country, no parts from China, a new duty, a duty struck down |
 | **Use your own parts list** | Import a CSV with your company's part names: the app finds the tariff codes. Then export a report to PDF or Excel |
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/names.png" alt="One part, and what ten automakers call it, each name with its source"><br><b>Every name</b>: what each company calls a part, with the source</td>
+<td width="50%"><img src="docs/images/names.png" alt="One part, and what different companies call it, each name with its source"><br><b>Every name</b>: what each company calls a part, with the source</td>
 <td width="50%"><img src="docs/images/refresh.png" alt="The refresh panel: tariffs updated, what changed, new US notices"><br><b>Every change</b>: the newest tariffs with one click</td>
 </tr>
 <tr>

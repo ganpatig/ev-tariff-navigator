@@ -1,0 +1,137 @@
+{
+ "snapshot_id": "2026.12.27-r1",
+ "version": "v2026.12.27",
+ "label": "Data v2026.12.27",
+ "edition": "open",
+ "pulled_at": "2026-12-26",
+ "built_at": "2026-12-27T08:43:35Z",
+ "schema_version": 3,
+ "snapshot_hash": "dc4e14e46ae80fe9fb608e6da625ece18c52697d6e434c0044740575e2c0127b",
+ "dataset_hashes": {
+  "sources": "14a44b56cb7ccbf9c2854079bf0e401871e8cab28210e44a003e5730598dd31f",
+  "countries": "37a36b68a5015841f544f59a5da8e2cc4dcabc4dd1e4fef5022e2e05e80fc1e6",
+  "hs_catalog": "cb540733a037d657426db15e76f5c7831c02aa7f7ca33bddc172ca9cfe0e5526",
+  "vehicle_rates": "2aaf7a7db3d9eaa8ab69d5aea3b52b1bb6e64377eb064c5f7488d5b2725f56fa",
+  "agreements": "594bb33f1919cc51e0bd87c67aaf117e8214b286ece9707ff86b1123f2ce87f3",
+  "measures": "b47abac2f5a926fbd8a0bf0f3c60388c2e503e810a4d6ee87dbcae0a2556a836",
+  "programs_flags": "ae2524bb80dbf20b7c295b334bd1220246a73317b2c5d7b32f1dd6d923236d58",
+  "library": "95e4f337cc1ec08396ab3a822d9005861ab7b06aaeb121a2dd7b37c4a1c68425",
+  "roadmap": "c5b502c1388a17e9be6ff346e93e406f6b3975b28b8198383f8b59f844afef97",
+  "hs_code_changes": "60b1f2016cab8f90ef35e3586ed60d15c48ff7ac70a94a84e3ca8025ef7a5f70",
+  "components": "e8cb7045dca5a18156f7ccbde35dd6208593a0159ccb806622c1f6c13f2d4e9d",
+  "teardowns": "845edff57a23bf215ee03155e9c7336912f46fffb743fab984a996594b8fab22",
+  "search_terms": "c8d7bf0855f2177813cc85c271822e4858fd49ed2f1cb8f2f4bd9e747e1bf0cf",
+  "automakers": "6f5da883d94c1ed09382a0c02494f5f23b7ceb75806f996c707f970e756a47ea",
+  "part_names": "247650bded3c2d0204e0491124f336ace0e529e27fea89ba05247cfb87b8ca3e",
+  "hts_reviewed": "382d79967f14ac8be0f8ef4a4011cfbc54da5280557bf35d4e8137177b981d9e",
+  "notices": "95896b7e2512beadc733a2b58b1936bb6b2963b958cda4c418101f5e9c333ed8"
+ },
+ "counts": {
+  "sources": 159,
+  "hs_lines": 375,
+  "measures": 24,
+  "agreements": 48,
+  "vehicle_markets": 16,
+  "flags": 40,
+  "library_parts": 84,
+  "timeline_events": 75,
+  "components": 684,
+  "teardown_links": 389,
+  "part_names": 12476,
+  "company_names": 393,
+  "automakers": 20,
+  "automaker_plants": 146
+ },
+ "source_verification": {
+  "official": 59,
+  "secondary": 80,
+  "curated": 20
+ },
+ "measure_confidence": {
+  "official": 10,
+  "curated": 9,
+  "secondary": 4,
+  "estimate": 1
+ },
+ "mode": "live-refresh",
+ "warnings": [],
+ "refresh": {
+  "refreshed_at": "2026-12-27T03:52:20Z",
+  "live_lines": {
+   "CA": 375,
+   "MX": 375,
+   "JP": 374,
+   "CN": 375,
+   "US": 374,
+   "UK": 375,
+   "EU": 375
+  },
+  "connectors": {
+   "ca": {
+    "lines": 375,
+    "edition": "T2026-3 (1 December 2026)",
+    "schedule_lines": 7372,
+    "errors": 0
+   },
+   "mx": {
+    "lines": 375,
+    "edition": "tariff as amended on 13-10-2026",
+    "schedule_lines": 8133,
+    "errors": 0
+   },
+   "jp": {
+    "lines": 374,
+    "edition": "2026-12-03",
+    "schedule_lines": 4522,
+    "errors": 1
+   },
+   "cn": {
+    "lines": 375,
+    "edition": "2026",
+    "schedule_lines": 8972,
+    "errors": 0
+   },
+   "us": {
+    "lines": 374,
+    "errors": 0
+   },
+   "uk": {
+    "lines": 375,
+    "errors": 0
+   },
+   "eu": {
+    "lines": 375,
+    "errors": 0
+   },
+   "fr": {
+    "since": "2026-12-22",
+    "documents": 1,
+    "touching_catalog": 0,
+    "errors": 0
+   }
+  },
+  "federal_register": [
+   {
+    "document_number": "2026-26351",
+    "title": "Certain Aluminum Foil From the Republic of Türkiye: Preliminary Results of Countervailing Duty Administrative Review; 2024",
+    "type": "Notice",
+    "publication_date": "2026-12-28",
+    "effective_on": null,
+    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26351/certain-aluminum-foil-from-the-republic-of-trkiye-preliminary-results-of-countervailing-duty",
+    "agencies": [
+     "commerce-department",
+     "international-trade-administration"
+    ],
+    "citation": "91 FR 86153",
+    "hts_codes": [],
+    "query": "remedies",
+    "full_text_read": true,
+    "catalog_hits": []
+   }
+  ],
+  "errors": 0,
+  "error_list": []
+ },
+ "rate_records": 4175,
+ "rate_records_hash": "70788b97a6bf59e1a2d8babe1eae3c66652e856fd1df402b1724ac70d2a6c982"
+}

@@ -766,7 +766,16 @@
     items.forEach(function (it) { it.by.forEach(function (b) { named[b.who] = (named[b.who] || 0) + 1; }); });
     var companies = Object.keys(named).sort(function (a, b) { return named[b] - named[a] || (companyName(a) < companyName(b) ? -1 : 1); });
 
-    return { search: search, family: family, families: FAMILIES, companies: companies, item: item, rates: rates, parentsOf: parentsOf, explode: explode, lineFor: lineFor, granular: granular,
+    /* What each company calls a part, one entry per company: the user's own company first, the others in alphabetical order. */
+    function byCompany(it, own) {
+      var groups = {};
+      it.by.forEach(function (b) { (groups[b.who] = groups[b.who] || { who: b.who, company: companyName(b.who), names: [] }).names.push({ name: b.name, url: b.url }); });
+      function abc(a, b) { a = a.toLowerCase(); b = b.toLowerCase(); return a < b ? -1 : a > b ? 1 : 0; }
+      return Object.keys(groups).map(function (k) { groups[k].names.sort(function (a, b) { return abc(a.name, b.name); }); return groups[k]; })
+        .sort(function (a, b) { return (b.who === own) - (a.who === own) || abc(a.company, b.company); });
+    }
+
+    return { search: search, family: family, families: FAMILIES, companies: companies, byCompany: byCompany, item: item, rates: rates, parentsOf: parentsOf, explode: explode, lineFor: lineFor, granular: granular,
       importRows: importRows, country: country,
       items: items, norm: norm, words: words, editDistance: editDistance, companyName: companyName };
   }

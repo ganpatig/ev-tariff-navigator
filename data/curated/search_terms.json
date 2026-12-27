@@ -1,5 +1,5 @@
 {
- "_comment": "Search vocabulary for the part finder (app/js/finder.js). spellings: variant -> canonical word. shorthand: short forms used on drawings and in parts catalogues (PNL, BRKT, FRT) -> the word. fillers: words that do not say which part it is (assembly, left, LH, kit); positions: words that only sometimes do (front, upper, black): both are used when a part's name has them and otherwise not held against it. materials: words that come after the thing in lists (BOLT M8 STAINLESS) and do not name it. companies: automaker id -> names people type for it, so \"ford becm\" prefers what Ford calls the part. abbreviations: short form -> words it stands for. related: word -> other words or phrases for it (a one-word entry also works the other way round; weaker than the word itself). families: groups of parts by trade term, with the tariff-code prefixes they usually fall under; a query that names a family lists its parts. Words are lower case and singular. also_called: part id (subassembly or component) -> the most used other names, shown first. Many more names per part, with the company that uses them and the source, are in part_names.csv.",
+ "_comment": "Search vocabulary for the part finder (app/js/finder.js). spellings: variant -> canonical word. shorthand: short forms used on drawings and in parts catalogues (PNL, BRKT, FRT) -> the word. fillers: words that do not say which part it is (assembly, left, LH, kit); positions: words that only sometimes do (front, upper, black): both are used when a part's name has them and otherwise not held against it. materials: words that come after the thing in lists (BOLT M8 STAINLESS) and do not name it. companies: automaker id (or the name of a company that is not in automakers.json) -> names people type for it, so \"ford becm\" prefers what Ford calls the part. abbreviations: short form -> words it stands for. related: word -> other words or phrases for it (a one-word entry also works the other way round; weaker than the word itself). families: groups of parts by trade term, with the tariff-code prefixes they usually fall under; a query that names a family lists its parts. Words are lower case and singular. also_called: part id (subassembly or component) -> the most used other names, shown first. Many more names per part, with the company that uses them and the source, are in part_names.csv.",
  "spellings": {
   "gage": "gauge",
   "sulfur": "sulphur",
@@ -485,7 +485,7 @@
   "gm": ["gm", "chevrolet", "chevy", "cadillac", "gmc", "buick", "general motors"],
   "ford": ["ford", "lincoln", "fomoco"],
   "stellantis": ["stellantis", "jeep", "dodge", "chrysler", "fiat", "peugeot", "citroen", "opel", "mopar", "fca", "alfa romeo", "maserati"],
-  "volkswagen": ["vw", "volkswagen", "audi", "porsche", "skoda", "cupra"],
+  "volkswagen": ["vw", "volkswagen", "audi", "skoda", "cupra"],
   "bmw": ["bmw", "rolls-royce"],
   "mercedes": ["mercedes", "mercedes-benz", "benz", "daimler"],
   "toyota": ["toyota", "lexus"],
@@ -499,7 +499,10 @@
   "volvo": ["volvo"],
   "polestar": ["polestar"],
   "subaru": ["subaru"],
-  "mazda": ["mazda"]
+  "mazda": ["mazda"],
+  "Jaguar Land Rover": ["jaguar", "land rover", "range rover", "jlr"],
+  "Porsche": ["porsche"],
+  "Renault": ["renault", "dacia"]
  },
  "abbreviations": {
   "ecu": "electronic control unit controller",
